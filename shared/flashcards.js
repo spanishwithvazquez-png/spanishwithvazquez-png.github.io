@@ -394,8 +394,7 @@
             </div>
 
             <div class="motto">
-                De la lectura a la conversación.
-                De la conversación a la vida.
+Cada palabra tiene memoria.
             </div>
 
         </footer>
