@@ -20,6 +20,10 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     margin: 0;
     padding: 12px;
@@ -90,14 +94,14 @@ select {
     font-size: 14px;
     border: 1px solid var(--border);
     border-radius: 5px;
-    padding: 10px 14px;
+    padding: 9px 13px;
     background: white;
     color: var(--navy);
 }
 
 button {
     cursor: pointer;
-    min-height: 40px;
+    min-height: 38px;
     transition: background 0.15s;
 }
 
@@ -107,7 +111,7 @@ button:hover {
 
 button:focus-visible,
 select:focus-visible,
-summary:focus-visible {
+input:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 3px;
 }
@@ -156,6 +160,7 @@ label {
     border: 2px solid var(--gold);
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+    transition: background 0.25s;
 }
 
 .flashcard:hover {
@@ -229,37 +234,66 @@ label {
 
 .status {
     min-height: 18px;
-    margin: 8px 0;
+    margin: 9px 0;
     text-align: center;
     font-size: 12px;
     color: #80602f;
 }
 
-.study-options {
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    overflow: hidden;
-    margin-top: 8px;
-}
-
-.study-options summary {
+.options-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     background: var(--parchment);
+    border: 1px solid var(--border);
     color: var(--navy);
-    padding: 11px 14px;
-    cursor: pointer;
     font-size: 14px;
     font-weight: bold;
+    padding: 10px 14px;
+    margin-top: 12px;
+}
+
+.options-toggle:hover {
+    background: #dccba9;
+}
+
+.options-panel {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fffdf8;
+}
+
+.options-heading {
+    background: var(--parchment);
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.options-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+    color: var(--navy);
+    margin: 0 0 5px;
+}
+
+.options-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+    color: #80602f;
 }
 
 .options-content {
-    padding: 12px;
-    background: #fffdf8;
+    padding: 15px;
 }
 
 .options-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 16px;
+    gap: 12px 18px;
 }
 
 .option {
@@ -279,19 +313,43 @@ label {
     font-size: 12px;
 }
 
-.repeat-option {
+.check-options {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.check-option {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    margin-top: 12px;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 8px 0;
     font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.check-description {
+    display: block;
+    font-size: 12px;
+    color: #80602f;
+    margin-top: 3px;
 }
 
 input[type="checkbox"] {
     accent-color: var(--navy);
     width: 16px;
     height: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.options-bottom {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
 }
 
 .player {
@@ -299,16 +357,16 @@ input[type="checkbox"] {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 8px;
     border-top: 1px solid var(--border);
-    padding-top: 11px;
-    margin-top: 11px;
+    padding-top: 12px;
+    margin-top: 12px;
 }
 
 .player button {
     font-size: 13px;
-    min-height: 35px;
-    padding: 7px 12px;
+    min-height: 36px;
+    padding: 8px 12px;
 }
 
 .player-note {
@@ -316,7 +374,7 @@ input[type="checkbox"] {
     line-height: 1.5;
     text-align: center;
     color: #80602f;
-    margin: 10px 0 0;
+    margin: 8px 0 0;
 }
 
 footer {
@@ -341,6 +399,7 @@ footer {
 }
 
 @media (max-width: 600px) {
+
     body {
         padding: 5px;
     }
@@ -358,13 +417,22 @@ footer {
     }
 
     .flashcard {
-        min-height: 170px;
+        min-height: 165px;
+        padding: 15px 10px;
+    }
+
+    .language {
+        margin-bottom: 16px;
+    }
+
+    .card-hint {
+        margin-top: 18px;
     }
 
     button,
     select {
         font-size: 13px;
-        padding: 9px 10px;
+        padding: 8px 10px;
     }
 
     .options-grid {
@@ -376,9 +444,43 @@ footer {
         min-width: 110px;
     }
 
+    .options-content {
+        padding: 12px;
+    }
+
     .instructions {
         font-size: 13px;
     }
+
+    .actions {
+        gap: 6px;
+    }
+
+    .navigation {
+        gap: 5px;
+    }
+
+    .player {
+        gap: 6px;
+    }
+
+    .player button {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .motto {
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
 }
 </style>
 </head>
@@ -388,6 +490,7 @@ footer {
 <div class="app">
 
 <header>
+
     <div class="course">
         SPA 225 &middot; UNIDAD 1 &middot; LECTURA 1
     </div>
@@ -397,114 +500,137 @@ footer {
     <div class="subtitle">
         La dama del sombrero de plumas
     </div>
+
 </header>
 
 <main>
 
-    <p class="instructions">
-        Study the vocabulary, listen to the pronunciation,
-        and click each card to reveal its translation.
-    </p>
+    <!-- STUDY VIEW -->
 
-    <div class="settings">
-        <label for="direction">Study mode:</label>
+    <section id="studyView" aria-label="Flashcards">
 
-        <select id="direction">
-            <option value="es-en">Spanish &rarr; English</option>
-            <option value="en-es">English &rarr; Spanish</option>
-        </select>
-    </div>
+        <p class="instructions">
+            Study the vocabulary, listen to the pronunciation,
+            and click each card to reveal its translation.
+        </p>
 
-    <div class="counter" id="counter">
-        CARD 1 OF 12
-    </div>
+        <div class="settings">
 
-    <div class="progress"
-         id="progress"
-         role="progressbar"
-         aria-label="Card position"
-         aria-valuemin="1"
-         aria-valuemax="12"
-         aria-valuenow="1">
+            <label for="direction">
+                Study mode:
+            </label>
 
-        <div class="progress-bar" id="progressBar"></div>
+            <select id="direction">
 
-    </div>
+                <option value="es-en">
+                    Spanish &rarr; English
+                </option>
 
-    <button class="flashcard"
-            id="flashcard"
-            type="button"
-            aria-label="Flip flashcard">
+                <option value="en-es">
+                    English &rarr; Spanish
+                </option>
 
-        <span class="language" id="language">
-            ESPAÑOL
-        </span>
+            </select>
 
-        <span class="word" id="word" lang="es-MX">
-            el grabado
-        </span>
+        </div>
 
-        <span class="card-hint">
-            Click to flip the card
-        </span>
+        <div class="counter" id="counter">
+            CARD 1 OF 12
+        </div>
 
-    </button>
+        <div class="progress"
+             id="progress"
+             role="progressbar"
+             aria-label="Card position"
+             aria-valuemin="1"
+             aria-valuemax="12"
+             aria-valuenow="1">
 
-    <div class="actions">
+            <div class="progress-bar" id="progressBar"></div>
 
-        <button class="primary"
-                id="listenSpanish"
+        </div>
+
+        <button class="flashcard"
+                id="flashcard"
                 type="button">
-            &#128266; Spanish
+
+            <span class="language" id="language">
+                ESPAÑOL
+            </span>
+
+            <span class="word" id="word" lang="es-MX">
+                el grabado
+            </span>
+
+            <span class="card-hint" id="cardHint">
+                Click to flip the card
+            </span>
+
         </button>
 
-        <button class="primary"
-                id="listenEnglish"
-                type="button">
-            &#128266; English
-        </button>
+        <div class="actions">
 
-        <button class="primary"
-                id="listenBoth"
-                type="button">
-            &#128266; Both
-        </button>
+            <button class="primary"
+                    id="listenSpanish"
+                    type="button">
+                &#128266; Spanish
+            </button>
 
-        <button class="secondary"
-                id="flip"
-                type="button">
-            &#8635; Flip
-        </button>
+            <button class="primary"
+                    id="listenEnglish"
+                    type="button">
+                &#128266; English
+            </button>
 
-    </div>
+            <button class="primary"
+                    id="listenBoth"
+                    type="button">
+                &#128266; Both
+            </button>
 
-    <div class="navigation">
+            <button class="secondary"
+                    id="flip"
+                    type="button">
+                &#8635; Flip
+            </button>
 
-        <button id="previous" type="button">
-            &larr; Previous
-        </button>
+        </div>
 
-        <button id="shuffle" type="button">
-            &#8644; Shuffle
-        </button>
+        <div class="navigation">
 
-        <button id="next" type="button">
-            Next &rarr;
-        </button>
+            <button id="previous" type="button">
+                &larr; Previous
+            </button>
 
-    </div>
+            <button id="shuffle" type="button">
+                &#8644; Shuffle
+            </button>
 
-    <div class="status"
-         id="status"
-         role="status"
-         aria-live="polite">
-    </div>
+            <button id="next" type="button">
+                Next &rarr;
+            </button>
 
-    <details class="study-options" id="studyOptions">
+        </div>
 
-        <summary>
-            &#9881; Listening &amp; Study Options
-        </summary>
+    </section>
+
+
+    <!-- SETTINGS VIEW -->
+
+    <section class="options-panel"
+             id="optionsPanel"
+             aria-label="Listening and study options"
+             hidden>
+
+        <div class="options-heading">
+
+            <h2>Listening &amp; Study Options</h2>
+
+            <p>
+                Customize your vocabulary study and listening experience.
+            </p>
+
+        </div>
 
         <div class="options-content">
 
@@ -517,9 +643,19 @@ footer {
                     </label>
 
                     <select id="speed">
-                        <option value="0.75">Slow</option>
-                        <option value="1" selected>Normal</option>
-                        <option value="1.15">Fast</option>
+
+                        <option value="0.75">
+                            Slow
+                        </option>
+
+                        <option value="1" selected>
+                            Normal
+                        </option>
+
+                        <option value="1.15">
+                            Fast
+                        </option>
+
                     </select>
 
                 </div>
@@ -531,11 +667,27 @@ footer {
                     </label>
 
                     <select id="languagePause">
-                        <option value="1000">1 second</option>
-                        <option value="2000">2 seconds</option>
-                        <option value="3000" selected>3 seconds</option>
-                        <option value="5000">5 seconds</option>
-                        <option value="8000">8 seconds</option>
+
+                        <option value="1000">
+                            1 second
+                        </option>
+
+                        <option value="2000">
+                            2 seconds
+                        </option>
+
+                        <option value="3000" selected>
+                            3 seconds
+                        </option>
+
+                        <option value="5000">
+                            5 seconds
+                        </option>
+
+                        <option value="8000">
+                            8 seconds
+                        </option>
+
                     </select>
 
                 </div>
@@ -547,10 +699,23 @@ footer {
                     </label>
 
                     <select id="autoPronunciation">
-                        <option value="off" selected>Off</option>
-                        <option value="es">Spanish</option>
-                        <option value="en">English</option>
-                        <option value="both">Both</option>
+
+                        <option value="off" selected>
+                            Off
+                        </option>
+
+                        <option value="es">
+                            Spanish
+                        </option>
+
+                        <option value="en">
+                            English
+                        </option>
+
+                        <option value="both">
+                            Both
+                        </option>
+
                     </select>
 
                 </div>
@@ -562,6 +727,7 @@ footer {
                     </label>
 
                     <select id="audioOrder">
+
                         <option value="es-en">
                             Spanish first
                         </option>
@@ -569,6 +735,7 @@ footer {
                         <option value="en-es">
                             English first
                         </option>
+
                     </select>
 
                 </div>
@@ -580,9 +747,19 @@ footer {
                     </label>
 
                     <select id="playLanguage">
-                        <option value="both" selected>Both</option>
-                        <option value="es">Spanish</option>
-                        <option value="en">English</option>
+
+                        <option value="both" selected>
+                            Both
+                        </option>
+
+                        <option value="es">
+                            Spanish
+                        </option>
+
+                        <option value="en">
+                            English
+                        </option>
+
                     </select>
 
                 </div>
@@ -594,59 +771,155 @@ footer {
                     </label>
 
                     <select id="cardPause">
-                        <option value="1000">1 second</option>
-                        <option value="2000" selected>2 seconds</option>
-                        <option value="3000">3 seconds</option>
-                        <option value="5000">5 seconds</option>
+
+                        <option value="1000">
+                            1 second
+                        </option>
+
+                        <option value="2000" selected>
+                            2 seconds
+                        </option>
+
+                        <option value="3000">
+                            3 seconds
+                        </option>
+
+                        <option value="5000">
+                            5 seconds
+                        </option>
+
                     </select>
 
                 </div>
 
             </div>
 
-            <label class="repeat-option">
+            <div class="check-options">
 
-                <input type="checkbox" id="repeat">
+                <label class="check-option">
 
-                Repeat vocabulary list
+                    <input type="checkbox"
+                           id="syncCards"
+                           checked>
 
-            </label>
+                    <span>
 
-            <div class="player">
+                        Automatically flip cards during playback
+
+                        <span class="check-description">
+                            Display the language being spoken during Play all.
+                        </span>
+
+                    </span>
+
+                </label>
+
+                <label class="check-option">
+
+                    <input type="checkbox" id="repeat">
+
+                    <span>
+
+                        Repeat vocabulary list
+
+                        <span class="check-description">
+                            Return to the first card after the last word.
+                        </span>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+            <div class="options-bottom">
 
                 <button class="primary"
-                        id="playAll"
+                        id="returnToCards"
                         type="button">
-                    &#9654; Play all
+
+                    &larr; Back to Flashcards
+
                 </button>
 
-                <button id="pause"
-                        type="button"
-                        disabled>
-                    &#9208; Pause
-                </button>
-
-                <button id="stop"
-                        type="button"
-                        disabled>
-                    &#9632; Stop
-                </button>
-
-                <button id="restart"
+                <button id="resetSettings"
                         type="button">
-                    &#8634; Restart
+
+                    Restore default settings
+
                 </button>
 
             </div>
 
-            <p class="player-note">
-                Play all begins with the current card.
-                Use Pause or Stop to control continuous playback.
-            </p>
-
         </div>
 
-    </details>
+    </section>
+
+
+    <!-- STATUS AND CONTINUOUS PLAYBACK -->
+
+    <div class="status"
+         id="status"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    <div class="player">
+
+        <button class="primary"
+                id="playAll"
+                type="button">
+
+            &#9654; Play all
+
+        </button>
+
+        <button id="pause"
+                type="button"
+                disabled>
+
+            &#9208; Pause
+
+        </button>
+
+        <button id="stop"
+                type="button"
+                disabled>
+
+            &#9632; Stop
+
+        </button>
+
+        <button id="restart"
+                type="button">
+
+            &#8634; Restart
+
+        </button>
+
+    </div>
+
+    <p class="player-note">
+
+        Play all begins with the current card.
+
+    </p>
+
+    <button class="options-toggle"
+            id="toggleOptions"
+            type="button"
+            aria-expanded="false"
+            aria-controls="optionsPanel">
+
+        <span id="optionsButtonText">
+            &#9881; Listening &amp; Study Options
+        </span>
+
+        <span id="optionsArrow">
+            &#9660;
+        </span>
+
+    </button>
 
 </main>
 
@@ -668,70 +941,40 @@ footer {
 <script>
 
 /* =========================================
+   SPANISH WITH VAZQUEZ
+   FLASHCARDS - VERSION 3
+   ========================================= */
+
+
+/* =========================================
    VOCABULARY
    ========================================= */
 
 const vocabulary = [
 
-    {
-        es: "el grabado",
-        en: "engraving"
-    },
+    { es: "el grabado", en: "engraving" },
 
-    {
-        es: "el plumaje",
-        en: "plumage"
-    },
+    { es: "el plumaje", en: "plumage" },
 
-    {
-        es: "aristocrática",
-        en: "aristocratic"
-    },
+    { es: "aristocrática", en: "aristocratic" },
 
-    {
-        es: "ridiculizar",
-        en: "to ridicule"
-    },
+    { es: "ridiculizar", en: "to ridicule" },
 
-    {
-        es: "esbozar",
-        en: "to sketch"
-    },
+    { es: "esbozar", en: "to sketch" },
 
-    {
-        es: "extravagante",
-        en: "extravagant"
-    },
+    { es: "extravagante", en: "extravagant" },
 
-    {
-        es: "contemplar",
-        en: "to contemplate"
-    },
+    { es: "contemplar", en: "to contemplate" },
 
-    {
-        es: "el mural",
-        en: "mural"
-    },
+    { es: "el mural", en: "mural" },
 
-    {
-        es: "aparentar",
-        en: "to pretend"
-    },
+    { es: "aparentar", en: "to pretend" },
 
-    {
-        es: "la carcajada",
-        en: "burst of laughter"
-    },
+    { es: "la carcajada", en: "burst of laughter" },
 
-    {
-        es: "distinguir",
-        en: "to distinguish"
-    },
+    { es: "distinguir", en: "to distinguish" },
 
-    {
-        es: "el sacrificio",
-        en: "sacrifice"
-    }
+    { es: "el sacrificio", en: "sacrifice" }
 
 ];
 
@@ -758,18 +1001,27 @@ let paused = false;
 let pendingSpeech = null;
 let pendingDelay = null;
 
+let optionsOpen = false;
+
 const speechSupported =
     "speechSynthesis" in window &&
     "SpeechSynthesisUtterance" in window;
 
 
 /* =========================================
-   CARD DISPLAY
+   STATUS
    ========================================= */
 
 function setStatus(message) {
+
     get("status").textContent = message;
+
 }
+
+
+/* =========================================
+   CARD DISPLAY
+   ========================================= */
 
 function render() {
 
@@ -793,8 +1045,14 @@ function render() {
         flipped
     );
 
+    get("cardHint").textContent =
+        playingAll && get("syncCards").checked
+        ? "Automatic listening mode"
+        : "Click to flip the card";
+
     get("counter").textContent =
-        "CARD " + (current + 1) + " OF " + cards.length;
+        "CARD " + (current + 1) +
+        " OF " + cards.length;
 
     get("progressBar").style.width =
         ((current + 1) / cards.length * 100) + "%";
@@ -821,9 +1079,103 @@ function render() {
 
 function flipCard() {
 
+    if (playingAll && get("syncCards").checked) {
+        return;
+    }
+
     flipped = !flipped;
 
     render();
+
+}
+
+
+/* =========================================
+   SYNCHRONIZED CARD DISPLAY
+   ========================================= */
+
+function showLanguage(language) {
+
+    const frontLanguage =
+        direction === "es-en" ? "es" : "en";
+
+    flipped = language !== frontLanguage;
+
+    render();
+
+}
+
+
+/* =========================================
+   SETTINGS PANEL
+   ========================================= */
+
+function setOptions(open, moveFocus = true) {
+
+    optionsOpen = open;
+
+    get("studyView").hidden = open;
+
+    get("optionsPanel").hidden = !open;
+
+    get("toggleOptions").setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+    get("optionsButtonText").textContent =
+        open
+        ? "← Back to Flashcards"
+        : "⚙ Listening & Study Options";
+
+    get("optionsArrow").textContent =
+        open ? "▲" : "▼";
+
+    if (moveFocus) {
+
+        if (open) {
+
+            get("speed").focus();
+
+        } else {
+
+            get("toggleOptions").focus();
+
+        }
+
+    }
+
+}
+
+function resetSettings() {
+
+    cancelPlayback();
+
+    get("speed").value = "1";
+
+    get("languagePause").value = "3000";
+
+    get("autoPronunciation").value = "off";
+
+    get("audioOrder").value = "es-en";
+
+    get("playLanguage").value = "both";
+
+    get("cardPause").value = "2000";
+
+    get("syncCards").checked = true;
+
+    get("repeat").checked = false;
+
+    direction = "es-en";
+
+    get("direction").value = direction;
+
+    flipped = false;
+
+    render();
+
+    setStatus("Default settings restored.");
 
 }
 
@@ -881,14 +1233,19 @@ function findVoice(language) {
 
 
 /* =========================================
-   PLAYBACK CONTROLS
+   PLAYER CONTROLS
    ========================================= */
 
 function updatePlayer() {
 
-    get("playAll").disabled = playingAll;
+    const synchronized =
+        playingAll && get("syncCards").checked;
 
-    get("pause").disabled = !playingAll;
+    get("playAll").disabled =
+        !speechSupported || playingAll;
+
+    get("pause").disabled =
+        !playingAll;
 
     get("stop").disabled =
         !playingAll &&
@@ -898,6 +1255,22 @@ function updatePlayer() {
     get("pause").textContent =
         paused ? "▶ Resume" : "⏸ Pause";
 
+    get("flashcard").disabled = synchronized;
+
+    get("flip").disabled = synchronized;
+
+    get("listenSpanish").disabled =
+        !speechSupported;
+
+    get("listenEnglish").disabled =
+        !speechSupported;
+
+    get("listenBoth").disabled =
+        !speechSupported;
+
+    get("autoPronunciation").disabled =
+        !speechSupported;
+
 }
 
 function cancelPlayback(message = "") {
@@ -905,6 +1278,7 @@ function cancelPlayback(message = "") {
     playbackId++;
 
     playingAll = false;
+
     paused = false;
 
     if (pendingDelay) {
@@ -936,10 +1310,15 @@ function cancelPlayback(message = "") {
         window.speechSynthesis.cancel();
 
         if (window.speechSynthesis.paused) {
+
             window.speechSynthesis.resume();
+
         }
 
     }
+
+    get("cardHint").textContent =
+        "Click to flip the card";
 
     setStatus(message);
 
@@ -977,7 +1356,9 @@ function scheduleDelay(delay) {
 function wait(milliseconds, id) {
 
     if (id !== playbackId) {
+
         return Promise.resolve(false);
+
     }
 
     return new Promise(resolve => {
@@ -985,9 +1366,13 @@ function wait(milliseconds, id) {
         const delay = {
 
             id: id,
+
             remaining: milliseconds,
+
             started: 0,
+
             timer: null,
+
             resolve: resolve
 
         };
@@ -995,7 +1380,9 @@ function wait(milliseconds, id) {
         pendingDelay = delay;
 
         if (!paused) {
+
             scheduleDelay(delay);
+
         }
 
         updatePlayer();
@@ -1022,7 +1409,9 @@ function speak(text, language, id) {
     }
 
     if (id !== playbackId) {
+
         return Promise.resolve(false);
+
     }
 
     return new Promise(resolve => {
@@ -1038,21 +1427,28 @@ function speak(text, language, id) {
         if (voice) {
 
             utterance.voice = voice;
+
             utterance.lang = voice.lang;
 
         }
 
-        utterance.rate = Number(get("speed").value);
+        utterance.rate =
+            Number(get("speed").value);
 
         utterance.pitch = 1;
+
         utterance.volume = 1;
 
         const request = {
+
             utterance: utterance,
+
             resolve: resolve
+
         };
 
         activeSpeech = utterance;
+
         pendingSpeech = request;
 
         function finish(success, message = "") {
@@ -1060,6 +1456,7 @@ function speak(text, language, id) {
             if (pendingSpeech !== request) return;
 
             pendingSpeech = null;
+
             activeSpeech = null;
 
             if (id === playbackId) {
@@ -1078,11 +1475,32 @@ function speak(text, language, id) {
 
         utterance.onstart = () => {
 
-            if (id !== playbackId) return;
+            if (
+                id !== playbackId ||
+                pendingSpeech !== request
+            ) return;
+
+            /*
+               Synchronize the visible card only
+               during continuous playback.
+            */
+
+            if (
+                playingAll &&
+                get("syncCards").checked
+            ) {
+
+                showLanguage(language);
+
+            }
 
             setStatus(
 
-                language === "es"
+                paused
+
+                ? "Playback paused."
+
+                : language === "es"
 
                 ? "Playing Spanish pronunciation..."
 
@@ -1170,28 +1588,47 @@ async function pronounceCard(card, mode, id) {
             spanishFirst ? "en" : "es";
 
         const firstCompleted = await speak(
+
             card[first],
+
             first,
+
             id
+
         );
 
-        if (!firstCompleted) return false;
+        if (
+            !firstCompleted ||
+            id !== playbackId
+        ) return false;
 
         setStatus(
-            "Think of the translation..."
+            paused
+            ? "Playback paused."
+            : "Think of the translation..."
         );
 
         const pauseCompleted = await wait(
+
             Number(get("languagePause").value),
+
             id
+
         );
 
-        if (!pauseCompleted) return false;
+        if (
+            !pauseCompleted ||
+            id !== playbackId
+        ) return false;
 
         return speak(
+
             card[second],
+
             second,
+
             id
+
         );
 
     }
@@ -1205,13 +1642,19 @@ async function manualPronunciation(mode) {
     const id = cancelPlayback();
 
     await pronounceCard(
+
         cards[current],
+
         mode,
+
         id
+
     );
 
     if (id === playbackId) {
+
         updatePlayer();
+
     }
 
 }
@@ -1242,11 +1685,14 @@ function moveCard(amount) {
     cancelPlayback();
 
     current = Math.max(
+
         0,
+
         Math.min(
             cards.length - 1,
             current + amount
         )
+
     );
 
     flipped = false;
@@ -1273,6 +1719,7 @@ function shuffleCards() {
     }
 
     current = 0;
+
     flipped = false;
 
     render();
@@ -1290,7 +1737,10 @@ function restartCards() {
     cards = [...vocabulary];
 
     current = 0;
+
     flipped = false;
+
+    setOptions(false, false);
 
     render();
 
@@ -1319,7 +1769,15 @@ async function playAllCards() {
 
     }
 
+    /*
+       Close the settings panel so the student
+       can see the cards during playback.
+    */
+
+    setOptions(false, false);
+
     playingAll = true;
+
     paused = false;
 
     updatePlayer();
@@ -1331,23 +1789,55 @@ async function playAllCards() {
         id === playbackId
     ) {
 
+        const mode =
+            get("playLanguage").value;
+
         flipped = false;
 
-        render();
+        /*
+           Show the first spoken language
+           before playback begins.
+        */
+
+        if (get("syncCards").checked) {
+
+            let firstLanguage;
+
+            if (mode === "both") {
+
+                firstLanguage =
+                    get("audioOrder").value === "es-en"
+                    ? "es"
+                    : "en";
+
+            } else {
+
+                firstLanguage = mode;
+
+            }
+
+            showLanguage(firstLanguage);
+
+        } else {
+
+            render();
+
+        }
 
         const success = await pronounceCard(
 
             cards[current],
 
-            get("playLanguage").value,
+            mode,
 
             id
 
         );
 
-        if (!success || id !== playbackId) {
-            break;
-        }
+        if (
+            !success ||
+            id !== playbackId
+        ) break;
 
         const lastCard =
             current === cards.length - 1;
@@ -1363,7 +1853,15 @@ async function playAllCards() {
 
         }
 
-        setStatus("Next card in a moment...");
+        setStatus(
+
+            paused
+
+            ? "Playback paused."
+
+            : "Next card in a moment..."
+
+        );
 
         const delayCompleted = await wait(
 
@@ -1376,9 +1874,7 @@ async function playAllCards() {
         if (
             !delayCompleted ||
             id !== playbackId
-        ) {
-            break;
-        }
+        ) break;
 
         if (lastCard) {
 
@@ -1395,7 +1891,10 @@ async function playAllCards() {
     if (id !== playbackId) return;
 
     playingAll = false;
+
     paused = false;
+
+    render();
 
     if (completed) {
 
@@ -1437,7 +1936,10 @@ function togglePause() {
 
         }
 
-        if (activeSpeech && speechSupported) {
+        if (
+            activeSpeech &&
+            speechSupported
+        ) {
 
             window.speechSynthesis.pause();
 
@@ -1471,71 +1973,143 @@ function togglePause() {
 
 
 /* =========================================
-   EVENT LISTENERS
+   FLASHCARD EVENT LISTENERS
    ========================================= */
 
 get("flashcard").addEventListener(
+
     "click",
+
     flipCard
+
 );
 
 get("flip").addEventListener(
+
     "click",
+
     flipCard
+
 );
 
 get("listenSpanish").addEventListener(
+
     "click",
+
     () => manualPronunciation("es")
+
 );
 
 get("listenEnglish").addEventListener(
+
     "click",
+
     () => manualPronunciation("en")
+
 );
 
 get("listenBoth").addEventListener(
+
     "click",
+
     () => manualPronunciation("both")
+
 );
 
 get("previous").addEventListener(
+
     "click",
+
     () => moveCard(-1)
+
 );
 
 get("next").addEventListener(
+
     "click",
+
     () => moveCard(1)
+
 );
 
 get("shuffle").addEventListener(
+
     "click",
+
     shuffleCards
+
 );
 
 get("restart").addEventListener(
+
     "click",
+
     restartCards
+
 );
 
+
+/* =========================================
+   PLAYER EVENT LISTENERS
+   ========================================= */
+
 get("playAll").addEventListener(
+
     "click",
+
     playAllCards
+
 );
 
 get("pause").addEventListener(
+
     "click",
+
     togglePause
+
 );
 
 get("stop").addEventListener(
+
     "click",
+
     () => cancelPlayback("Playback stopped.")
+
+);
+
+
+/* =========================================
+   SETTINGS EVENT LISTENERS
+   ========================================= */
+
+get("toggleOptions").addEventListener(
+
+    "click",
+
+    () => setOptions(!optionsOpen)
+
+);
+
+get("returnToCards").addEventListener(
+
+    "click",
+
+    () => setOptions(false)
+
+);
+
+get("resetSettings").addEventListener(
+
+    "click",
+
+    resetSettings
+
 );
 
 get("direction").addEventListener(
+
     "change",
+
     event => {
 
         cancelPlayback();
@@ -1549,10 +2123,13 @@ get("direction").addEventListener(
         autoPronounce();
 
     }
+
 );
 
 get("autoPronunciation").addEventListener(
+
     "change",
+
     () => {
 
         if (playingAll) return;
@@ -1562,21 +2139,61 @@ get("autoPronunciation").addEventListener(
         autoPronounce();
 
     }
+
 );
 
+get("syncCards").addEventListener(
+
+    "change",
+
+    () => {
+
+        render();
+
+    }
+
+);
+
+
+/* =========================================
+   KEYBOARD NAVIGATION
+   ========================================= */
+
 document.addEventListener(
+
     "keydown",
+
     event => {
+
+        if (
+            event.key === "Escape" &&
+            optionsOpen
+        ) {
+
+            event.preventDefault();
+
+            setOptions(false);
+
+            return;
+
+        }
+
+        if (optionsOpen) return;
 
         const tag =
             event.target.tagName.toLowerCase();
 
         if (
-            ["input", "select", "textarea", "button", "summary"]
+
+            ["input", "select", "textarea", "button"]
             .includes(tag)
+
         ) return;
 
-        if (event.key === "ArrowLeft") {
+        if (
+            event.key === "ArrowLeft" &&
+            current > 0
+        ) {
 
             event.preventDefault();
 
@@ -1584,7 +2201,10 @@ document.addEventListener(
 
         }
 
-        if (event.key === "ArrowRight") {
+        if (
+            event.key === "ArrowRight" &&
+            current < cards.length - 1
+        ) {
 
             event.preventDefault();
 
@@ -1593,11 +2213,15 @@ document.addEventListener(
         }
 
     }
+
 );
 
 window.addEventListener(
+
     "pagehide",
+
     () => cancelPlayback()
+
 );
 
 
@@ -1610,15 +2234,14 @@ if (speechSupported) {
     loadVoices();
 
     window.speechSynthesis.addEventListener(
+
         "voiceschanged",
+
         loadVoices
+
     );
 
 } else {
-
-    get("listenSpanish").disabled = true;
-    get("listenEnglish").disabled = true;
-    get("listenBoth").disabled = true;
 
     setStatus(
         "Audio is unavailable in this browser."
@@ -1627,14 +2250,6 @@ if (speechSupported) {
 }
 
 render();
-
-if (!speechSupported) {
-
-    get("playAll").disabled = true;
-
-    get("autoPronunciation").disabled = true;
-
-}
 
 </script>
 
