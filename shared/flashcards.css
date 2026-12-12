@@ -1,0 +1,572 @@
+/* =====================================================
+   SPANISH WITH VAZQUEZ
+   Universal Flashcards — Stylesheet
+   Version 1.0
+   ===================================================== */
+
+:root {
+    --navy: #192c3d;
+    --blue: #294b65;
+    --gold: #b08a48;
+    --light-gold: #e3c58d;
+    --ivory: #f7f2e9;
+    --parchment: #e8dcc5;
+    --brown: #49382d;
+    --border: #d4c4a6;
+    --muted-gold: #80602f;
+    --white: #ffffff;
+}
+
+/* GENERAL SETTINGS */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+    background: var(--white);
+    color: var(--brown);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* APPLICATION CONTAINER */
+
+.app {
+    max-width: 850px;
+    margin: 0 auto;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--ivory);
+}
+
+/* HEADER */
+
+header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 16px 22px;
+    border-bottom: 4px solid var(--gold);
+}
+
+.course {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--light-gold);
+}
+
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin: 7px 0;
+}
+
+.subtitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--light-gold);
+    line-height: 1.4;
+}
+
+/* MAIN CONTENT */
+
+main {
+    padding: 18px 20px;
+}
+
+.instructions {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+/* STUDY MODE */
+
+.settings {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* BUTTONS AND SELECT MENUS */
+
+button,
+select {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 9px 13px;
+    background: var(--white);
+    color: var(--navy);
+}
+
+button {
+    min-height: 38px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+    background: var(--parchment);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+select {
+    cursor: pointer;
+}
+
+select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+label {
+    font-size: 13px;
+}
+
+/* CARD COUNTER */
+
+.counter {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--muted-gold);
+    margin-bottom: 9px;
+}
+
+/* PROGRESS BAR */
+
+.progress {
+    height: 5px;
+    background: var(--parchment);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.25s ease;
+}
+
+/* FLASHCARD */
+
+.flashcard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 200px;
+    padding: 22px 15px;
+    background: var(--white);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+    cursor: pointer;
+}
+
+.flashcard:hover:not(:disabled) {
+    background: #fffdf8;
+}
+
+/* TRANSLATION SIDE */
+
+.flashcard.reversed {
+    background: #efe5d1;
+}
+
+.flashcard.reversed:hover:not(:disabled) {
+    background: #efe5d1;
+}
+
+/* KEEP CARD COLORS DURING AUTOMATIC PLAYBACK */
+
+.flashcard:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+/* CARD CONTENT */
+
+.language {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--brown);
+    margin-bottom: 22px;
+}
+
+.word {
+    display: block;
+    max-width: 100%;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: normal;
+    line-height: 1.3;
+    color: var(--navy);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.card-hint {
+    font-size: 13px;
+    color: var(--brown);
+    margin-top: 25px;
+}
+
+/* PRONUNCIATION CONTROLS */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+/* PRIMARY BUTTONS */
+
+button.primary {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+button.primary:hover:not(:disabled) {
+    background: var(--blue);
+}
+
+/* SECONDARY BUTTONS */
+
+button.secondary {
+    background: var(--parchment);
+    color: var(--navy);
+    border-color: var(--gold);
+}
+
+button.secondary:hover:not(:disabled) {
+    background: #dccba9;
+}
+
+/* CARD NAVIGATION */
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+/* PLAYBACK STATUS */
+
+.status {
+    min-height: 18px;
+    margin: 9px 0;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--brown);
+}
+
+/* LISTENING AND STUDY OPTIONS BUTTON */
+
+.options-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 14px;
+    margin-top: 12px;
+}
+
+.options-toggle:hover:not(:disabled) {
+    background: #dccba9;
+}
+
+/* OPTIONS PANEL */
+
+.options-panel {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fffdf8;
+}
+
+.options-heading {
+    background: var(--parchment);
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.options-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: normal;
+    color: var(--navy);
+    margin: 0 0 5px;
+}
+
+.options-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--brown);
+    margin: 0;
+}
+
+.options-content {
+    padding: 15px;
+}
+
+/* OPTIONS GRID */
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+}
+
+.option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.option label {
+    line-height: 1.4;
+}
+
+.option select {
+    padding: 7px 8px;
+    max-width: 145px;
+    font-size: 12px;
+}
+
+/* CHECKBOX OPTIONS */
+
+.check-options {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.check-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 8px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.check-description {
+    display: block;
+    font-size: 12px;
+    color: var(--brown);
+    margin-top: 3px;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--navy);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+}
+
+/* OPTIONS PANEL BUTTONS */
+
+.options-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+/* CONTINUOUS PLAYBACK CONTROLS */
+
+.player {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.player button {
+    font-size: 13px;
+    min-height: 36px;
+    padding: 8px 12px;
+}
+
+.player-note {
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--brown);
+    margin: 8px 0 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    border-top: 3px solid var(--gold);
+    padding: 13px;
+    text-align: center;
+}
+
+.brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    color: var(--light-gold);
+}
+
+.motto {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--light-gold);
+    margin-top: 6px;
+}
+
+/* =====================================================
+   MOBILE DEVICES
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 5px;
+    }
+
+    header {
+        padding: 14px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .instructions {
+        font-size: 13px;
+    }
+
+    .flashcard {
+        min-height: 165px;
+        padding: 15px 10px;
+    }
+
+    .language {
+        margin-bottom: 16px;
+    }
+
+    .card-hint {
+        margin-top: 18px;
+    }
+
+    button,
+    select {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .actions {
+        gap: 6px;
+    }
+
+    .navigation {
+        gap: 5px;
+    }
+
+    .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .option select {
+        min-width: 110px;
+    }
+
+    .options-content {
+        padding: 12px;
+    }
+
+    .player {
+        gap: 6px;
+    }
+
+    .player button {
+        font-size: 12px;
+        padding: 7px 9px;
+    }
+
+    .motto {
+        font-size: 13px;
+    }
+}
+
+/* ACCESSIBILITY — REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* =====================================================
+   END OF UNIVERSAL STYLESHEET
+   Spanish with Vazquez
+   ===================================================== */
