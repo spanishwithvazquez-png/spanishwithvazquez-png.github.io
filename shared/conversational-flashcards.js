@@ -1,7 +1,7 @@
 /* =====================================================
    SPANISH WITH VAZQUEZ
    Conversational Flashcards — Interactive Engine
-   Version 1.0
+   Version 1.1
    ===================================================== */
 
 (() => {
@@ -618,16 +618,23 @@ Cada palabra tiene memoria.
         voices = window.speechSynthesis.getVoices();
     }
 
-    function findVoice() {
-
+    function findVoicePair() {
         loadVoices();
-
-        const lang = voice =>
-            voice.lang.toLowerCase().replace(/_/g, "-");
-
-        return voices.find(voice => lang(voice) === "es-mx") ||
-            voices.find(voice => /^es-(us|419|co|ar|cl|pe)$/.test(lang(voice))) ||
-            voices.find(voice => /^es(?:-|$)/.test(lang(voice))) || null;
+        const lang = voice => voice.lang.toLowerCase().replace(/_/g, "-");
+        const rank = voice => lang(voice) === "es-mx" ? 0 :
+            /^es-(us|419|co|ar|cl|pe)$/.test(lang(voice)) ? 1 : 2;
+        const spanish = voices.filter(v => /^es(?:-|$)/.test(lang(v)))
+            .sort((a, b) => rank(a) - rank(b));
+        // Web Speech does not expose gender; recognizable names are hints.
+        const female = /\b(female|woman|sabina|dalia|paulina|helena|laura|monica|mónica|paloma|lucia|lucía|elvira|ximena|salome|salomé|catalina|camila|sofia|sofía|maria|maría|angelica|angélica|isabella|valentina|lupe|penelope|penélope)\b/i;
+        const male = /\b(male|man|jorge|raul|raúl|pablo|diego|alvaro|álvaro|alonso|andres|andrés|carlos|juan|miguel|rodrigo|tomas|tomás|enrique|javier|pedro|mateo|luis|marcelo|gonzalo|manuel)\b/i;
+        const question = spanish.find(v => female.test(v.name)) ||
+            spanish.find(v => !male.test(v.name)) || spanish[0] || null;
+        const distinct = v => question && v.voiceURI !== question.voiceURI;
+        const answer = spanish.find(v => distinct(v) && male.test(v.name)) ||
+            spanish.find(v => distinct(v) && !female.test(v.name)) ||
+            spanish.find(distinct) || question;
+        return { question, answer };
     }
 
     /* =================================================
@@ -795,7 +802,8 @@ Cada palabra tiene memoria.
             const utterance =
                 new SpeechSynthesisUtterance(text);
 
-            const voice = findVoice();
+            const pair = findVoicePair();
+            const voice = language === "es" ? pair.question : pair.answer;
 
             utterance.lang = voice ? voice.lang : "es-MX";
 
@@ -806,7 +814,9 @@ Cada palabra tiene memoria.
             utterance.rate =
                 Number(get("speed").value);
 
-            utterance.pitch = 1;
+            const sharedVoice = !pair.question || !pair.answer ||
+                pair.question.voiceURI === pair.answer.voiceURI;
+            utterance.pitch = sharedVoice ? (language === "es" ? 1.12 : 0.88) : 1;
 
             utterance.volume = 1;
 
