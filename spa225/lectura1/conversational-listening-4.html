@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversational Listening 4 — Stories and Anecdotes</title>
+    <link rel="stylesheet" href="/shared/conversational-listening.css">
+</head>
+<body>
+
+<div id="conversational-listening-app"></div>
+
+<script>
+window.conversationalListeningConfig = {
+    title: "Conversational Listening 4",
+    subtitle: "Stories and Anecdotes",
+
+    questions: [
+        {
+            question: "¿Por qué tuvo que inclinar la cabeza Jacinta cuando entró en el taller de José?",
+            answers: [
+                {text: "Porque llevaba un sombrero enorme.", correct: true},
+                {text: "Porque la puerta estaba cerrada.", correct: false},
+                {text: "Porque le dolía el cuello.", correct: false},
+                {text: "Porque buscaba algo en el suelo.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué hacía normalmente Jacinta mientras José trabajaba en sus grabados?",
+            answers: [
+                {text: "Pasaba la tarde conversando con él.", correct: true},
+                {text: "Le preparaba la comida.", correct: false},
+                {text: "Le ayudaba a preparar las tintas.", correct: false},
+                {text: "Leía los periódicos de la capital.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué hizo José cuando encontró un dibujo antiguo entre sus papeles?",
+            answers: [
+                {text: "Recordó las conversaciones con Jacinta y comenzó a esbozar una figura.", correct: true},
+                {text: "Guardó el dibujo porque no le gustaba.", correct: false},
+                {text: "Buscó a Jacinta porque quería regalarle el dibujo.", correct: false},
+                {text: "Llamó a Pedroza porque necesitaba su ayuda.", correct: false}
+            ]
+        },
+        {
+            question: "¿Por qué entró José en la sombrerería donde conoció a Jacinta?",
+            answers: [
+                {text: "Porque necesitaba un sombrero nuevo, pues el suyo comenzaba a mostrar los estragos de los años.", correct: true},
+                {text: "Porque quería vender algunos de sus grabados.", correct: false},
+                {text: "Porque buscaba un regalo para una amiga.", correct: false},
+                {text: "Porque deseaba hablar con el dueño de la tienda.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué le dijo Jacinta a José cuando él le explicó que dibujaba calaveras?",
+            answers: [
+                {text: "Que necesitaba un sombrero que lo hiciera parecer vivo.", correct: true},
+                {text: "Que quería aprender a dibujar calaveras.", correct: false},
+                {text: "Que no le gustaban sus grabados.", correct: false},
+                {text: "Que quería que dibujara su retrato.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué tiempo hacía cuando Jacinta llegó a la Ciudad de México?",
+            answers: [
+                {text: "Llovía.", correct: true},
+                {text: "Hacía mucho calor.", correct: false},
+                {text: "Hacía mucho viento.", correct: false},
+                {text: "Nevaba.", correct: false}
+            ]
+        },
+        {
+            question: "¿Por qué dijo Daniel que Posada habría encontrado mucha inspiración en Octavio?",
+            answers: [
+                {text: "Porque Octavio defendía precisamente las apariencias sociales que Posada criticaba.", correct: true},
+                {text: "Porque Octavio conocía muy bien las técnicas del grabado.", correct: false},
+                {text: "Porque Octavio tenía muchos amigos pintores.", correct: false},
+                {text: "Porque Octavio coleccionaba las obras de Posada.", correct: false}
+            ]
+        },
+        {
+            question: "¿Cómo reaccionó Octavio cuando Camila le preguntó si quería decir que todos íbamos a morir?",
+            answers: [
+                {text: "Aceptó la explicación de Camila, pero insistió en que su manera de expresarla era más sofisticada.", correct: true},
+                {text: "Cambió de tema porque no sabía qué contestar.", correct: false},
+                {text: "Se enojó porque Camila no comprendía sus explicaciones.", correct: false},
+                {text: "Se despidió porque tenía prisa.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué diferencia había entre las preferencias musicales de Don Folías y las de la Calavera del Fandango?",
+            answers: [
+                {text: "Don Folías prefería el vals y Fandango el jarabe.", correct: true},
+                {text: "Los dos preferían los bailes franceses.", correct: false},
+                {text: "Don Folías prefería el jarabe y Fandango el vals.", correct: false},
+                {text: "A ninguno de los dos le gustaba bailar.", correct: false}
+            ]
+        },
+        {
+            question: "¿Por qué consideraba Fandango que José les había hecho un gran favor al convertirlos en calaveras?",
+            answers: [
+                {text: "Porque les permitió ser amigos a pesar de sus diferencias sociales.", correct: true},
+                {text: "Porque les permitió conservar sus riquezas.", correct: false},
+                {text: "Porque les enseñó a bailar el vals y el jarabe.", correct: false},
+                {text: "Porque los convirtió en personajes de la alta sociedad.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué hacías cuando empezó a llover ayer?",
+            answers: [
+                {text: "Caminaba por el parque con mi perro.", correct: true},
+                {text: "Empezó a llover a las cuatro de la tarde.", correct: false},
+                {text: "Llovió durante casi dos horas.", correct: false},
+                {text: "Hacía bastante frío.", correct: false}
+            ]
+        },
+        {
+            question: "¿Dónde estabas cuando recibiste la noticia?",
+            answers: [
+                {text: "Estaba en la oficina hablando con un compañero.", correct: true},
+                {text: "Recibí la noticia por teléfono.", correct: false},
+                {text: "Me sorprendió mucho la noticia.", correct: false},
+                {text: "Mi hermana me dio la noticia.", correct: false}
+            ]
+        },
+        {
+            question: "¿Por qué llegaste tarde a la reunión?",
+            answers: [
+                {text: "Porque había mucho tráfico en la carretera.", correct: true},
+                {text: "La reunión empezó a las nueve.", correct: false},
+                {text: "Llegué unos veinte minutos tarde.", correct: false},
+                {text: "La reunión era en el centro de la ciudad.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué pasó mientras preparabas la cena?",
+            answers: [
+                {text: "Sonó el teléfono y dejé de cocinar para contestar.", correct: true},
+                {text: "Preparaba una sopa de verduras.", correct: false},
+                {text: "La cena estaba casi lista.", correct: false},
+                {text: "Mi esposo estaba en la sala.", correct: false}
+            ]
+        },
+        {
+            question: "¿Cómo conociste a tu mejor amigo?",
+            answers: [
+                {text: "Lo conocí cuando los dos estudiábamos en la universidad.", correct: true},
+                {text: "Era una persona muy simpática.", correct: false},
+                {text: "Vivía cerca de mi casa.", correct: false},
+                {text: "Teníamos muchos intereses en común.", correct: false}
+            ]
+        },
+        {
+            question: "¿Por qué decidiste comprar otro automóvil?",
+            answers: [
+                {text: "Porque mi automóvil anterior tenía muchos problemas mecánicos.", correct: true},
+                {text: "Compré un automóvil de color azul.", correct: false},
+                {text: "Fui a la agencia con mi hermano.", correct: false},
+                {text: "Pagué una parte en efectivo.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué tiempo hacía cuando llegaste a la playa?",
+            answers: [
+                {text: "Hacía calor y brillaba el sol.", correct: true},
+                {text: "Llegué poco antes del mediodía.", correct: false},
+                {text: "Había muchos turistas en la playa.", correct: false},
+                {text: "Fui a la playa con mi familia.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué encontraste mientras limpiabas tu habitación?",
+            answers: [
+                {text: "Encontré unas fotografías de cuando era niño.", correct: true},
+                {text: "Limpiaba mi habitación todos los sábados.", correct: false},
+                {text: "Mi habitación era bastante pequeña.", correct: false},
+                {text: "Tardé casi dos horas en limpiarla.", correct: false}
+            ]
+        },
+        {
+            question: "¿Cómo te sentías antes de presentar tu primer examen de español?",
+            answers: [
+                {text: "Estaba un poco nervioso porque no conocía bien los verbos irregulares.", correct: true},
+                {text: "Presenté el examen el lunes por la mañana.", correct: false},
+                {text: "Estudié con dos compañeros de clase.", correct: false},
+                {text: "Obtuve una buena calificación.", correct: false}
+            ]
+        },
+        {
+            question: "¿Por qué decidiste visitar México por primera vez?",
+            answers: [
+                {text: "Porque me interesaban mucho la historia y la cultura mexicanas.", correct: true},
+                {text: "Viajé a México con unos amigos.", correct: false},
+                {text: "Visité varios museos y sitios arqueológicos.", correct: false},
+                {text: "Pasé dos semanas en la Ciudad de México.", correct: false}
+            ]
+        }
+    ]
+};
+</script>
+
+<script src="/shared/conversational-listening.js"></script>
+
+</body>
+</html>
