@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversational Listening 5 — Experiences and Reflections</title>
+    <link rel="stylesheet" href="/shared/conversational-listening.css">
+</head>
+<body>
+
+<div id="conversational-listening-app"></div>
+
+<script>
+window.conversationalListeningConfig = {
+    title: "Conversational Listening 5",
+    subtitle: "Experiences and Reflections",
+
+    questions: [
+        {
+            question: "¿Con qué adornó José el enorme sombrero de la figura que estaba dibujando?",
+            answers: [
+                {text: "Con largas plumas de avestruz.", correct: true},
+                {text: "Con flores de distintos colores.", correct: false},
+                {text: "Con pequeñas piedras preciosas.", correct: false},
+                {text: "Con cintas de seda francesa.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué personajes reconoció Frida cuando observó el mural de Diego?",
+            answers: [
+                {text: "A José Guadalupe Posada y a Diego representado como niño.", correct: true},
+                {text: "A la emperatriz Carlota y a Maximiliano.", correct: false},
+                {text: "A Jacinta y a su amiga francesa.", correct: false},
+                {text: "A Pedroza y a su joven aprendiz.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué quería Diego al incluir a la Catrina entre los personajes de su mural?",
+            answers: [
+                {text: "Quería que estuviera entre todos ellos, con su sombrero francés y sus huesos mexicanos.", correct: true},
+                {text: "Quería representar exclusivamente a las damas de la alta sociedad.", correct: false},
+                {text: "Quería rendir homenaje a la moda francesa.", correct: false},
+                {text: "Quería mostrar cómo se vestían las mujeres durante el Imperio de Maximiliano.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué comprendió el joven José después de escuchar los consejos de Pedroza?",
+            answers: [
+                {text: "Que un dibujo podía hacer reír, pero también revelar verdades que muchas personas preferían ocultar.", correct: true},
+                {text: "Que necesitaba aprender a dibujar rostros más realistas.", correct: false},
+                {text: "Que debía abandonar su trabajo en el taller.", correct: false},
+                {text: "Que los políticos apreciaban mucho las caricaturas.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué hizo Jacinta antes de acostarse, la noche que recibió la invitación a la recepción?",
+            answers: [
+                {text: "Se miró en el espejo y pronunció en voz baja su nuevo nombre.", correct: true},
+                {text: "Escribió una carta a su familia.", correct: false},
+                {text: "Preparó el vestido que llevaba a las fiestas.", correct: false},
+                {text: "Fue al taller de José para pedirle consejo.", correct: false}
+            ]
+        },
+        {
+            question: "Según Diego, ¿qué tenía de maravilloso el trabajo artístico de José Guadalupe Posada?",
+            answers: [
+                {text: "Con unos cuantos trazos podía decir lo que otros necesitaban páginas enteras para explicar.", correct: true},
+                {text: "Utilizaba materiales que importaba de Francia.", correct: false},
+                {text: "Dibujaba retratos que parecían fotografías.", correct: false},
+                {text: "Conocía personalmente a todos los personajes que dibujaba.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué cuestionaba Camila cuando le preguntó a Octavio sobre la Catrina y el Louvre?",
+            answers: [
+                {text: "La relación que Octavio establecía entre el museo francés y la Catrina.", correct: true},
+                {text: "La importancia de los museos mexicanos.", correct: false},
+                {text: "El interés de Daniel por la pintura francesa.", correct: false},
+                {text: "La nacionalidad de Diego Rivera.", correct: false}
+            ]
+        },
+        {
+            question: "¿Por qué resultó irónica la respuesta de Octavio cuando Camila le preguntó por su pintura favorita de Frida Kahlo?",
+            answers: [
+                {text: "Porque evitó responder una pregunta sencilla mientras intentaba parecer intelectualmente superior.", correct: true},
+                {text: "Porque dijo que prefería los grabados de Posada.", correct: false},
+                {text: "Porque reconoció que nunca visitaba los museos.", correct: false},
+                {text: "Porque confundió a Frida Kahlo con otra pintora mexicana.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué extrañaba El Hueso del taller de José?",
+            answers: [
+                {text: "Las conversaciones, el olor de la tinta y las carcajadas de José.", correct: true},
+                {text: "Las visitas de los políticos y los empresarios.", correct: false},
+                {text: "Los elegantes sombreros de las clientas.", correct: false},
+                {text: "Las fiestas que organizaban los artistas.", correct: false}
+            ]
+        },
+        {
+            question: "¿De quiénes se burlaba José en sus grabados?",
+            answers: [
+                {text: "Tanto de los poderosos como de los revolucionarios.", correct: true},
+                {text: "Solamente de los aristócratas.", correct: false},
+                {text: "Exclusivamente de los revolucionarios.", correct: false},
+                {text: "Únicamente de las personas pobres.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué te gustaba hacer de niño que todavía disfrutas?",
+            answers: [
+                {text: "Me gustaba dibujar y todavía dibujo cuando tengo tiempo libre.", correct: true},
+                {text: "Mis hermanos eran mayores que yo.", correct: false},
+                {text: "Pasé mi infancia en un pueblo pequeño.", correct: false},
+                {text: "Mi padre trabajaba en una escuela.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué lugar visitaste que te gustaría volver a visitar?",
+            answers: [
+                {text: "Visité Guanajuato y me gustaría regresar algún día.", correct: true},
+                {text: "Viajé con unos amigos de la universidad.", correct: false},
+                {text: "Pasé una semana de vacaciones.", correct: false},
+                {text: "Compré los boletos por Internet.", correct: false}
+            ]
+        },
+        {
+            question: "¿Por qué te interesaste en la cultura mexicana?",
+            answers: [
+                {text: "Porque de niño escuchaba las historias que me contaban mis abuelos sobre México.", correct: true},
+                {text: "Estudié español durante varios años.", correct: false},
+                {text: "Visité México por primera vez en 2018.", correct: false},
+                {text: "Tengo varios amigos mexicanos.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué diferencias notas entre la manera de vestir de antes y la de ahora?",
+            answers: [
+                {text: "Antes la gente se vestía de manera más formal; ahora prefiere la ropa cómoda e informal.", correct: true},
+                {text: "Ayer compré una camisa y unos pantalones.", correct: false},
+                {text: "Generalmente compro mi ropa por Internet.", correct: false},
+                {text: "Mi abuela tenía muchos vestidos.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué experiencia cambió tu manera de ver el mundo?",
+            answers: [
+                {text: "Un viaje que hice a otro país, donde conocí personas con costumbres muy diferentes de las mías.", correct: true},
+                {text: "Siempre me interesan las noticias internacionales.", correct: false},
+                {text: "Leo el periódico todas las mañanas.", correct: false},
+                {text: "Mi hermano vive en otro país.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué tradición familiar conservas desde tu infancia?",
+            answers: [
+                {text: "Todavía preparo los tamales que mi abuela me enseñó a hacer.", correct: true},
+                {text: "Mis abuelos vivían cerca de nuestra casa.", correct: false},
+                {text: "Mi madre preparaba la comida todos los días.", correct: false},
+                {text: "El año pasado celebramos la Navidad en casa de mi hermana.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué aprendiste de una persona que admirabas cuando eras joven?",
+            answers: [
+                {text: "Aprendí que escuchar a los demás es tan importante como expresar mis propias opiniones.", correct: true},
+                {text: "Mi maestro de historia era una persona muy paciente.", correct: false},
+                {text: "Conocí a mi maestro cuando tenía quince años.", correct: false},
+                {text: "Mi maestro trabajaba en una escuela pública.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué hacías antes para comunicarte con tus amigos y qué haces ahora?",
+            answers: [
+                {text: "Antes les escribía cartas; ahora les envío mensajes por teléfono.", correct: true},
+                {text: "Mis amigos vivían en diferentes ciudades.", correct: false},
+                {text: "Compré mi primer teléfono celular hace muchos años.", correct: false},
+                {text: "Ayer recibí un mensaje de un viejo amigo.", correct: false}
+            ]
+        },
+        {
+            question: "¿Qué opinas de las personas que intentan aparentar lo que no son?",
+            answers: [
+                {text: "Pienso que es más importante ser auténtico que impresionar a los demás.", correct: true},
+                {text: "Conocí a muchas personas elegantes en una fiesta.", correct: false},
+                {text: "Mi abuelo siempre llevaba sombrero.", correct: false},
+                {text: "Cuando era joven, me gustaba comprar ropa elegante.", correct: false}
+            ]
+        },
+        {
+            question: "Después de conocer la historia de la Catrina, ¿cómo interpretas ahora esta figura?",
+            answers: [
+                {text: "Antes pensaba que era solamente una decoración del Día de Muertos; ahora comprendo que también representa una crítica social.", correct: true},
+                {text: "Leí la historia el fin de semana pasado.", correct: false},
+                {text: "Vi varias imágenes de la Catrina en un museo.", correct: false},
+                {text: "Mi familia celebra el Día de Muertos todos los años.", correct: false}
+            ]
+        }
+    ]
+};
+</script>
+
+<script src="/shared/conversational-listening.js"></script>
+
+</body>
+</html>
