@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversational Listening 3 — Describing the Past</title>
+    <link rel="stylesheet" href="/shared/conversational-listening.css">
+</head>
+<body>
+
+<div id="conversational-listening-app"></div>
+
+<script>
+window.conversationalListeningConfig = {
+    title: "Conversational Listening 3",
+    subtitle: "Describing the Past",
+
+    questions: [
+
+        {
+            question: "¿Qué llevaba Frida bajo el brazo cuando visitó a Diego en su taller?",
+            answers: [
+                {text: "Llevaba un pequeño cuaderno.", correct: true},
+                {text: "Llevaba una revista de arte.", correct: false},
+                {text: "Llevaba una colección de grabados.", correct: false},
+                {text: "Llevaba una caja de pinturas.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿A qué tipo de eventos asistía Madame Jacqueline en la capital?",
+            answers: [
+                {text: "Asistía a fiestas de políticos y acompañaba a empresarios al teatro.", correct: true},
+                {text: "Asistía a reuniones de campesinos.", correct: false},
+                {text: "Asistía a exposiciones de jóvenes pintores.", correct: false},
+                {text: "Asistía a reuniones de trabajadores de las imprentas.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué suponían los caballeros cuando conversaban delante de Madame Jacqueline?",
+            answers: [
+                {text: "Suponían que sus conversaciones eran privadas.", correct: true},
+                {text: "Suponían que ella no entendía de política.", correct: false},
+                {text: "Suponían que ella trabajaba para un periódico.", correct: false},
+                {text: "Suponían que ella conocía al presidente de México.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué tareas realizaba José cuando era aprendiz en el taller de Pedroza?",
+            answers: [
+                {text: "Limpiaba las mesas, ordenaba los materiales y escuchaba las instrucciones de su maestro.", correct: true},
+                {text: "Escribía artículos sobre política.", correct: false},
+                {text: "Vendía periódicos en las calles.", correct: false},
+                {text: "Enseñaba a dibujar a otros jóvenes.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué representaban los enormes bolsillos del político en la caricatura del joven José?",
+            answers: [
+                {text: "Representaban la codicia del político.", correct: true},
+                {text: "Representaban su generosidad.", correct: false},
+                {text: "Representaban su buen gusto para vestir.", correct: false},
+                {text: "Representaban su amor por el pueblo.", correct: false}
+            ]
+        },
+
+        {
+            question: "Además del buen gusto de Jacinta, ¿qué apreciaba la elegante clienta de la sombrerería?",
+            answers: [
+                {text: "Apreciaba sus conversaciones y su sentido del humor.", correct: true},
+                {text: "Apreciaba sus conocimientos de política.", correct: false},
+                {text: "Apreciaba su experiencia en la alta sociedad.", correct: false},
+                {text: "Apreciaba sus conocimientos de literatura francesa.", correct: false}
+            ]
+        },
+
+        {
+            question: "Según Daniel, ¿qué criticaba José Guadalupe Posada por medio de sus caricaturas?",
+            answers: [
+                {text: "Criticaba las apariencias sociales.", correct: true},
+                {text: "Criticaba las tradiciones religiosas.", correct: false},
+                {text: "Criticaba las técnicas de los pintores europeos.", correct: false},
+                {text: "Criticaba las costumbres de los campesinos.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué creía Octavio cuando Daniel y Camila hacían comentarios irónicos sobre él?",
+            answers: [
+                {text: "Creía que admiraban su personalidad y sus conocimientos.", correct: true},
+                {text: "Creía que querían abandonar el museo.", correct: false},
+                {text: "Creía que no entendían el mural.", correct: false},
+                {text: "Creía que necesitaban sus consejos.", correct: false}
+            ]
+        },
+
+        {
+            question: "Según El Hueso, ¿cómo era la situación económica de la Catrina antes de que Diego le pintara un vestido?",
+            answers: [
+                {text: "Era tan pobre que no tenía ni dónde caerse muerta.", correct: true},
+                {text: "Era una mujer muy rica.", correct: false},
+                {text: "Pertenecía a una familia aristocrática.", correct: false},
+                {text: "Tenía suficiente dinero para viajar a Europa.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué quería hacer la esposa del señor que visitó el museo?",
+            answers: [
+                {text: "Solamente quería ver la salida.", correct: true},
+                {text: "Quería comprar un grabado de Posada.", correct: false},
+                {text: "Quería tomarse fotografías con las calaveras.", correct: false},
+                {text: "Quería visitar todas las salas del museo.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Cómo eras cuando tenías diez años?",
+            answers: [
+                {text: "Era bastante tímido, pero muy curioso.", correct: true},
+                {text: "Vivía con mis padres y mis hermanos.", correct: false},
+                {text: "Iba a una escuela cerca de mi casa.", correct: false},
+                {text: "Jugaba con mis primos los fines de semana.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿A qué jugabas cuando eras niño?",
+            answers: [
+                {text: "Jugaba al escondite y al fútbol con mis amigos.", correct: true},
+                {text: "Tenía muchos amigos en mi vecindario.", correct: false},
+                {text: "Mi hermano era tres años mayor que yo.", correct: false},
+                {text: "Pasaba mucho tiempo en casa de mis abuelos.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Cómo era la casa donde vivías de niño?",
+            answers: [
+                {text: "Era pequeña y tenía un jardín lleno de árboles.", correct: true},
+                {text: "Vivía allí con toda mi familia.", correct: false},
+                {text: "Estaba cerca de la escuela.", correct: false},
+                {text: "Mis abuelos nos visitaban todos los domingos.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué querías ser cuando eras pequeño?",
+            answers: [
+                {text: "Quería ser veterinario.", correct: true},
+                {text: "Me gustaban mucho los animales.", correct: false},
+                {text: "Mi padre trabajaba en un hospital.", correct: false},
+                {text: "Estudiaba en una escuela pública.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Con quién pasabas las vacaciones de verano?",
+            answers: [
+                {text: "Pasaba las vacaciones con mis abuelos.", correct: true},
+                {text: "Íbamos a la playa todos los años.", correct: false},
+                {text: "Viajábamos en el automóvil de mi padre.", correct: false},
+                {text: "Nadaba todas las mañanas.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué tipo de música escuchabas cuando eras adolescente?",
+            answers: [
+                {text: "Escuchaba principalmente rock y música romántica.", correct: true},
+                {text: "Escuchaba música todas las tardes.", correct: false},
+                {text: "Tenía una colección de discos.", correct: false},
+                {text: "Mis amigos y yo íbamos a muchos conciertos.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿A qué hora te levantabas cuando trabajabas en tu empleo anterior?",
+            answers: [
+                {text: "Me levantaba a las cinco y media de la mañana.", correct: true},
+                {text: "Me despertaba con el sonido de una alarma.", correct: false},
+                {text: "Desayunaba antes de salir de casa.", correct: false},
+                {text: "Iba al trabajo en autobús.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Por qué te gustaba visitar a tus abuelos?",
+            answers: [
+                {text: "Porque me contaban historias de su juventud.", correct: true},
+                {text: "Mis abuelos vivían en un pueblo pequeño.", correct: false},
+                {text: "Los visitaba casi todos los domingos.", correct: false},
+                {text: "Generalmente iba con mis hermanos.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Cómo te vestías cuando ibas a la universidad?",
+            answers: [
+                {text: "Generalmente llevaba pantalones de mezclilla, camisetas y tenis.", correct: true},
+                {text: "Compraba mi ropa en una tienda del centro.", correct: false},
+                {text: "Asistía a clases por las mañanas.", correct: false},
+                {text: "Trabajaba los fines de semana.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué tradiciones celebraban en tu familia cuando eras niño?",
+            answers: [
+                {text: "Celebrábamos la Navidad y preparábamos una cena especial para el Año Nuevo.", correct: true},
+                {text: "Mis tíos vivían cerca de nuestra casa.", correct: false},
+                {text: "Nos reuníamos en casa de mis abuelos.", correct: false},
+                {text: "Mis primos llegaban generalmente por la tarde.", correct: false}
+            ]
+        }
+
+    ]
+};
+</script>
+
+<script src="/shared/conversational-listening.js"></script>
+
+</body>
+</html>
