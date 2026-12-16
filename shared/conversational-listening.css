@@ -1,0 +1,372 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 10px;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #49382d;
+}
+
+.player {
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid #d4c4a6;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f7f2e9;
+}
+
+.header {
+    background: #192c3d;
+    border-bottom: 4px solid #b08a48;
+    padding: 18px 22px;
+    color: white;
+}
+
+.brand {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #e3c58d;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.subtitle {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: #e3c58d;
+}
+
+.content {
+    padding: 20px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #80602f;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    height: 7px;
+    background: #e8dcc5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #b08a48;
+    transition: width 0.25s;
+}
+
+.instructions {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 16px;
+}
+
+.question-panel {
+    background: white;
+    border: 1px solid #d4c4a6;
+    border-radius: 7px;
+    padding: 20px 12px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+button {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid #d4c4a6;
+    border-radius: 5px;
+    padding: 11px 15px;
+    background: white;
+    color: #294b65;
+    touch-action: manipulation;
+}
+
+button:hover:not(:disabled) {
+    background: #eee5d4;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #b08a48;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.primary {
+    background: #192c3d;
+    color: white;
+    border-color: #192c3d;
+}
+
+.primary:hover:not(:disabled) {
+    background: #294b65;
+}
+
+.question-audio {
+    font-size: 16px;
+    padding: 14px 22px;
+}
+
+.speed-label {
+    font-size: 12px;
+    color: #80602f;
+    margin: 16px 0 7px;
+}
+
+.speed-controls {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.speed-controls button {
+    font-size: 12px;
+    padding: 8px 13px;
+}
+
+.speed-controls button.active {
+    background: #e8dcc5;
+    border-color: #b08a48;
+    color: #49382d;
+    font-weight: bold;
+}
+
+.answer-list {
+    display: grid;
+    gap: 9px;
+}
+
+.answer-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid #d4c4a6;
+    border-radius: 6px;
+    padding: 9px 12px;
+}
+
+.answer-row.selected {
+    background: #f3ead8;
+    border-color: #b08a48;
+}
+
+.answer-row.correct {
+    background: #edf5eb;
+    border-color: #59834d;
+}
+
+.answer-row.incorrect {
+    background: #faeeee;
+    border-color: #b96c60;
+}
+
+.answer-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-height: 42px;
+    cursor: pointer;
+}
+
+.answer-choice input {
+    width: 18px;
+    height: 18px;
+    accent-color: #294b65;
+    margin: 0;
+}
+
+.answer-letter {
+    font-size: 16px;
+    font-weight: bold;
+    color: #192c3d;
+}
+
+.answer-audio {
+    background: #f7f2e9;
+    min-width: 105px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.feedback {
+    display: none;
+    padding: 12px 15px;
+    margin-top: 13px;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.feedback.success {
+    display: block;
+    background: #edf5eb;
+    border-left: 4px solid #59834d;
+    color: #365b2d;
+}
+
+.feedback.error {
+    display: block;
+    background: #faeeee;
+    border-left: 4px solid #b96c60;
+    color: #853c32;
+}
+
+.transcript {
+    display: none;
+    background: white;
+    border: 1px solid #d4c4a6;
+    border-radius: 6px;
+    margin-top: 14px;
+    padding: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.transcript h2 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: normal;
+    color: #192c3d;
+    margin: 0 0 10px;
+}
+
+.transcript-question {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.transcript-answer {
+    padding: 8px 0;
+    border-top: 1px solid #e8dcc5;
+}
+
+.transcript-answer.right {
+    color: #365b2d;
+    font-weight: bold;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #d4c4a6;
+}
+
+.navigation button {
+    font-size: 13px;
+}
+
+.audio-status {
+    min-height: 18px;
+    font-size: 12px;
+    text-align: center;
+    color: #80602f;
+    margin-top: 10px;
+}
+
+.results {
+    display: none;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.results h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+    color: #192c3d;
+}
+
+.result-score {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    color: #192c3d;
+    margin: 18px 0;
+}
+
+.result-description {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.result-details {
+    background: white;
+    border: 1px solid #d4c4a6;
+    border-radius: 6px;
+    padding: 14px;
+    margin: 15px auto 20px;
+    max-width: 420px;
+    line-height: 1.8;
+}
+
+.footer {
+    background: #192c3d;
+    border-top: 3px solid #b08a48;
+    color: #e3c58d;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    text-align: center;
+    padding: 14px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 3px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .content {
+        padding: 12px;
+    }
+
+    .answer-row {
+        padding: 7px 10px;
+    }
+
+    .navigation button {
+        padding: 10px 8px;
+    }
+
+    .question-audio {
+        font-size: 14px;
+    }
+}
