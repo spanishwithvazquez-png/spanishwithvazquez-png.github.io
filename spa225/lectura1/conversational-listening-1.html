@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conversational Listening 1 — People, Habits and Opinions</title>
+
+    <link rel="stylesheet" href="/shared/conversational-listening.css">
+</head>
+
+<body>
+
+<div id="conversational-listening-app"></div>
+
+<script>
+window.conversationalListeningConfig = {
+
+    title: "Conversational Listening 1",
+
+    subtitle: "People, Habits and Opinions",
+
+    questions: [
+
+        {
+            question: "¿Qué hace Madame Jacqueline cuando los políticos hablan de sus negocios?",
+            answers: [
+                { text: "Les muestra sus nuevos sombreros.", correct: false },
+                { text: "Escucha atentamente sus conversaciones.", correct: true },
+                { text: "Les enseña a hablar francés.", correct: false },
+                { text: "Les cuenta historias de su infancia.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Por qué se burla José de algunos hombres poderosos?",
+            answers: [
+                { text: "Porque prefieren los sombreros mexicanos.", correct: false },
+                { text: "Porque no conocen sus grabados.", correct: false },
+                { text: "Porque visitan frecuentemente su taller.", correct: false },
+                { text: "Porque desprecian sus propios orígenes.", correct: true }
+            ]
+        },
+
+        {
+            question: "¿Qué le pide Jacinta a José cuando llega a su taller?",
+            answers: [
+                { text: "Le pide café.", correct: true },
+                { text: "Le pide un sombrero nuevo.", correct: false },
+                { text: "Le pide dinero para un vestido.", correct: false },
+                { text: "Le pide una invitación al teatro.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Por qué le recomienda Pedroza a José que tenga cuidado con sus caricaturas?",
+            answers: [
+                { text: "Porque los materiales de la imprenta son muy caros.", correct: false },
+                { text: "Porque José necesita aprender a dibujar mejor.", correct: false },
+                { text: "Porque a los hombres poderosos no siempre les gusta verse ridiculizados.", correct: true },
+                { text: "Porque los periódicos necesitan más ilustraciones.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Qué cualidad de Jacinta aprecia el caballero que le ofrece trabajo en la capital?",
+            answers: [
+                { text: "Su capacidad para escuchar.", correct: true },
+                { text: "Su conocimiento de la moda francesa.", correct: false },
+                { text: "Su experiencia en la fabricación de sombreros.", correct: false },
+                { text: "Su habilidad para hablar otros idiomas.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Por qué le propone la elegante clienta un nombre francés a Jacinta?",
+            answers: [
+                { text: "Porque quiere llevarla a vivir a París.", correct: false },
+                { text: "Porque no comprende su apellido.", correct: false },
+                { text: "Porque Jacinta tiene familiares en Francia.", correct: false },
+                { text: "Porque todo lo francés está de moda en la alta sociedad.", correct: true }
+            ]
+        },
+
+        {
+            question: "Según el licenciado Octavio, ¿qué revela la manera de vestir de una persona?",
+            answers: [
+                { text: "Su edad y su nacionalidad.", correct: false },
+                { text: "Su educación y su posición social.", correct: true },
+                { text: "Su sentido del humor y su personalidad.", correct: false },
+                { text: "Su conocimiento de la historia mexicana.", correct: false }
+            ]
+        },
+
+        {
+            question: "Según Camila, ¿qué nos enseña la Catrina?",
+            answers: [
+                { text: "Que la elegancia depende del dinero.", correct: false },
+                { text: "Que las personas cultas visitan muchos museos.", correct: false },
+                { text: "Que todos somos iguales ante la muerte.", correct: true },
+                { text: "Que el arte solamente es para los intelectuales.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Qué opina la Revolucionaria de los filtros que utilizan las personas para parecer más jóvenes?",
+            answers: [
+                { text: "Piensa que son una pérdida de tiempo.", correct: true },
+                { text: "Piensa que son necesarios para tomar fotografías.", correct: false },
+                { text: "Cree que todas las calaveras necesitan utilizarlos.", correct: false },
+                { text: "Considera que son una forma de expresión artística.", correct: false }
+            ]
+        },
+
+        {
+            question: "Según la Calavera del Fandango, ¿qué tipo de arte les interesa a los dos estudiantes que visitan el museo?",
+            answers: [
+                { text: "El arte de pintar murales.", correct: false },
+                { text: "El arte de fabricar sombreros.", correct: false },
+                { text: "El arte de dibujar caricaturas.", correct: false },
+                { text: "El arte de besar.", correct: true }
+            ]
+        },
+
+        {
+            question: "¿A qué te dedicas actualmente?",
+            answers: [
+                { text: "Vivo cerca de la universidad.", correct: false },
+                { text: "Me dedico a la enseñanza y estudio español por las tardes.", correct: true },
+                { text: "Me levanto a las siete de la mañana.", correct: false },
+                { text: "Me interesa mucho la historia de México.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Con qué frecuencia visitas los museos?",
+            answers: [
+                { text: "Generalmente voy con mi esposa.", correct: false },
+                { text: "Prefiero los museos de historia.", correct: false },
+                { text: "Visito algún museo dos o tres veces al año.", correct: true },
+                { text: "El museo está cerca de mi casa.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Cómo te vistes cuando asistes a una celebración importante?",
+            answers: [
+                { text: "Me visto de manera elegante y llevo ropa de colores oscuros.", correct: true },
+                { text: "Generalmente llego unos minutos antes.", correct: false },
+                { text: "Asisto a las celebraciones con mi familia.", correct: false },
+                { text: "Compro mi ropa en una tienda del centro.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Qué haces cuando tienes tiempo libre?",
+            answers: [
+                { text: "Tengo mucho trabajo durante la semana.", correct: false },
+                { text: "Mis amigos tienen los mismos intereses que yo.", correct: false },
+                { text: "Normalmente tengo tiempo libre los domingos.", correct: false },
+                { text: "Leo novelas, escucho música y paso tiempo con mi familia.", correct: true }
+            ]
+        },
+
+        {
+            question: "¿Por qué prefieres visitar los museos de historia?",
+            answers: [
+                { text: "Los visito durante mis vacaciones.", correct: false },
+                { text: "Porque me interesa conocer las costumbres de otras épocas.", correct: true },
+                { text: "Generalmente los visito con mis hijos.", correct: false },
+                { text: "El museo abre todos los días excepto los lunes.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Qué cualidades buscas en un buen amigo?",
+            answers: [
+                { text: "Busco a mis amigos en las redes sociales.", correct: false },
+                { text: "Mis mejores amigos viven en Arizona.", correct: false },
+                { text: "Busco una persona honesta, generosa y con buen sentido del humor.", correct: true },
+                { text: "Con frecuencia salgo a cenar con mis amigos.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Con quién compartes tus preocupaciones?",
+            answers: [
+                { text: "Comparto mis preocupaciones con mi familia y mis mejores amigos.", correct: true },
+                { text: "Me preocupa mucho mi situación económica.", correct: false },
+                { text: "Generalmente hablo de mis preocupaciones por teléfono.", correct: false },
+                { text: "Prefiero conversar en un lugar tranquilo.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Qué tradiciones conserva tu familia?",
+            answers: [
+                { text: "Mi familia vive en diferentes ciudades.", correct: false },
+                { text: "Nos reunimos en casa de mis abuelos.", correct: false },
+                { text: "Mis hermanos tienen familias muy grandes.", correct: false },
+                { text: "Celebramos el Día de Muertos y ponemos una ofrenda cada año.", correct: true }
+            ]
+        },
+
+        {
+            question: "¿Qué piensas de las personas que le dan demasiada importancia a las apariencias?",
+            answers: [
+                { text: "Muchas tiendas venden ropa elegante.", correct: false },
+                { text: "Pienso que los valores de una persona son más importantes que su apariencia física.", correct: true },
+                { text: "Generalmente compro ropa cuando hay descuentos.", correct: false },
+                { text: "Me gusta observar los retratos de personajes históricos.", correct: false }
+            ]
+        },
+
+        {
+            question: "¿Por qué quieres mejorar tu español?",
+            answers: [
+                { text: "Estudio español tres veces a la semana.", correct: false },
+                { text: "Mi clase de español empieza a las seis de la tarde.", correct: false },
+                { text: "Porque quiero comunicarme con más personas y conocer mejor la cultura hispana.", correct: true },
+                { text: "Practico la pronunciación con mis compañeros.", correct: false }
+            ]
+        }
+
+    ]
+
+};
+</script>
+
+<script src="/shared/conversational-listening.js"></script>
+
+</body>
+</html>
