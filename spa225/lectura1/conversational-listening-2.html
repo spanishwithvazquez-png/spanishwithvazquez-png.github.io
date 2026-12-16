@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversational Listening 2 — Talking about Past Events</title>
+    <link rel="stylesheet" href="/shared/conversational-listening.css">
+</head>
+<body>
+
+<div id="conversational-listening-app"></div>
+
+<script>
+window.conversationalListeningConfig = {
+    title: "Conversational Listening 2",
+    subtitle: "Talking about Past Events",
+
+    questions: [
+
+        {
+            question: "¿Qué encontró Frida sobre una mesa en el taller de Diego?",
+            answers: [
+                {text: "Encontró varios dibujos, entre ellos el de una mujer con un enorme sombrero.", correct: true},
+                {text: "Encontró una colección de sombreros franceses.", correct: false},
+                {text: "Encontró unas cartas de Madame Jacqueline.", correct: false},
+                {text: "Encontró una fotografía de José Guadalupe Posada.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué hizo Jacinta con su sombrero cuando entró en el taller de José?",
+            answers: [
+                {text: "Lo dejó sobre una silla.", correct: true},
+                {text: "Se lo regaló a José.", correct: false},
+                {text: "Lo puso sobre la mesa.", correct: false},
+                {text: "Lo colgó detrás de la puerta.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Dónde nació el caballero que criticó las costumbres mexicanas durante una cena con Jacinta?",
+            answers: [
+                {text: "Nació en un pequeño pueblo de Oaxaca.", correct: true},
+                {text: "Nació en la capital de Francia.", correct: false},
+                {text: "Nació en una familia aristocrática de España.", correct: false},
+                {text: "Nació en la ciudad de Aguascalientes.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Cuánto pagó José por el sombrero que compró en la tienda donde trabajaba Jacinta?",
+            answers: [
+                {text: "Pagó cinco pesos.", correct: true},
+                {text: "Pagó diez pesos.", correct: false},
+                {text: "Pagó quince pesos.", correct: false},
+                {text: "Pagó veinte pesos.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué le entregó a Jacinta el segundo caballero al llegar a la capital?",
+            answers: [
+                {text: "Le entregó una tarjeta con la dirección de una sombrerería.", correct: true},
+                {text: "Le entregó una carta de recomendación para un periódico.", correct: false},
+                {text: "Le entregó un boleto para regresar a su pueblo.", correct: false},
+                {text: "Le entregó unas monedas para comprar comida.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué figura comenzó a dibujar Diego junto a la elegante calavera mientras conversaba con Frida?",
+            answers: [
+                {text: "Se dibujó a sí mismo de niño.", correct: true},
+                {text: "Dibujó a un vendedor de sombreros.", correct: false},
+                {text: "Dibujó a una elegante mujer francesa.", correct: false},
+                {text: "Dibujó a un político con los bolsillos llenos de monedas.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué le preguntó Camila a Octavio cuando él mencionó las exposiciones de Frida Kahlo?",
+            answers: [
+                {text: "Le preguntó cuál fue su pintura favorita.", correct: true},
+                {text: "Le preguntó cuánto dinero gastó en las exposiciones.", correct: false},
+                {text: "Le preguntó cuándo viajó a Francia.", correct: false},
+                {text: "Le preguntó dónde estudió historia del arte.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué museo dijo Octavio que visitó tres veces?",
+            answers: [
+                {text: "Visitó el Museo del Louvre.", correct: true},
+                {text: "Visitó el Museo Nacional de Antropología.", correct: false},
+                {text: "Visitó el Museo del Prado.", correct: false},
+                {text: "Visitó el Museo José Guadalupe Posada.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué hizo la muchacha inmediatamente después de caerse en el museo?",
+            answers: [
+                {text: "Revisó su teléfono para ver si se había roto.", correct: true},
+                {text: "Les pidió ayuda a los otros visitantes.", correct: false},
+                {text: "Llamó al guardia del museo.", correct: false},
+                {text: "Se tomó otra fotografía.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Cuánto tiempo pasaron los dos estudiantes frente al grabado de la Calavera del Fandango?",
+            answers: [
+                {text: "Pasaron casi una hora.", correct: true},
+                {text: "Pasaron unos cinco minutos.", correct: false},
+                {text: "Pasaron toda la mañana.", correct: false},
+                {text: "Pasaron más de dos horas.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Adónde fuiste durante tus últimas vacaciones?",
+            answers: [
+                {text: "Fui a la Ciudad de México.", correct: true},
+                {text: "Fui con mi esposa y mis hijos.", correct: false},
+                {text: "Salí de casa el viernes por la mañana.", correct: false},
+                {text: "Pasé diez días fuera de casa.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué compraste la última vez que fuiste al centro comercial?",
+            answers: [
+                {text: "Compré unos zapatos y una camisa.", correct: true},
+                {text: "Fui al centro comercial con mi hermana.", correct: false},
+                {text: "Gasté aproximadamente cien dólares.", correct: false},
+                {text: "Regresé a casa a las cinco de la tarde.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿A quién conociste en la fiesta del sábado?",
+            answers: [
+                {text: "Conocí a un compañero de trabajo de mi hermano.", correct: true},
+                {text: "Llegué a la fiesta después de las ocho.", correct: false},
+                {text: "Llevé una botella de vino.", correct: false},
+                {text: "Conversé durante casi dos horas.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué hiciste para celebrar tu último cumpleaños?",
+            answers: [
+                {text: "Organicé una cena en mi casa e invité a mis amigos.", correct: true},
+                {text: "Recibí muchas felicitaciones de mis amigos.", correct: false},
+                {text: "Cumplí cincuenta años.", correct: false},
+                {text: "Recibí varios regalos de mi familia.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Por qué decidiste estudiar español?",
+            answers: [
+                {text: "Porque quería aprender más sobre la cultura hispana.", correct: true},
+                {text: "Empecé a estudiarlo hace dos años.", correct: false},
+                {text: "Tomé mi primer curso en Phoenix College.", correct: false},
+                {text: "Estudié con un grupo de amigos.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Cuándo terminaste tus estudios universitarios?",
+            answers: [
+                {text: "Terminé mis estudios en mayo de 2015.", correct: true},
+                {text: "Estudié en la Universidad de Arizona.", correct: false},
+                {text: "Obtuve un título en administración de empresas.", correct: false},
+                {text: "Celebré mi graduación con toda mi familia.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Cómo llegaste al museo?",
+            answers: [
+                {text: "Tomé el autobús y caminé dos cuadras.", correct: true},
+                {text: "Llegué a las diez de la mañana.", correct: false},
+                {text: "Entré por la puerta principal.", correct: false},
+                {text: "Compré mi boleto por Internet.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Por cuánto tiempo trabajaste en tu empleo anterior?",
+            answers: [
+                {text: "Trabajé allí por ocho años.", correct: true},
+                {text: "Trabajé en una empresa de tecnología.", correct: false},
+                {text: "Empecé a trabajar allí en enero.", correct: false},
+                {text: "Conocí a muchas personas interesantes.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué te regaló tu familia en tu último cumpleaños?",
+            answers: [
+                {text: "Me regaló una colección de novelas históricas.", correct: true},
+                {text: "Mi familia organizó una fiesta sorpresa.", correct: false},
+                {text: "Celebramos mi cumpleaños en un restaurante.", correct: false},
+                {text: "Invité a mis mejores amigos.", correct: false}
+            ]
+        },
+
+        {
+            question: "¿Qué aprendiste sobre la cultura mexicana con las lecturas de la Catrina?",
+            answers: [
+                {text: "Aprendí que José Guadalupe Posada utilizó el humor y el arte para criticar a la sociedad.", correct: true},
+                {text: "Leí todas las historias durante el fin de semana.", correct: false},
+                {text: "Compartí las lecturas con un amigo.", correct: false},
+                {text: "Busqué varias imágenes de la Catrina en Internet.", correct: false}
+            ]
+        }
+
+    ]
+};
+</script>
+
+<script src="/shared/conversational-listening.js"></script>
+
+</body>
+</html>
