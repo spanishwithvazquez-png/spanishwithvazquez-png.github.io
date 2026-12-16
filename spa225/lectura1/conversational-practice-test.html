@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversational Practice — Test</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #49382d;
+    background: #ffffff;
+}
+
+.app {
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid #d4c4a6;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.header {
+    background: #192c3d;
+    border-bottom: 3px solid #b08a48;
+    color: white;
+    padding: 16px 20px;
+}
+
+.brand {
+    color: #e3c58d;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+    margin: 6px 0;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #e3c58d;
+}
+
+.content {
+    padding: 20px;
+    background: #f7f2e9;
+}
+
+.progress-label {
+    font-size: 13px;
+    color: #80602f;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    height: 7px;
+    background: #e8dcc5;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #b08a48;
+    transition: width 0.2s;
+}
+
+.audio-panel {
+    margin: 18px 0;
+    padding: 24px 15px;
+    background: white;
+    border: 1px solid #d4c4a6;
+    border-radius: 6px;
+    text-align: center;
+}
+
+button {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 10px 16px;
+    border: 1px solid #192c3d;
+    border-radius: 5px;
+    background: #192c3d;
+    color: white;
+}
+
+button:hover {
+    background: #294b65;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.secondary {
+    background: #ffffff;
+    color: #294b65;
+    border-color: #d4c4a6;
+}
+
+.secondary:hover {
+    background: #e8dcc5;
+}
+
+.listen-button {
+    font-size: 18px;
+    padding: 14px 24px;
+}
+
+.audio-help {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #80602f;
+}
+
+.speed-control {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+select {
+    padding: 5px 8px;
+    border: 1px solid #d4c4a6;
+    border-radius: 4px;
+    background: white;
+    color: #49382d;
+}
+
+label {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 95px;
+    resize: vertical;
+    padding: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    border: 1px solid #b9aa90;
+    border-radius: 5px;
+    background: white;
+    color: #49382d;
+}
+
+.accents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0 16px;
+}
+
+.accents button {
+    min-width: 34px;
+    padding: 6px 9px;
+    background: white;
+    color: #294b65;
+    border: 1px solid #d4c4a6;
+    font-size: 16px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feedback {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 5px;
+    line-height: 1.6;
+}
+
+.correct {
+    background: #e8f2e8;
+    border-left: 4px solid #42734a;
+    color: #315b38;
+}
+
+.incorrect {
+    background: #fff4dc;
+    border-left: 4px solid #b08a48;
+    color: #755621;
+}
+
+.model {
+    margin-top: 14px;
+    padding: 14px;
+    background: white;
+    border: 1px solid #d4c4a6;
+    border-radius: 5px;
+}
+
+.model p {
+    font-size: 18px;
+    margin: 8px 0 12px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #d4c4a6;
+}
+
+.footer {
+    background: #192c3d;
+    color: #e3c58d;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    padding: 12px;
+    font-size: 16px;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">
+        <div class="brand">SPANISH WITH VÁZQUEZ</div>
+        <h1>Conversational Practice</h1>
+        <div class="subtitle">Present Indicative — Test</div>
+    </div>
+
+    <div class="content">
+
+        <div id="progressLabel" class="progress-label"></div>
+
+        <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <div class="audio-panel">
+
+            <button id="listenButton" class="listen-button">
+                🔊 Listen to the Question
+            </button>
+
+            <p class="audio-help">
+                Listen carefully and answer in a complete sentence.
+            </p>
+
+            <div class="speed-control">
+                Audio speed:
+                <select id="speed" aria-label="Audio speed">
+                    <option value="0.65">Slow</option>
+                    <option value="0.85" selected>Normal</option>
+                    <option value="1">Natural</option>
+                </select>
+            </div>
+
+        </div>
+
+        <label for="answer">Your answer in Spanish:</label>
+
+        <textarea id="answer"
+            lang="es"
+            placeholder="Escribe tu respuesta aquí..."
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"></textarea>
+
+        <div class="accents" id="accentButtons"></div>
+
+        <div class="controls">
+            <button id="checkButton">Check Answer</button>
+            <button id="clearButton" class="secondary">Try Again</button>
+            <button id="modelButton" class="secondary">Show Model Answer</button>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+
+        <div id="modelPanel" class="model" hidden>
+            <strong>Model Answer</strong>
+            <p id="modelText" lang="es"></p>
+            <button id="listenModel" class="secondary">
+                🔊 Listen to the Answer
+            </button>
+        </div>
+
+        <div class="navigation">
+            <button id="previousButton" class="secondary">
+                ← Previous
+            </button>
+            <button id="restartButton" class="secondary">
+                Restart
+            </button>
+            <button id="nextButton">
+                Next →
+            </button>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        De la lectura a la conversación.
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+
+    {
+        question: "¿Dónde trabaja Jacinta?",
+        model: "Jacinta trabaja en una sombrerería.",
+        accepted: [
+            "Jacinta trabaja en una sombrerería",
+            "Trabaja en una sombrerería",
+            "Ella trabaja en una sombrerería",
+            "Jacinta trabaja en la sombrerería",
+            "Trabaja en la sombrerería",
+            "Ella trabaja en la sombrerería"
+        ]
+    },
+
+    {
+        question: "¿Qué dibuja José Guadalupe Posada?",
+        model: "José dibuja calaveras.",
+        accepted: [
+            "José dibuja calaveras",
+            "José Guadalupe Posada dibuja calaveras",
+            "Posada dibuja calaveras",
+            "Dibuja calaveras",
+            "Él dibuja calaveras",
+            "José dibuja caricaturas",
+            "Dibuja caricaturas",
+            "José dibuja caricaturas y calaveras",
+            "Dibuja caricaturas y calaveras",
+            "José dibuja calaveras y caricaturas",
+            "Dibuja calaveras y caricaturas"
+        ]
+    },
+
+    {
+        question: "¿Qué lleva la Calavera Garbancera en la cabeza?",
+        model: "La Calavera Garbancera lleva un sombrero.",
+        accepted: [
+            "La Calavera Garbancera lleva un sombrero",
+            "La Garbancera lleva un sombrero",
+            "Lleva un sombrero",
+            "Ella lleva un sombrero",
+            "Lleva un sombrero en la cabeza",
+            "Lleva un sombrero de plumas",
+            "Lleva un sombrero con plumas",
+            "La Garbancera lleva un sombrero de plumas",
+            "La Garbancera lleva un sombrero con plumas"
+        ]
+    },
+
+    {
+        question: "¿Quién pinta el mural Sueño de una tarde dominical en la Alameda Central?",
+        model: "Diego Rivera pinta el mural.",
+        accepted: [
+            "Diego Rivera pinta el mural",
+            "Diego pinta el mural",
+            "Rivera pinta el mural",
+            "Lo pinta Diego Rivera",
+            "Diego Rivera lo pinta",
+            "El mural lo pinta Diego Rivera",
+            "Diego Rivera pinta ese mural"
+        ]
+    },
+
+    {
+        question: "¿Qué idioma estudias en esta clase?",
+        model: "Estudio español en esta clase.",
+        accepted: [
+            "Estudio español",
+            "Yo estudio español",
+            "Estudio español en esta clase",
+            "Yo estudio español en esta clase",
+            "En esta clase estudio español",
+            "Estudio el español",
+            "Yo estudio el español",
+            "Estoy estudiando español",
+            "Estoy estudiando español en esta clase"
+        ]
+    }
+
+];
+
+let current = 0;
+
+const savedAnswers = questions.map(() => "");
+
+const answer = document.getElementById("answer");
+const feedback = document.getElementById("feedback");
+const modelPanel = document.getElementById("modelPanel");
+const progressLabel = document.getElementById("progressLabel");
+const progressBar = document.getElementById("progressBar");
+
+function normalize(text) {
+    return text
+        .normalize("NFC")
+        .toLocaleLowerCase("es")
+        .replace(/[.,;:¿?¡!"“”]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function speak(text, role) {
+
+    if (!("speechSynthesis" in window)) {
+        feedback.hidden = false;
+        feedback.className = "feedback incorrect";
+        feedback.textContent =
+            "Audio is not available in this browser.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const spanishVoices = voices.filter(
+        voice => voice.lang.toLowerCase().startsWith("es")
+    );
+
+    const mexicanVoices = spanishVoices.filter(
+        voice => voice.lang.toLowerCase() === "es-mx"
+    );
+
+    const femalePattern =
+        /sabina|helena|laura|paulina|dalia|elvira|female/i;
+
+    const malePattern =
+        /jorge|raul|raúl|pablo|alvaro|álvaro|male/i;
+
+    let selectedVoice;
+
+    if (role === "question") {
+        selectedVoice =
+            mexicanVoices.find(v => femalePattern.test(v.name)) ||
+            spanishVoices.find(v => femalePattern.test(v.name)) ||
+            mexicanVoices[0] ||
+            spanishVoices[0];
+
+        utterance.pitch = 1.08;
+    } else {
+        selectedVoice =
+            mexicanVoices.find(v => malePattern.test(v.name)) ||
+            spanishVoices.find(v => malePattern.test(v.name)) ||
+            mexicanVoices[1] ||
+            spanishVoices[1] ||
+            mexicanVoices[0] ||
+            spanishVoices[0];
+
+        utterance.pitch = 0.92;
+    }
+
+    if (selectedVoice) {
+        utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice.lang;
+    } else {
+        utterance.lang = "es-MX";
+    }
+
+    utterance.rate =
+        Number(document.getElementById("speed").value);
+
+    utterance.onerror = function(event) {
+        if (event.error === "canceled" ||
+            event.error === "interrupted") {
+            return;
+        }
+
+        feedback.hidden = false;
+        feedback.className = "feedback incorrect";
+        feedback.textContent =
+            "Audio could not be played. Please try again.";
+    };
+
+    window.speechSynthesis.speak(utterance);
+}
+
+function renderQuestion() {
+
+    progressLabel.textContent =
+        "Question " + (current + 1) + " of " + questions.length;
+
+    progressBar.style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    answer.value = savedAnswers[current];
+
+    feedback.hidden = true;
+    modelPanel.hidden = true;
+
+    document.getElementById("previousButton").disabled =
+        current === 0;
+
+    document.getElementById("nextButton").disabled =
+        current === questions.length - 1;
+}
+
+function checkAnswer() {
+
+    const response = normalize(answer.value);
+
+    feedback.hidden = false;
+
+    if (!response) {
+        feedback.className = "feedback incorrect";
+        feedback.textContent =
+            "Please write your answer first.";
+        answer.focus();
+        return;
+    }
+
+    savedAnswers[current] = answer.value;
+
+    const accepted = questions[current].accepted
+        .map(normalize);
+
+    if (accepted.includes(response)) {
+
+        feedback.className = "feedback correct";
+
+        feedback.textContent =
+            "✓ ¡Muy bien! Your answer is correct.";
+
+    } else {
+
+        feedback.className = "feedback incorrect";
+
+        feedback.textContent =
+            "Your answer does not match the expected responses. " +
+            "It may still be grammatically correct. " +
+            "Try again or compare it with the model answer.";
+
+    }
+}
+
+function showModel() {
+
+    document.getElementById("modelText").textContent =
+        questions[current].model;
+
+    modelPanel.hidden = false;
+}
+
+function changeQuestion(direction) {
+
+    const next = current + direction;
+
+    if (next < 0 || next >= questions.length) {
+        return;
+    }
+
+    savedAnswers[current] = answer.value;
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    current = next;
+
+    renderQuestion();
+}
+
+document.getElementById("listenButton")
+    .addEventListener("click", function() {
+        speak(questions[current].question, "question");
+    });
+
+document.getElementById("listenModel")
+    .addEventListener("click", function() {
+        speak(questions[current].model, "answer");
+    });
+
+document.getElementById("checkButton")
+    .addEventListener("click", checkAnswer);
+
+document.getElementById("modelButton")
+    .addEventListener("click", showModel);
+
+document.getElementById("clearButton")
+    .addEventListener("click", function() {
+        answer.value = "";
+        savedAnswers[current] = "";
+        feedback.hidden = true;
+        modelPanel.hidden = true;
+        answer.focus();
+    });
+
+document.getElementById("previousButton")
+    .addEventListener("click", function() {
+        changeQuestion(-1);
+    });
+
+document.getElementById("nextButton")
+    .addEventListener("click", function() {
+        changeQuestion(1);
+    });
+
+document.getElementById("restartButton")
+    .addEventListener("click", function() {
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        savedAnswers.fill("");
+        current = 0;
+        renderQuestion();
+    });
+
+const accents = [
+    "á", "é", "í", "ó", "ú", "ü", "ñ",
+    "Á", "É", "Í", "Ó", "Ú", "Ü", "Ñ",
+    "¿", "¡"
+];
+
+accents.forEach(function(character) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = character;
+
+    button.addEventListener("mousedown", function(event) {
+        event.preventDefault();
+    });
+
+    button.addEventListener("click", function() {
+
+        const start = answer.selectionStart;
+        const end = answer.selectionEnd;
+
+        answer.setRangeText(
+            character,
+            start,
+            end,
+            "end"
+        );
+
+        answer.focus();
+    });
+
+    document.getElementById("accentButtons")
+        .appendChild(button);
+});
+
+if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+}
+
+renderQuestion();
+
+</script>
+
+</body>
+</html>
