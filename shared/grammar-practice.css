@@ -138,12 +138,12 @@ body {
 /* CONTENT */
 
 .gp-content {
-    padding: 24px 28px;
+    padding: 18px 24px;
 }
 
 .gp-instructions {
-    margin: 0 0 18px;
-    padding: 0 0 16px;
+    margin: 0 0 10px;
+    padding: 0 0 10px;
     border-bottom: 1px solid #dce4ed;
     color: #414141;
     font-family: Arial, Helvetica, sans-serif;
@@ -161,8 +161,8 @@ body {
 .gp-item {
     display: flex;
     align-items: baseline;
-    gap: 10px;
-    padding: 10px 0;
+    gap: 8px;
+    padding: 3px 0;
     border-bottom: 1px solid #edf0f3;
 }
 
@@ -181,17 +181,17 @@ body {
 .gp-sentence {
     flex: 1;
     min-width: 0;
-    line-height: 2.3;
+    line-height: 1.8;
 }
 
 .gp-paragraph {
-    margin: 12px 0 20px;
-    line-height: 2.4;
+    margin: 8px 0 12px;
+    line-height: 2;
 }
 
 .gp-dialogue {
-    margin: 10px 0;
-    line-height: 2.3;
+    margin: 5px 0;
+    line-height: 1.8;
 }
 
 .gp-speaker {
@@ -210,9 +210,10 @@ body {
 .gp-input {
     display: inline-block;
     width: 130px;
-    min-height: 36px;
-    margin: 2px 3px;
-    padding: 4px 8px;
+    min-height: 32px;
+    margin: 1px 3px;
+    padding: 3px 8px;
+    line-height: 1.25;
     background: var(--gp-input);
     color: var(--gp-text);
     border: 1px solid #a7bbd1;
@@ -323,8 +324,8 @@ body {
 /* SPANISH CHARACTER KEYBOARD */
 
 .gp-keyboard {
-    margin-top: 22px;
-    padding: 14px 16px;
+    margin-top: 14px;
+    padding: 10px 14px;
     background: var(--gp-light);
     border: 1px solid #dce4ed;
     border-radius: 7px;
@@ -373,8 +374,8 @@ body {
     flex-wrap: wrap;
     align-items: center;
     gap: 9px;
-    margin-top: 20px;
-    padding-top: 18px;
+    margin-top: 12px;
+    padding-top: 12px;
     border-top: 1px solid #dce4ed;
 }
 
@@ -542,12 +543,12 @@ body {
     }
 
     .gp-content {
-        padding: 18px 15px;
+        padding: 14px;
     }
 
     .gp-item {
         gap: 5px;
-        padding: 9px 0;
+        padding: 5px 0;
     }
 
     .gp-number {
@@ -653,7 +654,7 @@ body {
 }
 /* MULTI-PRACTICE NAVIGATION */
 .gp-navigation {
-    padding: 18px 24px;
+    padding: 12px 24px;
     background: var(--gp-white);
     border-bottom: 1px solid var(--gp-border);
     font-family: Arial, Helvetica, sans-serif;
@@ -731,46 +732,4 @@ body {
 @media print {
     .gp-navigation { display: none !important; }
     .gp-practice-heading { color: #222222; }
-}
-/* Compact Workbook Layout */
-
-.gp-item {
-    padding: 4px 0;
-}
-
-.gp-sentence {
-    line-height: 1.9;
-}
-
-.gp-paragraph {
-    line-height: 2;
-}
-
-.gp-dialogue {
-    margin: 5px 0;
-    line-height: 1.9;
-}
-
-.gp-content {
-    padding: 18px 24px;
-}
-
-.gp-keyboard {
-    margin-top: 14px;
-    padding: 10px 14px;
-}
-
-.gp-controls {
-    margin-top: 12px;
-    padding-top: 12px;
-}
-
-@media (max-width: 600px) {
-    .gp-content {
-        padding: 14px;
-    }
-
-    .gp-item {
-        padding: 5px 0;
-    }
 }
