@@ -651,3 +651,84 @@ body {
         color: #555555;
     }
 }
+/* MULTI-PRACTICE NAVIGATION */
+.gp-navigation {
+    padding: 18px 24px;
+    background: var(--gp-white);
+    border-bottom: 1px solid var(--gp-border);
+    font-family: Arial, Helvetica, sans-serif;
+}
+.gp-navigation-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--gp-blue);
+    font-size: 13px;
+    font-weight: bold;
+}
+.gp-practice-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--gp-light);
+    color: var(--gp-blue);
+    border: 1px solid #9fb2c8;
+    border-radius: 6px;
+    font: 600 15px Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+.gp-practice-select:focus-visible {
+    outline: 2px solid var(--gp-gold);
+    outline-offset: 3px;
+}
+.gp-navigation-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+.gp-navigation-controls button {
+    min-height: 40px;
+    padding: 8px 14px;
+    background: var(--gp-white);
+    color: var(--gp-blue);
+    border: 1px solid #9fb2c8;
+    border-radius: 6px;
+    font: bold 13px Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+.gp-navigation-controls button:first-child { justify-self: start; }
+.gp-navigation-controls button:last-child { justify-self: end; }
+.gp-navigation-controls button:hover:not(:disabled) {
+    background: var(--gp-light);
+    border-color: var(--gp-blue);
+}
+.gp-navigation-controls button:focus-visible {
+    outline: 2px solid var(--gp-gold);
+    outline-offset: 3px;
+}
+.gp-practice-count {
+    color: var(--gp-muted);
+    font-size: 13px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.gp-practice-heading {
+    margin: 0 0 14px;
+    color: var(--gp-blue);
+    font: normal 23px/1.35 Georgia, "Times New Roman", serif;
+}
+@media (max-width: 600px) {
+    .gp-navigation { padding: 14px 15px; }
+    .gp-practice-select { font-size: 14px; }
+    .gp-navigation-controls { gap: 6px; }
+    .gp-navigation-controls button { padding: 8px; font-size: 12px; }
+    .gp-practice-count { font-size: 12px; }
+    .gp-practice-heading { font-size: 20px; }
+}
+@media print {
+    .gp-navigation { display: none !important; }
+    .gp-practice-heading { color: #222222; }
+}
