@@ -1,0 +1,495 @@
+/* ==================================================
+   EL RINCÓN DE CERVANTES
+   Grammar Practice — Shared Stylesheet
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --gp-white: #ffffff;
+    --gp-text: #292929;
+    --gp-muted: #666666;
+    --gp-border: #cccccc;
+    --gp-light: #f5f5f5;
+    --gp-blue: #163a63;
+    --gp-correct: #276749;
+    --gp-correct-bg: #f0f8f3;
+    --gp-incorrect: #a83232;
+    --gp-incorrect-bg: #fff4f4;
+    --gp-accent: #946200;
+    --gp-accent-bg: #fff9eb;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--gp-white);
+    color: var(--gp-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* MAIN CONTAINER */
+
+.gp-app {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--gp-white);
+    border: 1px solid var(--gp-border);
+}
+
+/* HEADER */
+
+.gp-header {
+    padding: 22px 24px 18px;
+    text-align: center;
+    border-bottom: 3px double #777777;
+    background: var(--gp-white);
+}
+
+.gp-brand {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gp-muted);
+}
+
+.gp-title {
+    margin: 8px 0 4px;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    line-height: 1.3;
+    font-weight: normal;
+    color: var(--gp-text);
+}
+
+.gp-subtitle {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--gp-muted);
+}
+
+/* CONTENT */
+
+.gp-content {
+    padding: 24px 28px;
+}
+
+.gp-instructions {
+    margin: 0 0 20px;
+    padding: 0 0 15px;
+    border-bottom: 1px solid var(--gp-border);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444444;
+}
+
+/* EXERCISES */
+
+.gp-exercises {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gp-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 0;
+}
+
+.gp-number {
+    flex: 0 0 25px;
+    text-align: right;
+    color: var(--gp-muted);
+    font-size: 15px;
+}
+
+.gp-sentence {
+    flex: 1;
+    min-width: 0;
+    line-height: 2.3;
+    overflow-wrap: break-word;
+}
+
+/* PARAGRAPHS AND DIALOGUES */
+
+.gp-paragraph {
+    margin: 0 0 18px;
+    line-height: 2.4;
+}
+
+.gp-dialogue {
+    margin: 0 0 10px;
+    line-height: 2.3;
+}
+
+.gp-speaker {
+    font-weight: bold;
+}
+
+/* ANSWER FIELDS */
+
+.gp-blank {
+    display: inline-block;
+    position: relative;
+    max-width: 100%;
+    vertical-align: baseline;
+}
+
+.gp-input {
+    width: 130px;
+    max-width: 100%;
+    min-height: 34px;
+    margin: 2px 3px;
+    padding: 5px 8px;
+    border: 1px solid #aaaaaa;
+    border-radius: 3px;
+    background: var(--gp-white);
+    color: var(--gp-text);
+    font-family: Georgia, serif;
+    font-size: 17px;
+    text-align: center;
+    vertical-align: baseline;
+    transition: border-color 0.15s,
+                background-color 0.15s;
+}
+
+.gp-input:hover {
+    border-color: #777777;
+}
+
+.gp-input:focus {
+    outline: 2px solid var(--gp-blue);
+    outline-offset: 2px;
+    border-color: var(--gp-blue);
+}
+
+.gp-input.gp-wide {
+    width: 210px;
+}
+
+/* GRAMMATICAL CUES */
+
+.gp-cue {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--gp-muted);
+}
+
+/* ANSWER STATES */
+
+.gp-input.gp-correct {
+    border-color: var(--gp-correct);
+    background: var(--gp-correct-bg);
+    color: var(--gp-correct);
+}
+
+.gp-input.gp-incorrect {
+    border-color: var(--gp-incorrect);
+    background: var(--gp-incorrect-bg);
+    color: var(--gp-incorrect);
+}
+
+.gp-input.gp-accent-error {
+    border-color: var(--gp-accent);
+    background: var(--gp-accent-bg);
+    color: var(--gp-accent);
+}
+
+.gp-input.gp-solution {
+    border-color: #777777;
+    background: var(--gp-light);
+    color: var(--gp-blue);
+    font-weight: bold;
+}
+
+.gp-input[readonly] {
+    cursor: default;
+}
+
+.gp-status {
+    display: inline-block;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+.gp-status.gp-correct {
+    color: var(--gp-correct);
+}
+
+.gp-status.gp-incorrect {
+    color: var(--gp-incorrect);
+}
+
+.gp-status.gp-accent-error {
+    color: var(--gp-accent);
+}
+
+/* SPECIAL CHARACTER KEYBOARD */
+
+.gp-keyboard {
+    margin: 20px 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--gp-border);
+    border-bottom: 1px solid var(--gp-border);
+}
+
+.gp-keyboard-label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: var(--gp-muted);
+}
+
+.gp-accents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.gp-accent-button {
+    min-width: 33px;
+    min-height: 34px;
+    padding: 4px 8px;
+    background: var(--gp-white);
+    color: var(--gp-text);
+    border: 1px solid var(--gp-border);
+    border-radius: 3px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.gp-accent-button:hover {
+    background: #eeeeee;
+    border-color: #999999;
+}
+
+/* ACTION BUTTONS */
+
+.gp-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.gp-button {
+    min-height: 38px;
+    padding: 9px 16px;
+    border: 1px solid var(--gp-blue);
+    border-radius: 3px;
+    background: var(--gp-blue);
+    color: var(--gp-white);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.gp-button:hover {
+    background: #294b65;
+}
+
+.gp-button.gp-secondary {
+    background: var(--gp-white);
+    color: var(--gp-blue);
+    border-color: #aaaaaa;
+}
+
+.gp-button.gp-secondary:hover {
+    background: var(--gp-light);
+}
+
+.gp-button:disabled,
+.gp-accent-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.gp-button:focus-visible,
+.gp-accent-button:focus-visible {
+    outline: 2px solid var(--gp-blue);
+    outline-offset: 3px;
+}
+
+/* SCORE AND FEEDBACK */
+
+.gp-feedback {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid var(--gp-border);
+    border-left: 3px solid var(--gp-blue);
+    background: var(--gp-light);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.gp-score {
+    margin: 0 0 5px;
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--gp-text);
+}
+
+.gp-feedback p {
+    margin: 4px 0;
+}
+
+.gp-feedback.gp-success {
+    border-left-color: var(--gp-correct);
+    background: var(--gp-correct-bg);
+}
+
+.gp-feedback.gp-review {
+    border-left-color: var(--gp-accent);
+    background: var(--gp-accent-bg);
+}
+
+/* FOOTER */
+
+.gp-footer {
+    padding: 13px 20px;
+    border-top: 3px double #777777;
+    background: var(--gp-white);
+    color: var(--gp-muted);
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ACCESSIBILITY */
+
+.gp-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .gp-header {
+        padding: 17px 12px 15px;
+    }
+
+    .gp-title {
+        font-size: 23px;
+    }
+
+    .gp-brand {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .gp-content {
+        padding: 18px 14px;
+    }
+
+    .gp-item {
+        gap: 7px;
+        padding: 8px 0;
+    }
+
+    .gp-number {
+        flex-basis: 20px;
+    }
+
+    .gp-input {
+        width: 115px;
+        font-size: 16px;
+    }
+
+    .gp-input.gp-wide {
+        width: 180px;
+    }
+
+    .gp-cue {
+        font-size: 14px;
+    }
+
+    .gp-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .gp-footer {
+        font-size: 13px;
+    }
+}
+
+/* PRINT SUPPORT */
+
+@media print {
+
+    body {
+        color: #000000;
+        background: #ffffff;
+    }
+
+    .gp-app {
+        max-width: none;
+        border: none;
+    }
+
+    .gp-header {
+        padding: 10px 0;
+    }
+
+    .gp-content {
+        padding: 10px 0;
+    }
+
+    .gp-keyboard,
+    .gp-controls,
+    .gp-feedback,
+    .gp-status {
+        display: none !important;
+    }
+
+    .gp-input {
+        border: none;
+        border-bottom: 1px solid #000000;
+        border-radius: 0;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .gp-item,
+    .gp-paragraph,
+    .gp-dialogue {
+        break-inside: avoid;
+    }
+}
+
+/* END OF GRAMMAR PRACTICE STYLESHEET */
