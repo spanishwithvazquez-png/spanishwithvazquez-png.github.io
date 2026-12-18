@@ -2,7 +2,11 @@
     "use strict";
 
     const config = window.grammarPracticeConfig || {};
-    const exercises = config.exercises || [];
+    const multiPractice = Array.isArray(config.practices) && config.practices.length > 0;
+    const practices = multiPractice ? config.practices : [config];
+    const savedStates = new Map();
+    let currentPractice = 0;
+    let exercises = [];
     const app = document.getElementById("grammar-practice-app");
 
     if (!app) {
@@ -27,6 +31,16 @@
 
                 <div class="gp-subtitle" id="gpSubtitle"></div>
             </header>
+
+            <nav class="gp-navigation" id="gpNavigation" aria-label="Practice navigation" hidden>
+                <label class="gp-navigation-label" for="gpPracticeSelect">Select a practice</label>
+                <select class="gp-practice-select" id="gpPracticeSelect"></select>
+                <div class="gp-navigation-controls">
+                    <button type="button" id="gpPrevious">Previous</button>
+                    <span class="gp-practice-count" id="gpPracticeCount" aria-live="polite"></span>
+                    <button type="button" id="gpNext">Next</button>
+                </div>
+            </nav>
 
             <section class="gp-progress-panel">
 
@@ -62,6 +76,7 @@
             </section>
 
             <main class="gp-content">
+                <h2 class="gp-practice-heading" id="gpPracticeHeading" hidden></h2>
 
                 <div
                     class="gp-instructions"
@@ -183,6 +198,13 @@
         "Complete each sentence with the correct answer.";
 
     subtitle.hidden = !config.subtitle;
+
+    const navigation = document.getElementById("gpNavigation");
+    const practiceSelect = document.getElementById("gpPracticeSelect");
+    const practiceCount = document.getElementById("gpPracticeCount");
+    const practiceHeading = document.getElementById("gpPracticeHeading");
+    const previousButton = document.getElementById("gpPrevious");
+    const nextButton = document.getElementById("gpNext");
 
     /* TEXT NORMALIZATION */
 
@@ -1125,12 +1147,90 @@
         restartPractice
     );
 
+    /* MULTI-PRACTICE NAVIGATION */
+
+    function practiceName(index) {
+        return practices[index].title || `Practice ${index + 1}`;
+    }
+
+    function savePractice() {
+        savedStates.set(currentPractice, {
+            solutionsVisible,
+            answers: blanks.map(blank => ({
+                value: blank.input.value,
+                readOnly: blank.input.readOnly,
+                state: blank.state
+            })),
+            feedback: feedback.hidden ? null : {
+                heading: feedback.querySelector(".gp-score")?.textContent || "",
+                messages: Array.from(feedback.querySelectorAll("p"), p => p.textContent),
+                type: feedback.classList.contains("gp-success") ? "success" : "review"
+            }
+        });
+    }
+
+    function loadPractice(index) {
+        if (!Number.isInteger(index) || index < 0 || index >= practices.length) return;
+        currentPractice = index;
+        const practice = practices[index];
+        exercises = Array.isArray(practice.exercises) ? practice.exercises : [];
+        blanks.length = 0;
+        activeInput = null;
+        solutionsVisible = false;
+        hideFeedback();
+        instructions.textContent = practice.instructions || config.instructions ||
+            "Complete each sentence with the correct answer.";
+        practiceHeading.textContent = practiceName(index);
+        practiceHeading.hidden = !multiPractice;
+        practiceSelect.value = String(index);
+        practiceCount.textContent = `Practice ${index + 1} of ${practices.length}`;
+        previousButton.disabled = index === 0;
+        nextButton.disabled = index === practices.length - 1;
+        renderExercises();
+        const saved = savedStates.get(index);
+        if (saved) {
+            solutionsVisible = saved.solutionsVisible;
+            blanks.forEach((blank, i) => {
+                const answer = saved.answers[i];
+                if (!answer) return;
+                blank.input.value = answer.value;
+                blank.input.readOnly = answer.readOnly;
+                if (answer.state) markAnswer(blank, answer.state);
+            });
+            if (saved.feedback) {
+                showFeedback(saved.feedback.heading, saved.feedback.messages, saved.feedback.type);
+            }
+        }
+        checkButton.disabled = solutionsVisible;
+        retryButton.disabled = solutionsVisible;
+        solutionButton.disabled = solutionsVisible;
+        setKeyboardDisabled(solutionsVisible);
+        updateProgress();
+    }
+
+    function changePractice(index) {
+        if (!Number.isInteger(index) || index < 0 || index >= practices.length || index === currentPractice) return;
+        savePractice();
+        loadPractice(index);
+    }
+
     /* INITIALIZE APPLICATION */
 
-    renderExercises();
-
     renderKeyboard();
-
-    updateProgress();
+    if (multiPractice) {
+        navigation.hidden = false;
+        practices.forEach((practice, index) => {
+            const option = document.createElement("option");
+            option.value = String(index);
+            option.textContent = practiceName(index);
+            practiceSelect.appendChild(option);
+        });
+        practiceSelect.addEventListener("change", () => changePractice(Number(practiceSelect.value)));
+        previousButton.addEventListener("click", () => changePractice(currentPractice - 1));
+        nextButton.addEventListener("click", () => changePractice(currentPractice + 1));
+    }
+    const requested = Number(new URLSearchParams(window.location.search).get("practice"));
+    const initial = multiPractice && Number.isInteger(requested) && requested >= 1 && requested <= practices.length ? requested - 1 : 0;
+    loadPractice(initial);
 
 })();
