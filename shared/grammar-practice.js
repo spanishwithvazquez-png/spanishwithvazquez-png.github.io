@@ -1,148 +1,202 @@
-/* ==================================================
-   EL RINCÓN DE CERVANTES
-   Grammar Practice — Shared Engine
-   ================================================== */
-
 (function () {
-
     "use strict";
 
     const config = window.grammarPracticeConfig || {};
     const exercises = config.exercises || [];
+    const app = document.getElementById("grammar-practice-app");
 
-    const app = document.getElementById(
-        "grammar-practice-app"
-    );
-
-    if (!app) return;
-
-    if (!exercises.length) {
-        app.textContent = "No exercises are available.";
+    if (!app) {
         return;
     }
 
     const blanks = [];
     let activeInput = null;
-    let solutionMode = false;
+    let solutionsVisible = false;
 
-    /* MAIN INTERFACE */
+    /* APPLICATION STRUCTURE */
 
     app.innerHTML = `
         <div class="gp-app">
 
             <header class="gp-header">
-
                 <div class="gp-brand">
-                    EL RINCÓN DE CERVANTES
+                    El Rincón de Cervantes
                 </div>
 
                 <h1 class="gp-title" id="gpTitle"></h1>
 
-                <div class="gp-subtitle"
-                     id="gpSubtitle"></div>
-
+                <div class="gp-subtitle" id="gpSubtitle"></div>
             </header>
+
+            <section class="gp-progress-panel">
+
+                <div class="gp-progress-info">
+
+                    <div class="gp-activity-label">
+                        <span class="gp-activity-icon" aria-hidden="true">⌨</span>
+                        <span>Interactive Grammar Practice</span>
+                    </div>
+
+                    <div class="gp-progress-count" id="gpProgressCount">
+                        0 / 0 answered
+                    </div>
+
+                </div>
+
+                <div
+                    class="gp-progress-track"
+                    id="gpProgressTrack"
+                    role="progressbar"
+                    aria-label="Practice completion"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+
+                    <div
+                        class="gp-progress-bar"
+                        id="gpProgressBar">
+                    </div>
+
+                </div>
+
+            </section>
 
             <main class="gp-content">
 
-                <div class="gp-instructions"
-                     id="gpInstructions"></div>
+                <div
+                    class="gp-instructions"
+                    id="gpInstructions">
+                </div>
 
-                <div class="gp-exercises"
-                     id="gpExercises"
-                     lang="es"></div>
+                <div
+                    class="gp-exercises"
+                    id="gpExercises"
+                    lang="es">
+                </div>
 
                 <div class="gp-keyboard">
 
                     <span class="gp-keyboard-label">
-                        Spanish characters
+                        Spanish Characters
                     </span>
 
-                    <div class="gp-accents"
-                         id="gpAccents"></div>
+                    <div
+                        class="gp-accents"
+                        id="gpAccents">
+                    </div>
 
                 </div>
 
                 <div class="gp-controls">
 
-                    <button type="button"
-                            class="gp-button"
-                            id="gpCheck">
+                    <button
+                        type="button"
+                        class="gp-button gp-button-primary"
+                        id="gpCheck">
                         Check Answers
                     </button>
 
-                    <button type="button"
-                            class="gp-button gp-secondary"
-                            id="gpRetry">
+                    <button
+                        type="button"
+                        class="gp-button"
+                        id="gpRetry">
                         Retry
                     </button>
 
-                    <button type="button"
-                            class="gp-button gp-secondary"
-                            id="gpSolution">
+                    <button
+                        type="button"
+                        class="gp-button"
+                        id="gpSolution">
                         Show Solution
                     </button>
 
-                    <button type="button"
-                            class="gp-button gp-secondary"
-                            id="gpRestart">
+                    <button
+                        type="button"
+                        class="gp-button"
+                        id="gpRestart">
                         Restart
                     </button>
 
                 </div>
 
-                <div class="gp-feedback"
-                     id="gpFeedback"
-                     role="status"
-                     aria-live="polite"
-                     hidden></div>
+                <div
+                    class="gp-feedback"
+                    id="gpFeedback"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
 
             </main>
 
-            <footer class="gp-footer">
+            <footer class="gp-footer" lang="es">
                 De la gramática a la conversación.
             </footer>
 
         </div>
     `;
 
-    const $ = id => document.getElementById(id);
+    /* ELEMENT REFERENCES */
 
-    const feedback = $("gpFeedback");
+    const title = document.getElementById("gpTitle");
+    const subtitle = document.getElementById("gpSubtitle");
+    const instructions = document.getElementById("gpInstructions");
 
-    $("gpTitle").textContent =
+    const exercisesContainer =
+        document.getElementById("gpExercises");
+
+    const accentsContainer =
+        document.getElementById("gpAccents");
+
+    const feedback =
+        document.getElementById("gpFeedback");
+
+    const progressCount =
+        document.getElementById("gpProgressCount");
+
+    const progressBar =
+        document.getElementById("gpProgressBar");
+
+    const progressTrack =
+        document.getElementById("gpProgressTrack");
+
+    const checkButton =
+        document.getElementById("gpCheck");
+
+    const retryButton =
+        document.getElementById("gpRetry");
+
+    const solutionButton =
+        document.getElementById("gpSolution");
+
+    const restartButton =
+        document.getElementById("gpRestart");
+
+    title.textContent =
         config.title || "Grammar Practice";
 
-    $("gpSubtitle").textContent =
+    subtitle.textContent =
         config.subtitle || "";
 
-    $("gpInstructions").textContent =
+    instructions.textContent =
         config.instructions ||
         "Complete each sentence with the correct answer.";
 
-    $("gpSubtitle").hidden =
-        !config.subtitle;
+    subtitle.hidden = !config.subtitle;
 
-    /* ANSWER NORMALIZATION */
+    /* TEXT NORMALIZATION */
 
-    function normalize(text) {
-
-        return String(text)
+    function normalize(value) {
+        return String(value)
             .normalize("NFC")
             .trim()
             .replace(/\s+/g, " ")
             .toLocaleLowerCase("es");
-
     }
 
-    /*
-       Remove acute accents from vowels only.
-       The letter ñ and the dieresis ü are preserved.
-    */
+    function removeAccents(value) {
 
-    function removeAccents(text) {
-
-        const map = {
+        const replacements = {
             "á": "a",
             "é": "e",
             "í": "i",
@@ -150,96 +204,314 @@
             "ú": "u"
         };
 
-        return normalize(text).replace(
+        return normalize(value).replace(
             /[áéíóú]/g,
-            character => map[character]
+            character => replacements[character]
+        );
+    }
+
+    /* PROGRESS BAR */
+
+    function updateProgress() {
+
+        const total = blanks.length;
+
+        const answered = blanks.filter(
+            blank => blank.input.value.trim() !== ""
+        ).length;
+
+        const percentage = total
+            ? Math.round((answered / total) * 100)
+            : 0;
+
+        if (solutionsVisible) {
+
+            progressCount.textContent = "Solutions displayed";
+
+            progressBar.style.width = "100%";
+
+            progressTrack.setAttribute(
+                "aria-valuenow",
+                "100"
+            );
+
+            progressTrack.setAttribute(
+                "aria-valuetext",
+                "Solutions displayed"
+            );
+
+        } else {
+
+            progressCount.textContent =
+                `${answered} / ${total} answered`;
+
+            progressBar.style.width =
+                `${percentage}%`;
+
+            progressTrack.setAttribute(
+                "aria-valuenow",
+                String(percentage)
+            );
+
+            progressTrack.setAttribute(
+                "aria-valuetext",
+                `${answered} of ${total} answered`
+            );
+
+        }
+    }
+
+    /* FEEDBACK MANAGEMENT */
+
+    function hideFeedback() {
+
+        feedback.hidden = true;
+
+        feedback.className = "gp-feedback";
+
+        feedback.replaceChildren();
+    }
+
+    function showFeedback(heading, messages, type) {
+
+        feedback.replaceChildren();
+
+        feedback.className = "gp-feedback";
+
+        if (type === "success") {
+            feedback.classList.add("gp-success");
+        } else {
+            feedback.classList.add("gp-review");
+        }
+
+        if (heading) {
+
+            const score = document.createElement("div");
+
+            score.className = "gp-score";
+
+            score.textContent = heading;
+
+            feedback.appendChild(score);
+        }
+
+        messages.forEach(message => {
+
+            const paragraph = document.createElement("p");
+
+            paragraph.textContent = message;
+
+            feedback.appendChild(paragraph);
+
+        });
+
+        feedback.hidden = false;
+    }
+
+    /* ANSWER STATUS */
+
+    const statusClasses = [
+        "gp-correct",
+        "gp-incorrect",
+        "gp-accent-error",
+        "gp-unanswered",
+        "gp-solution"
+    ];
+
+    function clearStatus(blank) {
+
+        blank.input.classList.remove(...statusClasses);
+
+        blank.status.classList.remove(...statusClasses);
+
+        blank.status.textContent = "";
+
+        blank.accessibleStatus.textContent = "";
+
+        blank.input.removeAttribute("aria-invalid");
+
+        blank.state = null;
+    }
+
+    function markAnswer(blank, state) {
+
+        clearStatus(blank);
+
+        blank.state = state;
+
+        switch (state) {
+
+            case "correct":
+
+                blank.input.classList.add("gp-correct");
+
+                blank.status.classList.add("gp-correct");
+
+                blank.status.textContent = "✓";
+
+                blank.accessibleStatus.textContent =
+                    "Correct answer.";
+
+                blank.input.setAttribute(
+                    "aria-invalid",
+                    "false"
+                );
+
+                break;
+
+            case "incorrect":
+
+                blank.input.classList.add("gp-incorrect");
+
+                blank.status.classList.add("gp-incorrect");
+
+                blank.status.textContent = "✗";
+
+                blank.accessibleStatus.textContent =
+                    "Incorrect answer.";
+
+                blank.input.setAttribute(
+                    "aria-invalid",
+                    "true"
+                );
+
+                break;
+
+            case "accent":
+
+                blank.input.classList.add("gp-accent-error");
+
+                blank.status.classList.add("gp-accent-error");
+
+                blank.status.textContent = "!";
+
+                blank.accessibleStatus.textContent =
+                    "Check the written accents.";
+
+                blank.input.setAttribute(
+                    "aria-invalid",
+                    "true"
+                );
+
+                break;
+
+            case "empty":
+
+                blank.input.classList.add("gp-unanswered");
+
+                blank.status.classList.add("gp-unanswered");
+
+                blank.status.textContent = "—";
+
+                blank.accessibleStatus.textContent =
+                    "Unanswered.";
+
+                break;
+
+            case "solution":
+
+                blank.input.classList.add("gp-solution");
+
+                blank.status.classList.add("gp-solution");
+
+                blank.status.textContent = "✓";
+
+                blank.accessibleStatus.textContent =
+                    "Solution displayed.";
+
+                break;
+
+        }
+    }
+
+    /* ANSWER EVALUATION */
+
+    function evaluateAnswer(blank) {
+
+        const response = normalize(blank.input.value);
+
+        if (!response) {
+            return "empty";
+        }
+
+        const exactMatch = blank.answers.some(
+            answer => normalize(answer) === response
         );
 
+        if (exactMatch) {
+            return "correct";
+        }
+
+        const accentMatch = blank.answers.some(
+            answer =>
+                removeAccents(answer) ===
+                removeAccents(response)
+        );
+
+        if (accentMatch) {
+            return "accent";
+        }
+
+        return "incorrect";
     }
 
     /* CREATE ANSWER FIELDS */
 
     function createBlank(answerText) {
 
-        /*
-           Alternative answers are separated by /.
-
-           Examples:
-           *estudio*
-           *me levanto*
-           *lo quiero comprar/quiero comprarlo*
-        */
-
-        const acceptedAnswers = answerText
+        const answers = answerText
             .split("/")
             .map(answer => answer.trim())
             .filter(Boolean);
 
-        const index = blanks.length;
+        const number = blanks.length + 1;
 
-        const wrapper =
-            document.createElement("span");
+        const fragment = document.createDocumentFragment();
 
-        wrapper.className = "gp-blank";
-
-        const input =
-            document.createElement("input");
+        const input = document.createElement("input");
 
         input.type = "text";
-        input.className = "gp-input";
-        input.lang = "es";
 
-        input.id = "gpBlank" + index;
+        input.className = "gp-input";
+
+        input.id = `gpAnswer${number}`;
+
+        input.autocomplete = "off";
+
+        input.setAttribute("autocorrect", "off");
+
+        input.setAttribute("autocapitalize", "off");
+
+        input.setAttribute("spellcheck", "false");
+
+        input.setAttribute("lang", "es");
 
         input.setAttribute(
             "aria-label",
-            "Answer " + (index + 1)
+            `Answer ${number}`
         );
-
-        input.setAttribute(
-            "autocomplete",
-            "off"
-        );
-
-        input.setAttribute(
-            "autocorrect",
-            "off"
-        );
-
-        input.setAttribute(
-            "autocapitalize",
-            "off"
-        );
-
-        input.spellcheck = false;
 
         const longestAnswer = Math.max(
-            ...acceptedAnswers.map(
-                answer => answer.length
-            )
+            0,
+            ...answers.map(answer => answer.length)
         );
 
         if (longestAnswer > 12) {
-            input.classList.add("gp-wide");
+            input.classList.add("gp-input-wide");
         }
 
-        const status =
-            document.createElement("span");
+        const status = document.createElement("span");
 
         status.className = "gp-status";
 
-        status.setAttribute(
-            "aria-hidden",
-            "true"
-        );
+        status.setAttribute("aria-hidden", "true");
 
         const accessibleStatus =
             document.createElement("span");
 
         accessibleStatus.className = "gp-sr-only";
 
-        accessibleStatus.id =
-            "gpStatus" + index;
+        accessibleStatus.id = `gpStatus${number}`;
 
         input.setAttribute(
             "aria-describedby",
@@ -247,126 +519,127 @@
         );
 
         const blank = {
-            input: input,
-            status: status,
-            accessibleStatus: accessibleStatus,
-            answers: acceptedAnswers,
-            result: null
+            input,
+            status,
+            accessibleStatus,
+            answers,
+            state: null
         };
 
         blanks.push(blank);
 
-        input.addEventListener(
-            "focus",
-            function () {
+        input.addEventListener("focus", function () {
+
+            if (!input.readOnly) {
                 activeInput = input;
             }
-        );
 
-        input.addEventListener(
-            "input",
-            function () {
+        });
 
-                if (solutionMode) return;
+        input.addEventListener("input", function () {
 
-                clearStatus(blank);
+            clearStatus(blank);
 
-                feedback.hidden = true;
+            hideFeedback();
+
+            updateProgress();
+
+        });
+
+        input.addEventListener("keydown", function (event) {
+
+            if (event.key !== "Enter") {
+                return;
+            }
+
+            event.preventDefault();
+
+            if (solutionsVisible) {
+                return;
+            }
+
+            const currentIndex = blanks.indexOf(blank);
+
+            const nextBlank = blanks
+                .slice(currentIndex + 1)
+                .find(item => !item.input.readOnly);
+
+            if (nextBlank) {
+
+                nextBlank.input.focus();
+
+            } else {
+
+                checkAnswers();
 
             }
-        );
 
-        input.addEventListener(
-            "keydown",
-            function (event) {
+        });
 
-                if (event.key !== "Enter") return;
+        fragment.appendChild(input);
 
-                event.preventDefault();
+        fragment.appendChild(status);
 
-                const nextBlank = blanks
-                    .slice(index + 1)
-                    .find(item => !item.input.readOnly);
+        fragment.appendChild(accessibleStatus);
 
-                if (nextBlank) {
-                    nextBlank.input.focus();
-                } else {
-                    checkAnswers();
-                }
-
-            }
-        );
-
-        wrapper.appendChild(input);
-        wrapper.appendChild(status);
-        wrapper.appendChild(accessibleStatus);
-
-        return wrapper;
-
+        return fragment;
     }
 
-    /* FORMAT EXERCISE TEXT */
+    /* RENDER TEXT AND GRAMMATICAL CUES */
 
     function appendText(container, text) {
 
-        /*
-           Parenthetical grammatical cues receive
-           a separate visual style.
-        */
+        const parts = String(text).split(
+            /(\([^()]*\)|\n)/g
+        );
 
-        const parts = text.split(/(\([^()]*\))/g);
+        parts.forEach(part => {
 
-        parts.forEach(function (part) {
+            if (!part) {
+                return;
+            }
 
-            if (!part) return;
+            if (part === "\n") {
 
-            if (
+                container.appendChild(
+                    document.createElement("br")
+                );
+
+            } else if (
                 part.startsWith("(") &&
                 part.endsWith(")")
             ) {
 
-                const cue =
-                    document.createElement("span");
+                const cue = document.createElement("span");
 
                 cue.className = "gp-cue";
+
                 cue.textContent = part;
 
                 container.appendChild(cue);
 
             } else {
 
-                const lines = part.split("\n");
-
-                lines.forEach(function (line, index) {
-
-                    if (index > 0) {
-                        container.appendChild(
-                            document.createElement("br")
-                        );
-                    }
-
-                    container.appendChild(
-                        document.createTextNode(line)
-                    );
-
-                });
+                container.appendChild(
+                    document.createTextNode(part)
+                );
 
             }
 
         });
-
     }
 
-    /* INTERPRET ASTERISKS */
+    /* ASTERISK-BASED ANSWER FORMAT */
 
     function renderText(container, text) {
 
-        const pattern = /\*([^*\n]+)\*/g;
+        const expression = /\*([^*\n]+)\*/g;
 
         let lastIndex = 0;
+
         let match;
 
-        while ((match = pattern.exec(text)) !== null) {
+        while ((match = expression.exec(text)) !== null) {
 
             appendText(
                 container,
@@ -377,7 +650,7 @@
                 createBlank(match[1])
             );
 
-            lastIndex = pattern.lastIndex;
+            lastIndex = expression.lastIndex;
 
         }
 
@@ -385,43 +658,39 @@
             container,
             text.slice(lastIndex)
         );
-
     }
 
     /* RENDER EXERCISES */
 
     function renderExercises() {
 
-        const container = $("gpExercises");
+        exercisesContainer.replaceChildren();
 
         let sentenceNumber = 0;
 
-        exercises.forEach(function (exercise) {
+        exercises.forEach(exercise => {
 
-            const item =
-                typeof exercise === "string"
-                    ? {
-                        type: "sentence",
-                        text: exercise
-                    }
-                    : exercise;
+            const item = typeof exercise === "string"
+                ? {
+                    type: "sentence",
+                    text: exercise
+                }
+                : exercise;
 
-            const type =
-                item.type || "sentence";
+            const type = item.type || "sentence";
 
-            const text =
-                String(item.text || "");
+            const text = String(item.text || "");
 
             if (type === "paragraph") {
 
                 const paragraph =
-                    document.createElement("p");
+                    document.createElement("div");
 
                 paragraph.className = "gp-paragraph";
 
                 renderText(paragraph, text);
 
-                container.appendChild(paragraph);
+                exercisesContainer.appendChild(paragraph);
 
             } else if (type === "dialogue") {
 
@@ -446,14 +715,13 @@
 
                 renderText(dialogue, text);
 
-                container.appendChild(dialogue);
+                exercisesContainer.appendChild(dialogue);
 
             } else {
 
                 sentenceNumber++;
 
-                const row =
-                    document.createElement("div");
+                const row = document.createElement("div");
 
                 row.className = "gp-item";
 
@@ -473,192 +741,23 @@
                 renderText(sentence, text);
 
                 row.appendChild(number);
+
                 row.appendChild(sentence);
 
-                container.appendChild(row);
+                exercisesContainer.appendChild(row);
 
             }
 
         });
 
-    }
-
-    /* CLEAR ANSWER STATUS */
-
-    function clearStatus(blank) {
-
-        blank.input.classList.remove(
-            "gp-correct",
-            "gp-incorrect",
-            "gp-accent-error",
-            "gp-solution"
-        );
-
-        blank.status.className = "gp-status";
-
-        blank.status.textContent = "";
-
-        blank.accessibleStatus.textContent = "";
-
-        blank.input.removeAttribute(
-            "aria-invalid"
-        );
-
-        blank.result = null;
-
-    }
-
-    /* MARK ANSWER */
-
-    function markAnswer(blank, result) {
-
-        clearStatus(blank);
-
-        blank.result = result;
-
-        if (result === "correct") {
-
-            blank.input.classList.add(
-                "gp-correct"
-            );
-
-            blank.status.classList.add(
-                "gp-correct"
-            );
-
-            blank.status.textContent = "✓";
-
-            blank.accessibleStatus.textContent =
-                "Correct answer.";
-
-            blank.input.setAttribute(
-                "aria-invalid",
-                "false"
-            );
-
-        } else if (result === "accent") {
-
-            blank.input.classList.add(
-                "gp-accent-error"
-            );
-
-            blank.status.classList.add(
-                "gp-accent-error"
-            );
-
-            blank.status.textContent = "!";
-
-            blank.accessibleStatus.textContent =
-                "Check the written accent.";
-
-            blank.input.setAttribute(
-                "aria-invalid",
-                "true"
-            );
-
-        } else {
-
-            blank.input.classList.add(
-                "gp-incorrect"
-            );
-
-            blank.status.classList.add(
-                "gp-incorrect"
-            );
-
-            blank.status.textContent = "✗";
-
-            blank.accessibleStatus.textContent =
-                result === "empty"
-                    ? "Unanswered."
-                    : "Incorrect answer.";
-
-            blank.input.setAttribute(
-                "aria-invalid",
-                "true"
-            );
-
-        }
-
-    }
-
-    /* EVALUATE ANSWERS */
-
-    function evaluateAnswer(blank) {
-
-        const studentAnswer =
-            normalize(blank.input.value);
-
-        if (!studentAnswer) {
-            return "empty";
-        }
-
-        const exactMatch =
-            blank.answers.some(
-                answer =>
-                    normalize(answer) === studentAnswer
-            );
-
-        if (exactMatch) {
-            return "correct";
-        }
-
-        const accentMatch =
-            blank.answers.some(
-                answer =>
-                    removeAccents(answer) ===
-                    removeAccents(studentAnswer)
-            );
-
-        if (accentMatch) {
-            return "accent";
-        }
-
-        return "incorrect";
-
-    }
-
-    /* DISPLAY FEEDBACK */
-
-    function showFeedback(score, message, type) {
-
-        feedback.className = "gp-feedback";
-
-        if (type) {
-            feedback.classList.add(type);
-        }
-
-        feedback.replaceChildren();
-
-        if (score) {
-
-            const scoreElement =
-                document.createElement("div");
-
-            scoreElement.className = "gp-score";
-
-            scoreElement.textContent = score;
-
-            feedback.appendChild(scoreElement);
-
-        }
-
-        const paragraph =
-            document.createElement("p");
-
-        paragraph.textContent = message;
-
-        feedback.appendChild(paragraph);
-
-        feedback.hidden = false;
-
+        updateProgress();
     }
 
     /* CHECK ANSWERS */
 
     function checkAnswers() {
 
-        if (solutionMode || !blanks.length) {
+        if (solutionsVisible) {
             return;
         }
 
@@ -667,105 +766,119 @@
         let accentErrors = 0;
         let unanswered = 0;
 
-        blanks.forEach(function (blank) {
+        blanks.forEach(blank => {
 
-            const result =
-                evaluateAnswer(blank);
+            const result = evaluateAnswer(blank);
 
             markAnswer(blank, result);
 
-            if (result === "correct") {
-                correct++;
-            } else if (result === "accent") {
-                accentErrors++;
-            } else if (result === "empty") {
-                unanswered++;
-            } else {
-                incorrect++;
+            switch (result) {
+
+                case "correct":
+                    correct++;
+                    break;
+
+                case "incorrect":
+                    incorrect++;
+                    break;
+
+                case "accent":
+                    accentErrors++;
+                    break;
+
+                case "empty":
+                    unanswered++;
+                    break;
+
             }
 
         });
 
         const total = blanks.length;
 
-        const percentage = Math.round(
-            correct / total * 100
-        );
-
-        const score =
-            "Score: " +
-            correct +
-            " / " +
-            total +
-            " (" +
-            percentage +
-            "%)";
-
-        if (correct === total) {
-
-            showFeedback(
-                score,
-                "¡Excelente! All answers are correct.",
-                "gp-success"
-            );
-
-            return;
-
-        }
+        const percentage = total
+            ? Math.round((correct / total) * 100)
+            : 0;
 
         const messages = [];
 
-        if (incorrect) {
+        if (total > 0 && correct === total) {
 
             messages.push(
-                "Incorrect answers: " + incorrect + "."
+                "Excellent! All your answers are correct."
+            );
+
+            showFeedback(
+                `Score: ${correct} / ${total} (${percentage}%)`,
+                messages,
+                "success"
+            );
+
+        } else {
+
+            if (incorrect > 0) {
+
+                messages.push(
+                    `Incorrect answers: ${incorrect}.`
+                );
+
+            }
+
+            if (accentErrors > 0) {
+
+                messages.push(
+                    `Accent errors: ${accentErrors}. ` +
+                    "Check the written accents."
+                );
+
+            }
+
+            if (unanswered > 0) {
+
+                messages.push(
+                    `Unanswered blanks: ${unanswered}.`
+                );
+
+            }
+
+            if (total > 0) {
+
+                messages.push(
+                    "Select Retry to practice the remaining answers."
+                );
+
+            } else {
+
+                messages.push(
+                    "No answer fields are available."
+                );
+
+            }
+
+            showFeedback(
+                `Score: ${correct} / ${total} (${percentage}%)`,
+                messages,
+                "review"
             );
 
         }
 
-        if (accentErrors) {
-
-            messages.push(
-                "Accent errors: " + accentErrors +
-                ". Check the written accents."
-            );
-
-        }
-
-        if (unanswered) {
-
-            messages.push(
-                "Unanswered blanks: " + unanswered + "."
-            );
-
-        }
-
-        messages.push(
-            "Select Retry to practice the remaining answers."
-        );
-
-        showFeedback(
-            score,
-            messages.join(" "),
-            "gp-review"
-        );
-
+        updateProgress();
     }
 
-    /* RETRY INCORRECT ANSWERS */
+    /* RETRY */
 
     function retryAnswers() {
 
-        if (solutionMode) return;
+        if (solutionsVisible) {
+            return;
+        }
 
         let firstEditable = null;
 
-        blanks.forEach(function (blank) {
+        blanks.forEach(blank => {
 
-            const result =
-                evaluateAnswer(blank);
-
-            if (result === "correct") {
+            if (evaluateAnswer(blank) === "correct") {
 
                 markAnswer(blank, "correct");
 
@@ -785,73 +898,74 @@
 
         });
 
-        if (firstEditable) {
+        hideFeedback();
 
-            showFeedback(
-                "",
-                "Correct answers have been preserved. Review the remaining answers.",
-                ""
-            );
+        updateProgress();
+
+        activeInput = firstEditable;
+
+        if (firstEditable) {
 
             firstEditable.focus();
 
-        } else {
+        } else if (blanks.length > 0) {
 
-            checkAnswers();
+            showFeedback(
+                "Excellent!",
+                ["All your answers are correct."],
+                "success"
+            );
 
         }
-
     }
 
     /* SHOW SOLUTIONS */
 
     function showSolutions() {
 
-        if (solutionMode || !blanks.length) {
-            return;
-        }
+        solutionsVisible = true;
 
-        solutionMode = true;
+        activeInput = null;
 
-        blanks.forEach(function (blank) {
+        blanks.forEach(blank => {
 
-            clearStatus(blank);
-
-            blank.input.value =
-                blank.answers[0] || "";
+            blank.input.value = blank.answers[0] || "";
 
             blank.input.readOnly = true;
 
-            blank.input.classList.add(
-                "gp-solution"
-            );
-
-            blank.accessibleStatus.textContent =
-                "Correct solution.";
+            markAnswer(blank, "solution");
 
         });
 
-        $("gpCheck").disabled = true;
-        $("gpRetry").disabled = true;
-        $("gpSolution").disabled = true;
+        checkButton.disabled = true;
+
+        retryButton.disabled = true;
+
+        solutionButton.disabled = true;
 
         setKeyboardDisabled(true);
 
-        showFeedback(
-            "",
-            "The correct answers are displayed. Select Restart to complete the practice again.",
-            ""
-        );
+        updateProgress();
 
+        showFeedback(
+            "Solutions",
+            [
+                "The correct answers are displayed.",
+                "Select Restart to practice again."
+            ],
+            "review"
+        );
     }
 
     /* RESTART PRACTICE */
 
     function restartPractice() {
 
-        solutionMode = false;
+        solutionsVisible = false;
 
-        blanks.forEach(function (blank) {
+        activeInput = null;
+
+        blanks.forEach(blank => {
 
             blank.input.value = "";
 
@@ -861,47 +975,103 @@
 
         });
 
-        feedback.hidden = true;
+        checkButton.disabled = false;
 
-        $("gpCheck").disabled = false;
-        $("gpRetry").disabled = false;
-        $("gpSolution").disabled = false;
+        retryButton.disabled = false;
+
+        solutionButton.disabled = false;
 
         setKeyboardDisabled(false);
 
-        if (blanks.length) {
-            blanks[0].input.focus();
-        }
+        hideFeedback();
 
+        updateProgress();
+
+        if (blanks.length > 0) {
+
+            activeInput = blanks[0].input;
+
+            activeInput.focus();
+
+        }
     }
 
     /* SPANISH CHARACTER KEYBOARD */
 
-    const characters = [
-        "á", "é", "í", "ó", "ú", "ü", "ñ",
-        "Á", "É", "Í", "Ó", "Ú", "Ü", "Ñ",
+    const spanishCharacters = [
+        "á", "é", "í", "ó", "ú",
+        "ü", "ñ",
+        "Á", "É", "Í", "Ó", "Ú",
+        "Ü", "Ñ",
         "¿", "¡"
     ];
 
-    function createKeyboard() {
+    function insertCharacter(character) {
 
-        const container = $("gpAccents");
+        if (solutionsVisible) {
+            return;
+        }
 
-        characters.forEach(function (character) {
+        let target = activeInput;
+
+        if (!target || target.readOnly) {
+
+            const firstEditable = blanks.find(
+                blank => !blank.input.readOnly
+            );
+
+            target = firstEditable
+                ? firstEditable.input
+                : null;
+
+        }
+
+        if (!target) {
+            return;
+        }
+
+        const start = target.selectionStart ??
+            target.value.length;
+
+        const end = target.selectionEnd ??
+            target.value.length;
+
+        target.setRangeText(
+            character,
+            start,
+            end,
+            "end"
+        );
+
+        target.focus();
+
+        activeInput = target;
+
+        target.dispatchEvent(
+            new Event("input", {
+                bubbles: true
+            })
+        );
+    }
+
+    function renderKeyboard() {
+
+        accentsContainer.replaceChildren();
+
+        spanishCharacters.forEach(character => {
 
             const button =
                 document.createElement("button");
 
             button.type = "button";
 
-            button.className =
-                "gp-accent-button";
+            button.className = "gp-accent-button";
 
             button.textContent = character;
 
             button.setAttribute(
                 "aria-label",
-                "Insert " + character
+                `Insert ${character}`
             );
 
             button.addEventListener(
@@ -914,115 +1084,53 @@
             button.addEventListener(
                 "click",
                 function () {
-
-                    if (solutionMode) return;
-
-                    if (
-                        !activeInput ||
-                        activeInput.readOnly
-                    ) {
-
-                        const firstEditable =
-                            blanks.find(
-                                blank =>
-                                    !blank.input.readOnly
-                            );
-
-                        if (!firstEditable) return;
-
-                        activeInput =
-                            firstEditable.input;
-
-                    }
-
-                    const start =
-                        activeInput.selectionStart;
-
-                    const end =
-                        activeInput.selectionEnd;
-
-                    activeInput.setRangeText(
-                        character,
-                        start,
-                        end,
-                        "end"
-                    );
-
-                    activeInput.dispatchEvent(
-                        new Event(
-                            "input",
-                            { bubbles: true }
-                        )
-                    );
-
-                    activeInput.focus();
-
+                    insertCharacter(character);
                 }
             );
 
-            container.appendChild(button);
+            accentsContainer.appendChild(button);
 
         });
-
     }
 
     function setKeyboardDisabled(disabled) {
 
-        $("gpAccents")
+        accentsContainer
             .querySelectorAll("button")
-            .forEach(function (button) {
-
+            .forEach(button => {
                 button.disabled = disabled;
-
             });
 
     }
 
     /* BUTTON EVENTS */
 
-    $("gpCheck").addEventListener(
+    checkButton.addEventListener(
         "click",
         checkAnswers
     );
 
-    $("gpRetry").addEventListener(
+    retryButton.addEventListener(
         "click",
         retryAnswers
     );
 
-    $("gpSolution").addEventListener(
+    solutionButton.addEventListener(
         "click",
         showSolutions
     );
 
-    $("gpRestart").addEventListener(
+    restartButton.addEventListener(
         "click",
         restartPractice
     );
 
-    /* INITIALIZE */
+    /* INITIALIZE APPLICATION */
 
     renderExercises();
 
-    createKeyboard();
+    renderKeyboard();
 
-    if (!blanks.length) {
-
-        $("gpCheck").disabled = true;
-        $("gpRetry").disabled = true;
-        $("gpSolution").disabled = true;
-        $("gpRestart").disabled = true;
-
-        setKeyboardDisabled(true);
-
-        showFeedback(
-            "",
-            "No answer blanks were found in this practice.",
-            ""
-        );
-
-    }
+    updateProgress();
 
 })();
-
-/* END OF GRAMMAR PRACTICE ENGINE */
