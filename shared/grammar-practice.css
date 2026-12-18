@@ -1,30 +1,30 @@
-/* ==================================================
-   EL RINCÓN DE CERVANTES
-   Grammar Practice — Shared Stylesheet
-   ================================================== */
-
 * {
     box-sizing: border-box;
 }
 
 :root {
     --gp-white: #ffffff;
+    --gp-blue: #163a63;
+    --gp-blue-dark: #102c4c;
+    --gp-gold: #d7a54a;
     --gp-text: #292929;
     --gp-muted: #666666;
-    --gp-border: #cccccc;
-    --gp-light: #f5f5f5;
-    --gp-blue: #163a63;
+    --gp-border: #c4cfdb;
+    --gp-light: #f0f4f8;
+    --gp-input: #edf3fa;
     --gp-correct: #276749;
-    --gp-correct-bg: #f0f8f3;
+    --gp-correct-bg: #edf7ef;
     --gp-incorrect: #a83232;
-    --gp-incorrect-bg: #fff4f4;
+    --gp-incorrect-bg: #fff0f0;
     --gp-accent: #946200;
     --gp-accent-bg: #fff9eb;
+    --gp-unanswered: #888888;
+    --gp-unanswered-bg: #f1f1f1;
 }
 
 body {
     margin: 0;
-    padding: 0;
+    padding: 12px;
     background: var(--gp-white);
     color: var(--gp-text);
     font-family: Georgia, "Times New Roman", serif;
@@ -32,7 +32,7 @@ body {
     line-height: 1.7;
 }
 
-/* MAIN CONTAINER */
+/* MAIN APPLICATION */
 
 .gp-app {
     width: 100%;
@@ -40,38 +40,99 @@ body {
     margin: 0 auto;
     background: var(--gp-white);
     border: 1px solid var(--gp-border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(22, 58, 99, 0.07);
 }
 
 /* HEADER */
 
 .gp-header {
-    padding: 22px 24px 18px;
+    padding: 22px 24px 20px;
+    background: var(--gp-blue);
+    color: var(--gp-white);
     text-align: center;
-    border-bottom: 3px double #777777;
-    background: var(--gp-white);
+    border-bottom: 3px solid var(--gp-gold);
 }
 
 .gp-brand {
-    font-family: Georgia, serif;
+    margin: 0 0 8px;
+    color: #e8ca91;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 11px;
-    letter-spacing: 2px;
+    font-weight: normal;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: var(--gp-muted);
 }
 
+.gp-header h1,
 .gp-title {
-    margin: 8px 0 4px;
-    font-family: Georgia, serif;
+    margin: 0;
+    color: var(--gp-white);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 27px;
-    line-height: 1.3;
     font-weight: normal;
-    color: var(--gp-text);
+    line-height: 1.3;
 }
 
 .gp-subtitle {
-    font-size: 15px;
+    margin: 7px 0 0;
+    color: #e9eef5;
+    font-size: 16px;
     font-style: italic;
+}
+
+/* INTERACTIVE ACTIVITY AND PROGRESS */
+
+.gp-progress-panel {
+    padding: 13px 24px 15px;
+    background: var(--gp-light);
+    border-bottom: 1px solid #dce4ed;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.gp-progress-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.gp-activity-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gp-blue);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.gp-activity-icon {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.gp-progress-count {
     color: var(--gp-muted);
+    font-size: 13px;
+}
+
+.gp-progress-track {
+    width: 100%;
+    height: 6px;
+    background: #dce4ed;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gp-progress-bar {
+    width: 0;
+    height: 100%;
+    background: var(--gp-blue);
+    border-radius: 10px;
+    transition: width 0.25s ease;
 }
 
 /* CONTENT */
@@ -81,147 +142,162 @@ body {
 }
 
 .gp-instructions {
-    margin: 0 0 20px;
-    padding: 0 0 15px;
-    border-bottom: 1px solid var(--gp-border);
+    margin: 0 0 18px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid #dce4ed;
+    color: #414141;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
     line-height: 1.6;
-    color: #444444;
 }
-
-/* EXERCISES */
 
 .gp-exercises {
     margin: 0;
     padding: 0;
-    list-style: none;
 }
+
+/* INDIVIDUAL EXERCISES */
 
 .gp-item {
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin: 0;
     padding: 10px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.gp-item:last-child {
+    border-bottom: none;
 }
 
 .gp-number {
     flex: 0 0 25px;
-    text-align: right;
-    color: var(--gp-muted);
-    font-size: 15px;
+    color: var(--gp-blue);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
 }
 
 .gp-sentence {
     flex: 1;
     min-width: 0;
     line-height: 2.3;
-    overflow-wrap: break-word;
 }
 
-/* PARAGRAPHS AND DIALOGUES */
-
 .gp-paragraph {
-    margin: 0 0 18px;
+    margin: 12px 0 20px;
     line-height: 2.4;
 }
 
 .gp-dialogue {
-    margin: 0 0 10px;
+    margin: 10px 0;
     line-height: 2.3;
 }
 
 .gp-speaker {
+    color: var(--gp-blue);
     font-weight: bold;
+}
+
+.gp-cue {
+    color: var(--gp-muted);
+    font-size: 15px;
+    font-style: italic;
 }
 
 /* ANSWER FIELDS */
 
-.gp-blank {
-    display: inline-block;
-    position: relative;
-    max-width: 100%;
-    vertical-align: baseline;
-}
-
 .gp-input {
+    display: inline-block;
     width: 130px;
-    max-width: 100%;
-    min-height: 34px;
+    min-height: 36px;
     margin: 2px 3px;
-    padding: 5px 8px;
-    border: 1px solid #aaaaaa;
-    border-radius: 3px;
-    background: var(--gp-white);
+    padding: 4px 8px;
+    background: var(--gp-input);
     color: var(--gp-text);
-    font-family: Georgia, serif;
+    border: 1px solid #a7bbd1;
+    border-radius: 5px;
+    outline: none;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 17px;
     text-align: center;
     vertical-align: baseline;
-    transition: border-color 0.15s,
-                background-color 0.15s;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
-.gp-input:hover {
-    border-color: #777777;
-}
-
-.gp-input:focus {
-    outline: 2px solid var(--gp-blue);
-    outline-offset: 2px;
+.gp-input:hover:not([readonly]) {
     border-color: var(--gp-blue);
 }
 
-.gp-input.gp-wide {
+.gp-input:focus {
+    background: var(--gp-white);
+    border-color: var(--gp-blue);
+    box-shadow: 0 0 0 3px rgba(22, 58, 99, 0.12);
+}
+
+.gp-input-wide {
     width: 210px;
 }
 
-/* GRAMMATICAL CUES */
-
-.gp-cue {
-    font-size: 15px;
-    font-style: italic;
-    color: var(--gp-muted);
-}
-
-/* ANSWER STATES */
+/* CORRECT ANSWERS */
 
 .gp-input.gp-correct {
-    border-color: var(--gp-correct);
     background: var(--gp-correct-bg);
+    border-color: var(--gp-correct);
     color: var(--gp-correct);
 }
 
+/* INCORRECT ANSWERS */
+
 .gp-input.gp-incorrect {
-    border-color: var(--gp-incorrect);
     background: var(--gp-incorrect-bg);
+    border-color: var(--gp-incorrect);
     color: var(--gp-incorrect);
 }
 
+/* ACCENT ERRORS */
+
 .gp-input.gp-accent-error {
-    border-color: var(--gp-accent);
     background: var(--gp-accent-bg);
+    border-color: var(--gp-accent);
     color: var(--gp-accent);
 }
 
+/* UNANSWERED QUESTIONS */
+
+.gp-input.gp-unanswered {
+    background: var(--gp-unanswered-bg);
+    border-color: #b8b8b8;
+    color: var(--gp-unanswered);
+}
+
+/* DISPLAYED SOLUTIONS */
+
 .gp-input.gp-solution {
-    border-color: #777777;
-    background: var(--gp-light);
+    background: #edf3fa;
+    border-color: #8fa8c4;
     color: var(--gp-blue);
     font-weight: bold;
 }
 
 .gp-input[readonly] {
     cursor: default;
+    box-shadow: none;
 }
+
+/* ANSWER STATUS SYMBOLS */
 
 .gp-status {
     display: inline-block;
+    min-width: 15px;
+    margin-right: 3px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
     font-weight: bold;
-    margin-left: 2px;
+    vertical-align: baseline;
 }
 
 .gp-status.gp-correct {
@@ -236,21 +312,31 @@ body {
     color: var(--gp-accent);
 }
 
-/* SPECIAL CHARACTER KEYBOARD */
+.gp-status.gp-unanswered {
+    color: var(--gp-unanswered);
+}
+
+.gp-status.gp-solution {
+    color: var(--gp-blue);
+}
+
+/* SPANISH CHARACTER KEYBOARD */
 
 .gp-keyboard {
-    margin: 20px 0;
-    padding: 12px 0;
-    border-top: 1px solid var(--gp-border);
-    border-bottom: 1px solid var(--gp-border);
+    margin-top: 22px;
+    padding: 14px 16px;
+    background: var(--gp-light);
+    border: 1px solid #dce4ed;
+    border-radius: 7px;
 }
 
 .gp-keyboard-label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 9px;
+    color: var(--gp-blue);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
-    color: var(--gp-muted);
+    font-weight: bold;
 }
 
 .gp-accents {
@@ -259,22 +345,25 @@ body {
     gap: 5px;
 }
 
-.gp-accent-button {
-    min-width: 33px;
+.gp-accent-button,
+.gp-accents button {
+    min-width: 34px;
     min-height: 34px;
     padding: 4px 8px;
     background: var(--gp-white);
-    color: var(--gp-text);
-    border: 1px solid var(--gp-border);
-    border-radius: 3px;
-    font-family: Georgia, serif;
-    font-size: 17px;
+    color: var(--gp-blue);
+    border: 1px solid #b9c8d9;
+    border-radius: 5px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
     cursor: pointer;
 }
 
-.gp-accent-button:hover {
-    background: #eeeeee;
-    border-color: #999999;
+.gp-accent-button:hover:not(:disabled),
+.gp-accents button:hover:not(:disabled) {
+    background: var(--gp-blue);
+    border-color: var(--gp-blue);
+    color: var(--gp-white);
 }
 
 /* ACTION BUTTONS */
@@ -282,92 +371,109 @@ body {
 .gp-controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 18px;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #dce4ed;
 }
 
-.gp-button {
-    min-height: 38px;
+.gp-button,
+.gp-controls button {
+    min-height: 40px;
     padding: 9px 16px;
-    border: 1px solid var(--gp-blue);
-    border-radius: 3px;
-    background: var(--gp-blue);
-    color: var(--gp-white);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 13px;
-    font-weight: normal;
-    line-height: 1.4;
-    cursor: pointer;
-}
-
-.gp-button:hover {
-    background: #294b65;
-}
-
-.gp-button.gp-secondary {
     background: var(--gp-white);
     color: var(--gp-blue);
-    border-color: #aaaaaa;
+    border: 1px solid #9fb2c8;
+    border-radius: 6px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
 }
 
-.gp-button.gp-secondary:hover {
-    background: var(--gp-light);
+.gp-button-primary,
+.gp-primary,
+#gpCheck {
+    background: var(--gp-blue);
+    border-color: var(--gp-blue);
+    color: var(--gp-white);
 }
 
-.gp-button:disabled,
-.gp-accent-button:disabled {
-    opacity: 0.45;
-    cursor: default;
+.gp-button:hover:not(:disabled),
+.gp-controls button:hover:not(:disabled) {
+    background: #eaf0f7;
+    border-color: var(--gp-blue);
+}
+
+.gp-button-primary:hover:not(:disabled),
+.gp-primary:hover:not(:disabled),
+#gpCheck:hover:not(:disabled) {
+    background: var(--gp-blue-dark);
+    color: var(--gp-white);
 }
 
 .gp-button:focus-visible,
-.gp-accent-button:focus-visible {
-    outline: 2px solid var(--gp-blue);
+.gp-controls button:focus-visible,
+.gp-accents button:focus-visible {
+    outline: 2px solid var(--gp-gold);
     outline-offset: 3px;
 }
 
-/* SCORE AND FEEDBACK */
-
-.gp-feedback {
-    margin-top: 18px;
-    padding: 14px 16px;
-    border: 1px solid var(--gp-border);
-    border-left: 3px solid var(--gp-blue);
-    background: var(--gp-light);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
-    line-height: 1.6;
+.gp-app button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
-.gp-score {
-    margin: 0 0 5px;
-    font-size: 19px;
-    font-weight: bold;
-    color: var(--gp-text);
+/* FEEDBACK */
+
+.gp-feedback {
+    margin-top: 20px;
+    padding: 16px 18px;
+    background: var(--gp-light);
+    border: 1px solid #dce4ed;
+    border-left: 4px solid var(--gp-blue);
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
 }
 
 .gp-feedback p {
-    margin: 4px 0;
+    margin: 5px 0;
 }
 
-.gp-feedback.gp-success {
-    border-left-color: var(--gp-correct);
+.gp-score {
+    margin-bottom: 8px;
+    color: var(--gp-blue);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.gp-feedback.gp-success,
+.gp-feedback-success {
     background: var(--gp-correct-bg);
+    border-left-color: var(--gp-correct);
 }
 
-.gp-feedback.gp-review {
-    border-left-color: var(--gp-accent);
-    background: var(--gp-accent-bg);
+.gp-feedback.gp-review,
+.gp-feedback-review {
+    background: var(--gp-light);
+    border-left-color: var(--gp-blue);
 }
 
 /* FOOTER */
 
 .gp-footer {
     padding: 13px 20px;
-    border-top: 3px double #777777;
-    background: var(--gp-white);
-    color: var(--gp-muted);
-    font-family: Georgia, serif;
+    background: var(--gp-light);
+    border-top: 1px solid #dce4ed;
+    color: var(--gp-blue);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 14px;
     font-style: italic;
     text-align: center;
@@ -375,7 +481,8 @@ body {
 
 /* ACCESSIBILITY */
 
-.gp-sr-only {
+.gp-sr-only,
+.sr-only {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -391,18 +498,24 @@ body {
     display: none !important;
 }
 
-/* RESPONSIVE DESIGN */
+/* MOBILE DEVICES */
 
 @media (max-width: 600px) {
 
     body {
+        padding: 5px;
         font-size: 16px;
     }
 
-    .gp-header {
-        padding: 17px 12px 15px;
+    .gp-app {
+        border-radius: 7px;
     }
 
+    .gp-header {
+        padding: 18px 14px 16px;
+    }
+
+    .gp-header h1,
     .gp-title {
         font-size: 23px;
     }
@@ -412,35 +525,57 @@ body {
         letter-spacing: 1.5px;
     }
 
-    .gp-content {
-        padding: 18px 14px;
-    }
-
-    .gp-item {
-        gap: 7px;
-        padding: 8px 0;
-    }
-
-    .gp-number {
-        flex-basis: 20px;
-    }
-
-    .gp-input {
-        width: 115px;
-        font-size: 16px;
-    }
-
-    .gp-input.gp-wide {
-        width: 180px;
-    }
-
-    .gp-cue {
+    .gp-subtitle {
         font-size: 14px;
     }
 
-    .gp-button {
-        padding: 9px 12px;
+    .gp-progress-panel {
+        padding: 12px 15px;
+    }
+
+    .gp-activity-label {
         font-size: 12px;
+    }
+
+    .gp-progress-count {
+        font-size: 12px;
+    }
+
+    .gp-content {
+        padding: 18px 15px;
+    }
+
+    .gp-item {
+        gap: 5px;
+        padding: 9px 0;
+    }
+
+    .gp-number {
+        flex-basis: 21px;
+    }
+
+    .gp-input {
+        width: 110px;
+        font-size: 16px;
+    }
+
+    .gp-input-wide {
+        width: 170px;
+        max-width: 100%;
+    }
+
+    .gp-keyboard {
+        padding: 12px;
+    }
+
+    .gp-controls {
+        gap: 7px;
+    }
+
+    .gp-controls button {
+        flex: 1 1 calc(50% - 7px);
+        padding: 9px 10px;
+        font-size: 13px;
     }
 
     .gp-footer {
@@ -448,29 +583,50 @@ body {
     }
 }
 
-/* PRINT SUPPORT */
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gp-progress-bar,
+    .gp-input,
+    .gp-button,
+    .gp-controls button {
+        transition: none;
+    }
+}
+
+/* PRINT VERSION */
 
 @media print {
 
     body {
-        color: #000000;
+        padding: 0;
         background: #ffffff;
     }
 
     .gp-app {
-        max-width: none;
-        border: none;
+        max-width: 100%;
+        border: 1px solid #999999;
+        border-radius: 0;
+        box-shadow: none;
     }
 
     .gp-header {
-        padding: 10px 0;
+        background: #ffffff;
+        color: #222222;
+        border-bottom: 3px double #999999;
     }
 
-    .gp-content {
-        padding: 10px 0;
+    .gp-brand,
+    .gp-header h1,
+    .gp-title,
+    .gp-subtitle {
+        color: #222222;
     }
 
+    .gp-progress-panel,
     .gp-keyboard,
+    .gp-accents,
     .gp-controls,
     .gp-feedback,
     .gp-status {
@@ -478,18 +634,20 @@ body {
     }
 
     .gp-input {
-        border: none;
-        border-bottom: 1px solid #000000;
-        border-radius: 0;
         background: #ffffff !important;
-        color: #000000 !important;
+        color: #222222 !important;
+        border: none;
+        border-bottom: 1px solid #555555;
+        border-radius: 0;
+        box-shadow: none;
     }
 
-    .gp-item,
-    .gp-paragraph,
-    .gp-dialogue {
+    .gp-item {
         break-inside: avoid;
     }
-}
 
-/* END OF GRAMMAR PRACTICE STYLESHEET */
+    .gp-footer {
+        background: #ffffff;
+        color: #555555;
+    }
+}
