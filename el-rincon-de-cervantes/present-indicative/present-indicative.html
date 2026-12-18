@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Indicative — El Rincón de Cervantes</title>
+    <link rel="stylesheet" href="/shared/grammar-practice.css">
+</head>
+<body>
+
+<div id="grammar-practice-app"></div>
+
+<script>
+window.grammarPracticeConfig = {
+
+    title: "Present Indicative",
+
+    subtitle: "Interactive Grammar Workbook",
+
+    practices: [
+
+        /* PRACTICE 1 */
+
+        {
+            title: "Practice 1 — Regular Verbs",
+
+            instructions: "Complete each sentence with the correct present indicative form of the verb in parentheses.",
+
+            exercises: [
+
+                "Yo *estudio* español todos los días. (estudiar)",
+
+                "¿Dónde *vives* tú actualmente? (vivir)",
+
+                "Mi hermana *lee* novelas históricas. (leer)",
+
+                "Nosotros *visitamos* muchos museos. (visitar)",
+
+                "Los estudiantes *comparten* sus opiniones. (compartir)",
+
+                "¿Qué música *escucha* usted? (escuchar)",
+
+                "Mis padres me *escriben* cada semana. (escribir)",
+
+                "Nosotros les *compramos* regalos a nuestros nietos. (comprar)",
+
+                "¿Con qué frecuencia *comen* ustedes en casa? (comer)",
+
+                "Mi esposa y yo *hablamos* de nuestras experiencias. (hablar)"
+
+            ]
+        },
+
+        /* PRACTICE 2 */
+
+        {
+            title: "Practice 2 — Stem-Changing Verbs",
+
+            instructions: "Complete each sentence with the correct present indicative form of the stem-changing verb in parentheses.",
+
+            exercises: [
+
+                "Yo *prefiero* viajar en diciembre. (preferir)",
+
+                "¿*Entiendes* tú la explicación? (entender)",
+
+                "Mi hermano *duerme* ocho horas. (dormir)",
+
+                "Nosotros *podemos* visitar el museo. (poder)",
+
+                "Los niños *juegan* al fútbol. (jugar)",
+
+                "¿Qué libro me *recomienda* usted? (recomendar)",
+
+                "El camarero nos *sirve* la comida. (servir)",
+
+                "Siempre les *cuento* historias a mis nietos. (contar, yo)",
+
+                "Nosotros *pedimos* ayuda. (pedir)",
+
+                "¿A qué hora *vuelven* ustedes? (volver)"
+
+            ]
+        },
+
+        /* PRACTICE 3 */
+
+        {
+            title: "Practice 3 — Irregular Verbs",
+
+            instructions: "Complete each sentence with the correct present indicative form of the irregular verb in parentheses.",
+
+            exercises: [
+
+                "Yo *hago* ejercicio. (hacer)",
+
+                "Yo *conozco* muy bien esta ciudad. (conocer)",
+
+                "Mi esposa *tiene* mucha paciencia. (tener)",
+
+                "Nosotros *vamos* al supermercado. (ir)",
+
+                "No *sé* dónde están mis llaves. (saber, yo)",
+
+                "Los estudiantes *vienen* de diferentes países. (venir)",
+
+                "Siempre les *digo* la verdad. (decir, yo)",
+
+                "Yo *traduzco* los documentos. (traducir)",
+
+                "En esta ciudad *hay* muchos museos. (haber)",
+
+                "Yo *pongo* los libros sobre la mesa. (poner)"
+
+            ]
+        },
+
+        /* PRACTICE 4 */
+
+        {
+            title: "Practice 4 — Habitual Actions",
+
+            instructions: "Complete each sentence with the correct present indicative form of the verb in parentheses to express habitual or recurring actions.",
+
+            exercises: [
+
+                "Normalmente, Sancho *desayuna* antes de salir. (desayunar)",
+
+                "Don Quijote siempre *busca* nuevas aventuras. (buscar)",
+
+                "Los domingos nosotros *visitamos* a nuestros familiares. (visitar)",
+
+                "De vez en cuando, yo *voy* al teatro. (ir)",
+
+                "¿Con qué frecuencia *lees* novelas? (leer, tú)",
+
+                "Todas las mañanas, Elena *hace* ejercicio. (hacer)",
+
+                "Mis amigos generalmente *prefieren* comer en casa. (preferir)",
+
+                "¿Qué *hace* usted los fines de semana? (hacer)",
+
+                "Nosotros casi nunca *vemos* la televisión por la mañana. (ver)",
+
+                "¿*Escriben* ustedes mensajes a sus familiares todos los días? (escribir)"
+
+            ]
+        },
+
+        /* PRACTICE 5 */
+
+        {
+            title: "Practice 5 — Future Plans",
+
+            instructions: "Use the present indicative form of the verb in parentheses to express a future plan or scheduled event.",
+
+            exercises: [
+
+                "Mañana nosotros *salimos* temprano. (salir)",
+
+                "Esta noche mis amigos *cenan* en mi casa. (cenar)",
+
+                "El próximo lunes yo *empiezo* un curso. (empezar)",
+
+                "¿Adónde *vas* este fin de semana? (ir, tú)",
+
+                "Sancho, mañana *buscamos* nuevas aventuras. (buscar, nosotros)",
+
+                "El tren *llega* a las nueve de la noche. (llegar)",
+
+                "El próximo sábado Elena *visita* a sus abuelos. (visitar)",
+
+                "¿A qué hora *regresa* usted mañana? (regresar)",
+
+                "Mis hermanos *vienen* a casa el próximo domingo. (venir)",
+
+                "¿Cuándo *terminan* ustedes el curso? (terminar)"
+
+            ]
+        },
+
+        /* PRACTICE 6 */
+
+        {
+            title: "Practice 6 — Reflexive and Pronominal Verbs",
+
+            instructions: "Complete each sentence with the correct reflexive or pronominal verb in the present indicative. Include the appropriate pronoun.",
+
+            exercises: [
+
+                "Yo *me despierto* a las seis. (despertarse)",
+
+                "¿A qué hora *te levantas* tú? (levantarse)",
+
+                "Mi hija *se viste* antes de desayunar. (vestirse)",
+
+                "Nosotros *nos acostamos* temprano. (acostarse)",
+
+                "¿A qué *se dedica* usted? (dedicarse)",
+
+                "Mis hermanos *se preocupan* por sus hijos. (preocuparse)",
+
+                "Yo no *me acuerdo* de su nombre. (acordarse)",
+
+                "Elena *se parece* a su madre. (parecerse)",
+
+                "Nosotros *nos arreglamos* antes de salir. (arreglarse)",
+
+                "¿De qué *se quejan* ustedes? (quejarse)"
+
+            ]
+        },
+
+        /* PRACTICE 7 */
+
+        {
+            title: "Practice 7 — Direct Object Pronouns",
+
+            instructions: "Rewrite each sentence by replacing the direct object with the appropriate direct object pronoun.",
+
+            exercises: [
+
+                "Leo el periódico todos los días.\n*Lo leo* todos los días.",
+
+                "Compro las verduras.\n*Las compro*.",
+
+                "Visito a mis abuelos.\n*Los visito*.",
+
+                "Conozco a Elena.\n*La conozco*.",
+
+                "No entiendo la explicación.\nNo *la entiendo*.",
+
+                "Escucho a mis profesores.\n*Los escucho*.",
+
+                "Busco mis llaves.\n*Las busco*.",
+
+                "Preparo la cena.\n*La preparo*.",
+
+                "Necesito los documentos.\n*Los necesito*.",
+
+                "No recuerdo su nombre.\nNo *lo recuerdo*."
+
+            ]
+        },
+
+        /* PRACTICE 8 */
+
+        {
+            title: "Practice 8 — Indirect Object Pronouns",
+
+            instructions: "Complete each sentence with the appropriate indirect object pronoun.",
+
+            exercises: [
+
+                "*Le* escribo una carta a mi madre.",
+
+                "A nosotros el profesor *nos* explica la lección.",
+
+                "*Les* cuento historias a mis nietos.",
+
+                "A mí mi esposa *me* prepara el desayuno.",
+
+                "A ti yo *te* presto mi automóvil.",
+
+                "*Le* compro flores a mi abuela.",
+
+                "A ustedes el profesor *les* recomienda una novela.",
+
+                "A mí mis amigos *me* dan consejos.",
+
+                "*Les* envío fotografías a mis padres.",
+
+                "A ti tu hermano *te* hace preguntas."
+
+            ]
+        },
+
+        /* PRACTICE 9 */
+
+        {
+            title: "Practice 9 — Double Object Pronouns",
+
+            instructions: "Rewrite each sentence using both a direct and an indirect object pronoun. Remember that le and les become se before lo, la, los, or las.",
+
+            exercises: [
+
+                "Me presta el libro.\n*Me lo presta*.",
+
+                "Te envío las fotografías.\n*Te las envío*.",
+
+                "Le doy el regalo a María.\n*Se lo doy*.",
+
+                "Les explico las reglas a los estudiantes.\n*Se las explico*.",
+
+                "Nos cuenta una historia.\n*Nos la cuenta*.",
+
+                "Le devuelvo los documentos a Carlos.\n*Se los devuelvo*.",
+
+                "Les preparo la cena a mis hijos.\n*Se la preparo*.",
+
+                "No le digo la verdad a Roberto.\nNo *se la digo*.",
+
+                "Me muestra los cuadros.\n*Me los muestra*.",
+
+                "Te recomiendo una novela.\n*Te la recomiendo*."
+
+            ]
+        },
+
+        /* PRACTICE 10 */
+
+        {
+            title: "Practice 10 — Pronoun Placement",
+
+            instructions: "Rewrite each sentence using the alternative position of the object or reflexive pronoun. Add written accents where necessary.",
+
+            exercises: [
+
+                "Lo quiero comprar.\n*Quiero comprarlo*.",
+
+                "Voy a explicártelo.\n*Te lo voy a explicar*.",
+
+                "Me tengo que levantar.\n*Tengo que levantarme*.",
+
+                "Estamos leyéndolas.\n*Las estamos leyendo*.",
+
+                "Se lo estoy preparando.\n*Estoy preparándoselo*.",
+
+                "Puedo ayudarte.\n*Te puedo ayudar*.",
+
+                "Las voy a comprar.\n*Voy a comprarlas*.",
+
+                "Estoy escuchándote.\n*Te estoy escuchando*.",
+
+                "Nos queremos quedar.\n*Queremos quedarnos*.",
+
+                "Voy a devolvérselos.\n*Se los voy a devolver*."
+
+            ]
+        },
+
+        /* PRACTICE 11 */
+
+        {
+            title: "Practice 11 — Verbs Like Gustar",
+
+            instructions: "Complete each sentence with the appropriate indirect object pronoun and the correct present indicative form of the verb in parentheses.",
+
+            exercises: [
+
+                "A mí *me gustan* las novelas. (gustar)",
+
+                "A ti *te encanta* viajar. (encantar)",
+
+                "A Elena *le interesa* la historia. (interesar)",
+
+                "A nosotros *nos fascinan* las películas. (fascinar)",
+
+                "A mis hijos *les molestan* los ruidos. (molestar)",
+
+                "¿A usted *le gusta* la música? (gustar)",
+
+                "A mí no *me gusta* esperar. (gustar)",
+
+                "A ustedes *les interesan* las tradiciones. (interesar)",
+
+                "A mi hermano *le encanta* cocinar. (encantar)",
+
+                "A nosotros *nos molestan* las injusticias. (molestar)"
+
+            ]
+        },
+
+        /* PRACTICE 12 */
+
+        {
+            title: "Practice 12 — Integrated Reading",
+
+            instructions: "Read Una visita al museo and complete the passage with the correct present indicative forms of the verbs in parentheses. Include reflexive pronouns where necessary.",
+
+            exercises: [
+
+                {
+                    type: "paragraph",
+
+                    text: "Una visita al museo\n\nTodos los domingos, Elena y Roberto *se levantan* (levantarse) temprano porque les *gusta* (gustar) visitar diferentes lugares. Elena *prefiere* (preferir) los museos de arte, mientras que Roberto *tiene* (tener) interés en la historia. Elena encuentra una exposición interesante y se la *recomienda* (recomendar) a sus amigos."
+                },
+
+                {
+                    type: "paragraph",
+
+                    text: "Hoy los dos *van* (ir) a un museo. Elena *reconoce* (reconocer) algunos cuadros. Roberto la *escucha* (escuchar) y le *hace* (hacer) preguntas. Antes de regresar, los dos *deciden* (decidir) comprar un libro."
+                }
+
+            ]
+        },
+
+        /* PRACTICE 13 */
+
+        {
+            title: "Practice 13 — Integrated Conversation",
+
+            instructions: "Read the dialogue Un regalo especial and complete each blank with the appropriate object pronoun or combination of pronouns.",
+
+            exercises: [
+
+                {
+                    type: "paragraph",
+                    text: "Un regalo especial"
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "ANA",
+                    text: "¿Conoces esa librería?"
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "CARLOS",
+                    text: "Sí, *la* conozco muy bien."
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "ANA",
+                    text: "Quiero comprarle un libro a mi padre."
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "CARLOS",
+                    text: "¿Qué libros *le* gustan a tu padre?"
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "ANA",
+                    text: "Las novelas históricas. Siempre *las* lee."
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "CARLOS",
+                    text: "¿Por qué no *le* compras esta novela?"
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "ANA",
+                    text: "¿Conoces al autor?"
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "CARLOS",
+                    text: "Sí, *lo* conozco personalmente."
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "ANA",
+                    text: "¿Puedes recomendarme otra novela?"
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "CARLOS",
+                    text: "Claro. Mira esta novela. *Te la* recomiendo."
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "ANA",
+                    text: "Voy a comprar las dos novelas."
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "CARLOS",
+                    text: "¿Cuándo se *las* vas a dar a tu padre?"
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "ANA",
+                    text: "*Se* las voy a dar el domingo."
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "CARLOS",
+                    text: "¿También vas a comprarle una tarjeta?"
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "ANA",
+                    text: "Sí, voy a *comprársela*."
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "CARLOS",
+                    text: "¿Te acompaño a comprar los regalos?"
+                },
+
+                {
+                    type: "dialogue",
+                    speaker: "ANA",
+                    text: "Sí, gracias. Siempre *me* ayudas mucho."
+                }
+
+            ]
+        }
+
+    ]
+};
+</script>
+
+<script src="/shared/grammar-practice.js"></script>
+
+</body>
+</html>
