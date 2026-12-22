@@ -4,14 +4,15 @@
 
 :root {
     --gp-white: #ffffff;
-    --gp-blue: #163a63;
-    --gp-blue-dark: #102c4c;
-    --gp-gold: #d7a54a;
+    --gp-blue: #343434;
+    --gp-title-blue: #163a63;
+    --gp-blue-dark: #222222;
+    --gp-gold: #555555;
     --gp-text: #292929;
     --gp-muted: #666666;
-    --gp-border: #c4cfdb;
-    --gp-light: #f0f4f8;
-    --gp-input: #edf3fa;
+    --gp-border: #b5b5b5;
+    --gp-light: #f4f4f4;
+    --gp-input: #eeeeee;
     --gp-correct: #276749;
     --gp-correct-bg: #edf7ef;
     --gp-incorrect: #a83232;
@@ -39,55 +40,101 @@ body {
     max-width: 900px;
     margin: 0 auto;
     background: var(--gp-white);
-    border: 1px solid var(--gp-border);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(22, 58, 99, 0.07);
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
 }
 
-/* HEADER */
+/* ILLUSTRATED HEADER — EDITORIAL DESIGN */
 
 .gp-header {
-    padding: 22px 24px 20px;
-    background: var(--gp-blue);
-    color: var(--gp-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 15px 12px;
+    background: #ffffff;
+    color: #252525;
     text-align: center;
-    border-bottom: 3px solid var(--gp-gold);
+    border: 3px double #777777;
+}
+
+.gp-header-art {
+    display: block;
+    flex: 0 1 24%;
+    width: 24%;
+    min-width: 0;
+    max-width: 220px;
+    height: auto;
+    object-fit: contain;
+}
+
+.gp-header-text {
+    flex: 1 1 52%;
+    min-width: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+.gp-ornament {
+    margin: 2px 0;
+    color: #555555;
+    font-size: 17px;
+}
+
+.gp-edition {
+    margin: 4px 0;
+    font-size: 14px;
 }
 
 .gp-brand {
-    margin: 0 0 8px;
-    color: #e8ca91;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
+    margin: 3px 0;
+    color: #555555;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
     font-weight: normal;
-    letter-spacing: 2.5px;
     text-transform: uppercase;
+}
+
+.gp-motto {
+    margin: 3px 0;
+    font-size: 17px;
+    font-style: italic;
 }
 
 .gp-header h1,
 .gp-title {
-    margin: 0;
-    color: var(--gp-white);
+    margin: 8px 0 0;
+    color: var(--gp-title-blue);
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 27px;
+    font-size: 34px;
     font-weight: normal;
-    line-height: 1.3;
+    line-height: 1.2;
 }
 
 .gp-subtitle {
-    margin: 7px 0 0;
-    color: #e9eef5;
+    margin: 4px 0;
+    color: #252525;
     font-size: 16px;
     font-style: italic;
+}
+
+.gp-spanish-title {
+    margin: 3px 0 0;
+    font-size: 17px;
+    font-style: italic;
+    color: #252525;
 }
 
 /* INTERACTIVE ACTIVITY AND PROGRESS */
 
 .gp-progress-panel {
-    padding: 13px 24px 15px;
+    padding: 11px 18px 13px;
     background: var(--gp-light);
-    border-bottom: 1px solid #dce4ed;
+    border: 1px solid var(--gp-border);
+    border-top: 0;
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -122,7 +169,7 @@ body {
 .gp-progress-track {
     width: 100%;
     height: 6px;
-    background: #dce4ed;
+    background: #cccccc;
     border-radius: 10px;
     overflow: hidden;
 }
@@ -138,13 +185,13 @@ body {
 /* CONTENT */
 
 .gp-content {
-    padding: 18px 24px;
+    padding: 18px 18px 20px;
 }
 
 .gp-instructions {
-    margin: 0 0 10px;
-    padding: 0 0 10px;
-    border-bottom: 1px solid #dce4ed;
+    margin: 0 0 18px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid #cccccc;
     color: #414141;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
@@ -161,9 +208,9 @@ body {
 .gp-item {
     display: flex;
     align-items: baseline;
-    gap: 8px;
-    padding: 3px 0;
-    border-bottom: 1px solid #edf0f3;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e3e3e3;
 }
 
 .gp-item:last-child {
@@ -181,17 +228,17 @@ body {
 .gp-sentence {
     flex: 1;
     min-width: 0;
-    line-height: 1.8;
+    line-height: 2.3;
 }
 
 .gp-paragraph {
-    margin: 8px 0 12px;
-    line-height: 2;
+    margin: 12px 0 20px;
+    line-height: 2.4;
 }
 
 .gp-dialogue {
-    margin: 5px 0;
-    line-height: 1.8;
+    margin: 10px 0;
+    line-height: 2.3;
 }
 
 .gp-speaker {
@@ -210,13 +257,12 @@ body {
 .gp-input {
     display: inline-block;
     width: 130px;
-    min-height: 32px;
-    margin: 1px 3px;
-    padding: 3px 8px;
-    line-height: 1.25;
+    min-height: 36px;
+    margin: 2px 3px;
+    padding: 4px 8px;
     background: var(--gp-input);
     color: var(--gp-text);
-    border: 1px solid #a7bbd1;
+    border: 1px solid #909090;
     border-radius: 5px;
     outline: none;
     font-family: Georgia, "Times New Roman", serif;
@@ -236,7 +282,7 @@ body {
 .gp-input:focus {
     background: var(--gp-white);
     border-color: var(--gp-blue);
-    box-shadow: 0 0 0 3px rgba(22, 58, 99, 0.12);
+    box-shadow: 0 0 0 3px rgba(52, 52, 52, 0.14);
 }
 
 .gp-input-wide {
@@ -280,7 +326,7 @@ body {
 .gp-input.gp-solution {
     background: #edf3fa;
     border-color: #8fa8c4;
-    color: var(--gp-blue);
+    color: var(--gp-title-blue);
     font-weight: bold;
 }
 
@@ -318,16 +364,16 @@ body {
 }
 
 .gp-status.gp-solution {
-    color: var(--gp-blue);
+    color: var(--gp-title-blue);
 }
 
 /* SPANISH CHARACTER KEYBOARD */
 
 .gp-keyboard {
-    margin-top: 14px;
-    padding: 10px 14px;
+    margin-top: 22px;
+    padding: 14px 16px;
     background: var(--gp-light);
-    border: 1px solid #dce4ed;
+    border: 1px solid #cccccc;
     border-radius: 7px;
 }
 
@@ -353,7 +399,7 @@ body {
     padding: 4px 8px;
     background: var(--gp-white);
     color: var(--gp-blue);
-    border: 1px solid #b9c8d9;
+    border: 1px solid #aaaaaa;
     border-radius: 5px;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 16px;
@@ -374,9 +420,9 @@ body {
     flex-wrap: wrap;
     align-items: center;
     gap: 9px;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid #dce4ed;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #cccccc;
 }
 
 .gp-button,
@@ -385,7 +431,7 @@ body {
     padding: 9px 16px;
     background: var(--gp-white);
     color: var(--gp-blue);
-    border: 1px solid #9fb2c8;
+    border: 1px solid #aaaaaa;
     border-radius: 6px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
@@ -407,7 +453,7 @@ body {
 
 .gp-button:hover:not(:disabled),
 .gp-controls button:hover:not(:disabled) {
-    background: #eaf0f7;
+    background: #eeeeee;
     border-color: var(--gp-blue);
 }
 
@@ -436,7 +482,7 @@ body {
     margin-top: 20px;
     padding: 16px 18px;
     background: var(--gp-light);
-    border: 1px solid #dce4ed;
+    border: 1px solid #cccccc;
     border-left: 4px solid var(--gp-blue);
     border-radius: 5px;
     font-family: Arial, Helvetica, sans-serif;
@@ -470,10 +516,10 @@ body {
 /* FOOTER */
 
 .gp-footer {
-    padding: 13px 20px;
-    background: var(--gp-light);
-    border-top: 1px solid #dce4ed;
-    color: var(--gp-blue);
+    padding: 12px 20px;
+    background: #ffffff;
+    border-top: 1px solid #777777;
+    color: #555555;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 14px;
     font-style: italic;
@@ -509,11 +555,29 @@ body {
     }
 
     .gp-app {
-        border-radius: 7px;
+        border-radius: 0;
     }
 
     .gp-header {
-        padding: 18px 14px 16px;
+        padding: 14px 8px;
+    }
+
+    .gp-header-art {
+        flex-basis: 18%;
+        width: 18%;
+    }
+
+    .gp-ornament {
+        font-size: 12px;
+    }
+
+    .gp-edition {
+        font-size: 11px;
+    }
+
+    .gp-motto,
+    .gp-spanish-title {
+        font-size: 14px;
     }
 
     .gp-header h1,
@@ -522,8 +586,8 @@ body {
     }
 
     .gp-brand {
-        font-size: 10px;
-        letter-spacing: 1.5px;
+        font-size: 14px;
+        letter-spacing: normal;
     }
 
     .gp-subtitle {
@@ -543,12 +607,12 @@ body {
     }
 
     .gp-content {
-        padding: 14px;
+        padding: 18px 15px;
     }
 
     .gp-item {
         gap: 5px;
-        padding: 5px 0;
+        padding: 9px 0;
     }
 
     .gp-number {
@@ -654,9 +718,10 @@ body {
 }
 /* MULTI-PRACTICE NAVIGATION */
 .gp-navigation {
-    padding: 12px 24px;
+    margin-top: 16px;
+    padding: 14px 18px;
     background: var(--gp-white);
-    border-bottom: 1px solid var(--gp-border);
+    border: 1px solid var(--gp-border);
     font-family: Arial, Helvetica, sans-serif;
 }
 .gp-navigation-label {
@@ -674,7 +739,7 @@ body {
     padding: 10px 12px;
     background: var(--gp-light);
     color: var(--gp-blue);
-    border: 1px solid #9fb2c8;
+    border: 1px solid #aaaaaa;
     border-radius: 6px;
     font: 600 15px Arial, Helvetica, sans-serif;
     cursor: pointer;
@@ -695,7 +760,7 @@ body {
     padding: 8px 14px;
     background: var(--gp-white);
     color: var(--gp-blue);
-    border: 1px solid #9fb2c8;
+    border: 1px solid #aaaaaa;
     border-radius: 6px;
     font: bold 13px Arial, Helvetica, sans-serif;
     cursor: pointer;
@@ -717,9 +782,12 @@ body {
     font-variant-numeric: tabular-nums;
 }
 .gp-practice-heading {
-    margin: 0 0 14px;
-    color: var(--gp-blue);
-    font: normal 23px/1.35 Georgia, "Times New Roman", serif;
+    margin: 0 -18px 14px;
+    padding: 9px 14px;
+    color: #252525;
+    background: #eeeeee;
+    border: 3px double #999999;
+    font: normal 25px/1.35 Georgia, "Times New Roman", serif;
 }
 @media (max-width: 600px) {
     .gp-navigation { padding: 14px 15px; }
@@ -727,9 +795,15 @@ body {
     .gp-navigation-controls { gap: 6px; }
     .gp-navigation-controls button { padding: 8px; font-size: 12px; }
     .gp-practice-count { font-size: 12px; }
-    .gp-practice-heading { font-size: 20px; }
+    .gp-practice-heading { margin-left: -15px; margin-right: -15px; font-size: 20px; }
 }
 @media print {
     .gp-navigation { display: none !important; }
-    .gp-practice-heading { color: #222222; }
+    .gp-practice-heading { margin-left: 0; margin-right: 0; color: #222222; }
+}
+
+/* Keep the title legible on very narrow screens. */
+@media (max-width: 380px) {
+    .gp-header-art { display: none; }
+    .gp-header-text { flex-basis: 100%; }
 }
