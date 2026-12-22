@@ -23,13 +23,20 @@
         <div class="gp-app">
 
             <header class="gp-header">
-                <div class="gp-brand">
-                    El Rincón de Cervantes
+                <img class="gp-header-art" src="/shared/cervantes-quill.png"
+                     alt="" width="1536" height="1024" decoding="async">
+                <div class="gp-header-text">
+                    <p class="gp-ornament" aria-hidden="true">❧ ━━━━━ ❦ ━━━━━ ❧</p>
+                    <p class="gp-edition" lang="es">CUADERNO DE PRÁCTICAS</p>
+                    <p class="gp-brand" lang="es">EL RINCÓN DE CERVANTES</p>
+                    <p class="gp-motto" lang="es">De la lectura a la conversación</p>
+                    <div class="gp-subtitle" id="gpSubtitle"></div>
+                    <p class="gp-ornament" aria-hidden="true">❧ ───── ❦ ───── ❧</p>
+                    <h1 class="gp-title" id="gpTitle"></h1>
+                    <p class="gp-spanish-title" id="gpSpanishTitle" lang="es" hidden></p>
                 </div>
-
-                <h1 class="gp-title" id="gpTitle"></h1>
-
-                <div class="gp-subtitle" id="gpSubtitle"></div>
+                <img class="gp-header-art" src="/shared/cervantes-lance.png"
+                     alt="" width="1536" height="1024" decoding="async">
             </header>
 
             <nav class="gp-navigation" id="gpNavigation" aria-label="Practice navigation" hidden>
@@ -198,6 +205,39 @@
         "Complete each sentence with the correct answer.";
 
     subtitle.hidden = !config.subtitle;
+
+    /* Editorial subtitle. Existing workbooks do not need to change their config. */
+    const spanishTitles = {
+        "present indicative": "El presente del indicativo",
+        "preterite": "El pretérito",
+        "preterite indicative": "El pretérito",
+        "imperfect": "El imperfecto del indicativo",
+        "imperfect indicative": "El imperfecto del indicativo",
+        "preterite vs. imperfect": "El pretérito y el imperfecto",
+        "preterite vs imperfect": "El pretérito y el imperfecto",
+        "preterite versus imperfect": "El pretérito y el imperfecto",
+        "preterite vs. imperfect indicative": "El pretérito y el imperfecto",
+        "future": "El futuro del indicativo",
+        "future indicative": "El futuro del indicativo",
+        "conditional simple": "El condicional simple",
+        "simple conditional": "El condicional simple",
+        "present perfect": "El pretérito perfecto compuesto",
+        "past perfect": "El pretérito pluscuamperfecto",
+        "future perfect": "El futuro compuesto",
+        "conditional perfect": "El condicional compuesto",
+        "present subjunctive": "El presente del subjuntivo",
+        "uses of the present subjunctive": "Usos del presente del subjuntivo",
+        "commands": "El imperativo",
+        "imperfect subjunctive": "El imperfecto del subjuntivo",
+        "present perfect subjunctive": "El pretérito perfecto del subjuntivo",
+        "past perfect subjunctive": "El pluscuamperfecto del subjuntivo"
+    };
+    const spanishTitle = document.getElementById("gpSpanishTitle");
+    const titleKey = title.textContent.toLowerCase().trim().replace(/\s+/g, " ");
+    const spanishLabel = config.spanishTitle || spanishTitles[titleKey] || "";
+    spanishTitle.textContent = spanishLabel;
+    spanishTitle.hidden = !spanishLabel;
+
 
     const navigation = document.getElementById("gpNavigation");
     const practiceSelect = document.getElementById("gpPracticeSelect");
