@@ -213,7 +213,7 @@ body {
     display: flex;
     align-items: baseline;
     gap: 10px;
-    padding: 10px 0;
+    padding: 4px 0;
     border-bottom: 1px solid #e3e3e3;
 }
 
@@ -232,17 +232,17 @@ body {
 .gp-sentence {
     flex: 1;
     min-width: 0;
-    line-height: 2.3;
+    line-height: 1.9;
 }
 
 .gp-paragraph {
     margin: 12px 0 20px;
-    line-height: 2.4;
+    line-height: 2.05;
 }
 
 .gp-dialogue {
     margin: 10px 0;
-    line-height: 2.3;
+    line-height: 2.0;
 }
 
 .gp-speaker {
@@ -261,9 +261,9 @@ body {
 .gp-input {
     display: inline-block;
     width: 130px;
-    min-height: 36px;
-    margin: 2px 3px;
-    padding: 4px 8px;
+    min-height: 32px;
+    margin: 1px 3px;
+    padding: 3px 8px;
     background: var(--gp-input);
     color: var(--gp-text);
     border: 1px solid #909090;
@@ -374,7 +374,7 @@ body {
 /* SPANISH CHARACTER KEYBOARD */
 
 .gp-keyboard {
-    margin-top: 22px;
+    margin-top: 15px;
     padding: 14px 16px;
     background: var(--gp-light);
     border: 1px solid #cccccc;
@@ -424,8 +424,8 @@ body {
     flex-wrap: wrap;
     align-items: center;
     gap: 9px;
-    margin-top: 20px;
-    padding-top: 18px;
+    margin-top: 13px;
+    padding-top: 12px;
     border-top: 1px solid #cccccc;
 }
 
@@ -616,7 +616,7 @@ body {
 
     .gp-item {
         gap: 5px;
-        padding: 9px 0;
+        padding: 5px 0;
     }
 
     .gp-number {
