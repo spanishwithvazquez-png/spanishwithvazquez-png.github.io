@@ -811,3 +811,18 @@ body {
     .gp-header-art { display: none; }
     .gp-header-text { flex-basis: 100%; }
 }
+
+
+/* EDITORIAL FRAME AROUND THE PRACTICE */
+.gp-content {
+    margin-top: 18px;
+    padding-top: 0;
+    border: 3px double #777777;
+}
+.gp-practice-heading {
+    border: 0;
+    border-bottom: 1px solid #999999;
+}
+.gp-footer {
+    border-top: 0;
+}
