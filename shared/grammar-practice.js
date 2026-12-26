@@ -20,7 +20,7 @@
     /* APPLICATION STRUCTURE */
 
     app.innerHTML = `
-        <div class="gp-app">
+        <div class="gp-app" lang="en">
 
             <header class="gp-header">
                 <img class="gp-header-art" src="/shared/cervantes-quill.png"
@@ -519,7 +519,7 @@
 
     /* CREATE ANSWER FIELDS */
 
-    function createBlank(answerText) {
+    function createBlank(answerText, context, itemNumber, localNumber) {
 
         const answers = answerText
             .split("/")
@@ -548,10 +548,17 @@
 
         input.setAttribute("lang", "es");
 
-        input.setAttribute(
-            "aria-label",
-            `Answer ${number}`
-        );
+        const label = document.createElement("span");
+        label.className = "gp-sr-only";
+        label.id = `gpLabel${number}`;
+        label.lang = "en";
+        label.textContent = `Answer ${number}, item ${itemNumber}, blank ${localNumber}`;
+        input.setAttribute("aria-labelledby", label.id);
+        const description = document.createElement("span");
+        description.className = "gp-sr-only";
+        description.id = `gpContext${number}`;
+        description.lang = "es";
+        appendText(description, context);
 
         const longestAnswer = Math.max(
             0,
@@ -574,10 +581,11 @@
         accessibleStatus.className = "gp-sr-only";
 
         accessibleStatus.id = `gpStatus${number}`;
+        accessibleStatus.lang = "en";
 
         input.setAttribute(
             "aria-describedby",
-            accessibleStatus.id
+            `${description.id} ${accessibleStatus.id}`
         );
 
         const blank = {
@@ -638,6 +646,8 @@
 
         });
 
+        fragment.appendChild(label);
+        fragment.appendChild(description);
         fragment.appendChild(input);
 
         fragment.appendChild(status);
@@ -649,6 +659,7 @@
 
     /* RENDER TEXT AND GRAMMATICAL CUES */
 
+    const englishSegments = ["A. Past condition → Present result", "B. Present condition → Past result", "B. Anticipated and earlier events", "A. An unexpected cancellation", "[Fact treated as irrelevant]", "[Completion by a deadline.]", "A. Present and past wishes", "B. An unexpected discovery", "D. An unfortunate surprise", "D. Hypothetical conditions", "B. A suspicious signature", "[Exploring a possibility]", "D. A medical appointment", "[Completed preparation.]", "[Completed requirement.]", "A. An expensive mistake", "C. A family celebration", "D. A forgotten passport", "C. Emotional reactions", "[Seeking confirmation]", "F. A misunderstanding", "B. A job opportunity", "(did not manage to)", "A. A canceled class", "[Completed result.]", "[Prior completion.]", "E. A job interview", "[Established fact]", "(did not want to)", "(indirect object)", "C. A family home", "C. The last game", "[Pending event.]", "(direct object)", "(already knew)", "(did not know)", "E. A job offer", "[Possibility]", "(managed to)", "(could not)", "(found out)", "[Purpose.]", "(refused)", "(wanted)", "(could)", "(to us)", "(tried)", "(knew)", "Model:", "[Fact]", "(met)", "(to you, informal singular)", "(A candidate with previous experience; no specific person has been identified.)", "(An unidentified witness to an earlier event.)", "(Any qualified guide with previous experience.)", "(No candidate met the previous-experience requirement.)", "(An absence of previous personal acquaintance with anyone meeting that description.)", "(An eligibility requirement rather than a statement about specific writers.)", "(A condition for eligibility based on an earlier action.)", "(No student had fulfilled the requirement.)", "(A requirement that had to be fulfilled by an earlier date.)", "(Prior completion of an academic requirement.)", "(Emphasis on the completion of voting before publication.)", "(Hypothetical circumstances that would not have changed the outcome.)", "(An unidentified candidate with previous experience.)"];
     function appendText(container, text) {
 
         const parts = String(text).split(
@@ -677,14 +688,33 @@
                 cue.className = "gp-cue";
 
                 cue.textContent = part;
+                if (englishSegments.includes(part)) cue.lang = "en";
+                else {
+                    const match = part.match(/ — (?:ir a \+ )?(present indicative|simple future|future simple|future perfect|conditional simple|conditional perfect|infinitive)\)$/);
+                    if (match) {
+                        const term = match[1], pos = part.lastIndexOf(term);
+                        const span = document.createElement("span");
+                        span.lang = "en";
+                        span.textContent = term;
+                        cue.replaceChildren(part.slice(0, pos), span, part.slice(pos + term.length));
+                    }
+                }
 
                 container.appendChild(cue);
 
             } else {
 
-                container.appendChild(
-                    document.createTextNode(part)
-                );
+                const english = new RegExp(englishSegments.filter(s => !s.startsWith("(")).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+                let start = 0;
+                for (const match of part.matchAll(english)) {
+                    container.appendChild(document.createTextNode(part.slice(start, match.index)));
+                    const span = document.createElement("span");
+                    span.lang = "en";
+                    span.textContent = match[0];
+                    container.appendChild(span);
+                    start = match.index + match[0].length;
+                }
+                container.appendChild(document.createTextNode(part.slice(start)));
 
             }
 
@@ -693,11 +723,29 @@
 
     /* ASTERISK-BASED ANSWER FORMAT */
 
-    function renderText(container, text) {
+    function contextualUnit(text, index) {
+        const lines = text.split("\n");
+        let line = 0, offset = 0;
+        while (line < lines.length - 1 && offset + lines[line].length < index) {
+            offset += lines[line++].length + 1;
+        }
+        const hasBlank = l => /\*[^*]+\*/.test(l);
+        const isCue = l => /^\s*\([^()]*\)\s*$/.test(l);
+        if (lines.some(l => /^\s*—/.test(l))) return lines.join("\n").replace(/\*([^*\n]+)\*/g, "_____");
+        let first = line, last = line;
+        while (first > 0 && !hasBlank(lines[first - 1]) && !isCue(lines[first - 1]) && lines[first - 1].trim()) first--;
+        while (last + 1 < lines.length && (hasBlank(lines[last + 1]) || (!lines[last + 1].trim() && last + 2 < lines.length && hasBlank(lines[last + 2])))) last++;
+        if (last + 1 < lines.length && isCue(lines[last + 1])) last++;
+        const heading = first > 0 && /^[A-Z]\. /.test(lines[0]) ? lines[0] + "\n" : "";
+        return (heading + lines.slice(first, last + 1).join("\n")).replace(/\*([^*\n]+)\*/g, "_____");
+    }
+
+    function renderText(container, text, itemNumber, speaker = "") {
 
         const expression = /\*([^*\n]+)\*/g;
 
         let lastIndex = 0;
+        let localNumber = 0;
 
         let match;
 
@@ -709,7 +757,10 @@
             );
 
             container.appendChild(
-                createBlank(match[1])
+                createBlank(match[1],
+                    (speaker ? speaker + ": " : "") +
+                    contextualUnit(text, match.index),
+                    itemNumber, ++localNumber)
             );
 
             lastIndex = expression.lastIndex;
@@ -730,7 +781,7 @@
 
         let sentenceNumber = 0;
 
-        exercises.forEach(exercise => {
+        exercises.forEach((exercise, itemIndex) => {
 
             const item = typeof exercise === "string"
                 ? {
@@ -750,7 +801,7 @@
 
                 paragraph.className = "gp-paragraph";
 
-                renderText(paragraph, text);
+                renderText(paragraph, text, itemIndex + 1);
 
                 exercisesContainer.appendChild(paragraph);
 
@@ -775,7 +826,7 @@
 
                 }
 
-                renderText(dialogue, text);
+                renderText(dialogue, text, itemIndex + 1, item.speaker);
 
                 exercisesContainer.appendChild(dialogue);
 
@@ -800,7 +851,7 @@
 
                 sentence.className = "gp-sentence";
 
-                renderText(sentence, text);
+                renderText(sentence, text, itemIndex + 1);
 
                 row.appendChild(number);
 
@@ -1221,6 +1272,15 @@
         instructions.textContent = practice.instructions || config.instructions ||
             "Complete each sentence with the correct answer.";
         practiceHeading.textContent = practiceName(index);
+        const spanishFragment = ["¿Qué pasó en el campus?", "¿Qué hiciste ayer?", "Ya vs. Todavía no"].find(t => practiceHeading.textContent.includes(t));
+        if (spanishFragment) {
+            const full = practiceHeading.textContent;
+            const pos = full.indexOf(spanishFragment);
+            const span = document.createElement("span");
+            span.lang = "es";
+            span.textContent = spanishFragment;
+            practiceHeading.replaceChildren(full.slice(0, pos), span, full.slice(pos + spanishFragment.length));
+        }
         practiceHeading.hidden = !multiPractice;
         practiceSelect.value = String(index);
         practiceCount.textContent = `Practice ${index + 1} of ${practices.length}`;

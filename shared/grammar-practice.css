@@ -826,3 +826,11 @@ body {
 .gp-footer {
     border-top: 0;
 }
+
+/* M-172: keyboard focus independent of answer state. */
+.gp-input:focus-visible,
+.gp-app button:enabled:focus-visible,
+.gp-practice-select:focus-visible {
+    outline: 2px solid #163a63;
+    outline-offset: 2px;
+}
