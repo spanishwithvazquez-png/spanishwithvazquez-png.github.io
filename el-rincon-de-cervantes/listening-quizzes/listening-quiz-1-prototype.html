@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listening Quiz 1 — Player</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #163a63; background: #fff; }
+    .player { max-width: 600px; margin: 0 auto; padding: 12px 14px; border: 1px solid #dce4eb; border-left: 3px solid #d7a54a; border-radius: 8px; background: #f9fbfd; }
+    .line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+    .heading { font-size: 16px; font-weight: 650; margin: 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    button, select { font: inherit; font-size: 14px; min-height: 38px; padding: 7px 10px; border: 1px solid #b3c3d4; border-radius: 6px; color: #163a63; background: #fff; cursor: pointer; }
+    button.primary { background: #163a63; border-color: #163a63; color: white; }
+    button:disabled { opacity: .5; cursor: default; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #d7a54a; outline-offset: 2px; }
+    #status { font-size: 13px; margin: 8px 0 0; min-height: 1.3em; }
+    #picker { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    #picker[hidden] { display: none; }
+    @media (max-width: 380px) { body { padding: 6px; } .player { padding: 10px; } }
+  </style>
+</head>
+<body>
+  <main class="player" aria-labelledby="heading">
+    <div id="picker" hidden>
+      <label for="question">Test question:</label>
+      <select id="question">
+        <option value="1">1</option><option value="2">2</option>
+        <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+      </select>
+    </div>
+    <div class="line">
+      <h1 id="heading" class="heading">Question 1</h1>
+      <div class="buttons">
+        <button class="primary" id="play" type="button">▶ Play</button>
+        <button id="pause" type="button" disabled>Pause</button>
+        <button id="replay" type="button">↻ Replay</button>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+    </div>
+    <p id="status" role="status" aria-live="polite">Press Play to listen.</p>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      // Only spoken questions are present. Answers and grading stay in Canvas.
+      const questions = [
+        "¿Qué hace Madame Jacqueline cuando los políticos hablan de sus negocios?",
+        "¿Por qué se burla José de algunos hombres poderosos?",
+        "¿Qué le pide Jacinta a José cuando llega a su taller?",
+        "¿Por qué le recomienda Pedroza a José que tenga cuidado con sus caricaturas?",
+        "¿Qué cualidad de Jacinta aprecia el caballero que le ofrece trabajo en la capital?"
+      ];
+      const RATE = 0.88;
+      const params = new URLSearchParams(location.search);
+      const raw = params.get('q');
+      const initial = raw !== null && /^[1-5]$/.test(raw) ? Number(raw) - 1 : 0;
+      let index = initial;
+      let current = null;
+      let mode = 'idle';
+      let serial = 0;
+      const byId = (id) => document.getElementById(id);
+      const play = byId('play'), pause = byId('pause'), replay = byId('replay'), stop = byId('stop');
+      const status = byId('status');
+      const heading = byId('heading');
+      const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+      const synth = supported ? window.speechSynthesis : null;
+      function setMode(next, message) {
+        mode = next;
+        play.disabled = !supported || next !== 'idle';
+        replay.disabled = !supported;
+        pause.disabled = !supported || next === 'idle';
+        pause.textContent = next === 'paused' ? 'Resume' : 'Pause';
+        stop.disabled = !supported || next === 'idle';
+        if (message) status.textContent = message;
+      }
+      function voice() {
+        const voices = synth.getVoices();
+        const spanish = voices.filter(v => /^es(?:[-_]|$)/i.test(v.lang));
+        const mexico = spanish.filter(v => /^es[-_]MX$/i.test(v.lang));
+        const pool = mexico.length ? mexico : spanish;
+        return pool.find(v => /natural|neural/i.test(v.name)) ||
+          pool.find(v => v.default) || pool[0] || null;
+      }
+      function cancel() {
+        serial++;
+        current = null;
+        if (supported) { synth.cancel(); if (synth.paused) synth.resume(); }
+      }
+      function start() {
+        if (!supported) return;
+        cancel();
+        const token = serial;
+        const utterance = new SpeechSynthesisUtterance(questions[index]);
+        const chosen = voice();
+        utterance.lang = chosen ? chosen.lang : 'es-MX';
+        if (chosen) utterance.voice = chosen;
+        utterance.rate = RATE;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        current = utterance;
+        utterance.onstart = () => { if (token === serial) setMode('playing', 'Playing…'); };
+        utterance.onend = () => { if (token === serial) { current = null; setMode('idle', 'Finished. You may replay the question.'); } };
+        utterance.onerror = () => { if (token === serial) { current = null; setMode('idle', 'Audio could not play. Try again or open this activity in Edge or Chrome.'); } };
+        setMode('playing', 'Starting audio…');
+        try { synth.speak(utterance); }
+        catch (_) { current = null; setMode('idle', 'Audio could not play. Please try again.'); }
+      }
+      play.addEventListener('click', start);
+      replay.addEventListener('click', start);
+      pause.addEventListener('click', () => {
+        if (!current || !supported) return;
+        if (mode === 'paused') { synth.resume(); setMode('playing', 'Playing…'); }
+        else if (mode === 'playing') { synth.pause(); setMode('paused', 'Paused.'); }
+      });
+      stop.addEventListener('click', () => { cancel(); setMode('idle', 'Stopped.'); });
+      byId('picker').hidden = raw !== null && /^[1-5]$/.test(raw);
+      byId('question').value = String(index + 1);
+      byId('question').addEventListener('change', event => {
+        cancel(); index = Number(event.target.value) - 1;
+        heading.textContent = 'Question ' + (index + 1);
+        setMode('idle', 'Press Play to listen.');
+      });
+      heading.textContent = 'Question ' + (index + 1);
+      setMode('idle', supported ? 'Press Play to listen.' : 'Speech synthesis is unavailable in this browser. Try Edge or Chrome.');
+      if (supported) synth.getVoices();
+      window.addEventListener('pagehide', cancel);
+    })();
+  </script>
+</body>
+</html>
