@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversational Vocabulary — Dos de tres caídas sin límite de tiempo</title>
+  <link rel="stylesheet" href="/shared/flashcards.css">
+  <style>
+    #flashcards-app.has-collection-emblem header { position: relative; padding-right: 104px; }
+    .collection-emblem { position: absolute; width: 72px; height: 72px; object-fit: contain; top: 50%; right: 17px; transform: translateY(-50%); }
+    .deck-navigation { background: #fffdf8; border: 1px solid var(--border); border-radius: 5px; padding: 10px 12px; margin-bottom: 15px; }
+    .deck-label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+    #deckSelect { display: block; min-width: 0; width: 100%; min-height: 42px; background: #fff; font-weight: 600; }
+    .deck-buttons { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 7px; }
+    .deck-buttons button { font-size: 13px; padding: 7px 10px; min-width: 0; }
+    .deck-position { color: var(--muted-gold); font-size: 12px; text-align: center; }
+    .flashcard { min-height: 215px; }
+    .word { font-size: clamp(20px, 3.6vw, 29px); line-height: 1.35; }
+    .language { letter-spacing: 1.4px; }
+    @media (max-width: 600px) {
+      #flashcards-app.has-collection-emblem header { padding: 14px 77px 14px 14px; }
+      .collection-emblem { width: 60px; height: 60px; right: 10px; }
+      .deck-buttons button { font-size: 12px; padding: 7px 8px; }
+      .deck-navigation { padding: 9px; }
+      .flashcard { min-height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="flashcards-app"></div>
+  <noscript>This activity requires JavaScript.</noscript>
+  <script>
+    window.conversationalCollectionConfig = {
+  "title": "Conversational Vocabulary",
+  "decks": [
+    {
+      "id": "memories-and-personal-experiences",
+      "title": "Memories and Personal Experiences",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿Dónde guardaba Rodolfo los recuerdos de sus mejores años?",
+          "en": "Los guardaba en una habitación secreta de su casa, junto con fotografías, carteles y máscaras.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué recuerda Rodolfo cuando entra en la habitación secreta?",
+          "en": "Recuerda una lucha contra Black Shadow en la Arena Coliseo y los gritos del público.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué se siente Rodolfo más a gusto en aquella habitación?",
+          "en": "Porque allí todo sigue como lo recuerda.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué le reprocha María de los Ángeles a Rodolfo?",
+          "en": "Le dice que se ha aferrado tanto a sus recuerdos que ya no recuerda lo que sucedió.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué imágenes de su infancia y su carrera recupera Rodolfo?",
+          "en": "Recuerda su casa, los vestidores, la Arena Coliseo y sus películas de lucha libre.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué es importante que recuerde aquella última noche?",
+          "en": "Porque le permite comprender que ha muerto y empezar a aceptar su despedida.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué momento de su vida recuerda Cristina al tocar la máscara?",
+          "en": "Recuerda la tarde en que El Santo se quitó la máscara y le presentó a Rodolfo.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué recuerdos despierta en el padre de Juanito el cartel del Cine Ópera?",
+          "en": "Le recuerda las luchas que veía cuando era joven.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué objeto conserva el hombre que participó en la película de las momias?",
+          "en": "Conserva una fotografía amarillenta de aquella filmación.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué experiencia anterior recuerda Ernesto al ver a la mujer de negro durante la excursión?",
+          "en": "Recuerda que había visto a esa mujer en la estación de Uruapán.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué recuerdas con más cariño de tu infancia?",
+          "en": "Recuerdo con mucho cariño las vacaciones que pasaba con mis abuelos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué objeto conservas por su valor sentimental?",
+          "en": "Conservo un reloj que me regaló mi padre cuando terminé mis estudios.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué lugar te trae buenos recuerdos?",
+          "en": "El parque de mi barrio me recuerda las tardes que pasaba jugando con mis amigos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué hacías para divertirte cuando eras pequeño?",
+          "en": "Jugaba al fútbol con mis vecinos y veía películas con mi familia.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué canción o película te recuerda otra época de tu vida?",
+          "en": "Una comedia que veía con mis hermanos me recuerda nuestras vacaciones de verano.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Prefieres guardar fotografías impresas o digitales?",
+          "en": "Prefiero guardar fotografías impresas porque me gusta compartirlas con mi familia.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Hay alguna costumbre de tu infancia que todavía conservas?",
+          "en": "Todavía preparo los platillos que me enseñó a cocinar mi abuela.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué experiencia te enseñó algo importante?",
+          "en": "Vivir en otra ciudad me enseñó a ser más independiente.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo puedes mantener vivo el recuerdo de una persona querida?",
+          "en": "Puedo contar anécdotas, conservar sus fotografías y recordar lo que me enseñó.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué consejo le darías a alguien que vive demasiado pendiente del pasado?",
+          "en": "Le diría que disfrute sus recuerdos, pero que también se permita vivir nuevas experiencias.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "cinema-and-popular-culture",
+      "title": "Cinema and Popular Culture",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿Qué tipo de personajes enfrenta El Santo en sus películas?",
+          "en": "Enfrenta a vampiros, momias, hombres lobo y otros seres fantásticos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué película quería ver Juanito en el Cine Ópera?",
+          "en": "Quería ver Dos de tres caídas sin límite de tiempo, la nueva película de El Santo.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué no acompañó la madre de Juanito a los dos al cine?",
+          "en": "Porque no quería perderse un capítulo de su telenovela favorita.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo reaccionó el padre al ver a El Santo en la pantalla?",
+          "en": "Se levantó de su asiento y empezó a gritarle instrucciones de lucha libre.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué protestó uno de los espectadores de la fila de atrás?",
+          "en": "Porque el padre se había levantado y le impedía ver la pantalla.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué luchadores reconoce Ernesto en el cartel de Las momias de Guanajuato?",
+          "en": "Reconoce a El Santo, Blue Demon y Mil Máscaras.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué clase de cine dice preferir Octavio?",
+          "en": "Dice que siempre ha preferido el cine europeo.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué le prometió el productor de cine al conde Baltasar?",
+          "en": "Le prometió fama, fortuna y una carrera internacional.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo terminó la pelea del conde contra El Santo en la película?",
+          "en": "Una patada voladora le tumbó los dos colmillos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué papel interpretó el hombre de la fotografía en la película de las momias?",
+          "en": "Trabajó como extra e interpretó a una de las momias.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué género cinematográfico prefieres y por qué?",
+          "en": "Prefiero las comedias porque me ayudan a relajarme y me hacen reír.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Con qué frecuencia vas al cine?",
+          "en": "Voy al cine una o dos veces al mes, generalmente los fines de semana.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué película recomendarías a un amigo?",
+          "en": "Le recomendaría El laberinto del fauno porque combina la historia con la fantasía.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Prefieres ver películas en el cine o en casa?",
+          "en": "Prefiero verlas en casa porque puedo hacer una pausa cuando quiero.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué actor o actriz admiras?",
+          "en": "Admiro a Salma Hayek por su trayectoria internacional y sus papeles tan distintos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué programas de televisión solías ver de niño?",
+          "en": "Solía ver dibujos animados y programas de aventuras.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo reaccionas cuando alguien habla durante una película?",
+          "en": "Me molesta un poco, sobre todo cuando no puedo escuchar los diálogos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Alguna vez has participado en una obra de teatro o una película?",
+          "en": "Participé en una obra de teatro en la escuela, pero nunca he salido en una película.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué opinas de los héroes de las películas de acción?",
+          "en": "Creo que algunos son divertidos, aunque sus aventuras sean poco realistas.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué lugar ocupa el cine en la cultura de un país?",
+          "en": "El cine transmite historias, costumbres e ideas de distintas generaciones.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "identity-and-personal-values",
+      "title": "Identity and Personal Values",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿Qué diferencia hay entre Rodolfo Guzmán Huerta y El Santo?",
+          "en": "Rodolfo es el hombre detrás de la máscara y El Santo es su personaje público.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué simboliza la máscara plateada para Rodolfo?",
+          "en": "Simboliza su carrera, sus recuerdos y una parte importante de su identidad.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué sugiere el hecho de que Rodolfo deje su máscara en la mesa?",
+          "en": "Sugiere que ha aceptado su despedida sin renunciar al valor de sus recuerdos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué el conde Baltasar dice que atraviesa una crisis de identidad?",
+          "en": "Porque perdió sus colmillos y cree que también perdió el respeto de los demás.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué es lo que realmente teme perder el conde?",
+          "en": "Teme perder su reputación como figura legendaria del terror.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué le aconseja el Dr. Farkas al conde sobre su apariencia?",
+          "en": "Le explica que la identidad de una persona no depende exclusivamente de su apariencia.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué le pregunta Farkas acerca de una sola derrota?",
+          "en": "Le pregunta por qué permite que una derrota defina cuatrocientos años de existencia.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué resulta contradictoria la decisión de ponerse colmillos de titanio?",
+          "en": "Porque afirma que su identidad no depende de sus colmillos, pero todavía quiere unos más poderosos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué intenta demostrar Octavio cuando insiste en que todo tiene una explicación racional?",
+          "en": "Intenta mantener su imagen de hombre culto y racional.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué revela la actitud del padre de Juanito en el cine sobre su imagen de adulto?",
+          "en": "Revela que su entusiasmo puede más que su deseo de parecer serio y maduro.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué cualidades te parecen más importantes en una persona?",
+          "en": "Me parecen importantes la honradez, la paciencia y la capacidad de escuchar.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Crees que tu profesión define quién eres?",
+          "en": "Creo que mi profesión es parte de mi identidad, pero también lo son mis valores y mis relaciones.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué significa para ti tener una buena reputación?",
+          "en": "Significa que los demás pueden confiar en mí y en mi palabra.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué importancia le das a tu apariencia física?",
+          "en": "Me gusta cuidar mi apariencia, pero considero más importante mi manera de tratar a los demás.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué valoras más, la fama o el respeto?",
+          "en": "Valoro más el respeto porque no hace falta ser famoso para ganárselo.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo reaccionas cuando cometes un error?",
+          "en": "Intento reconocerlo, aprender de él y corregir lo que pueda.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué puedes aprender de una derrota?",
+          "en": "Puedo descubrir mis puntos débiles y encontrar maneras de mejorar.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Te preocupa mucho lo que los demás piensan de ti?",
+          "en": "Me interesa su opinión, pero intento tomar mis propias decisiones.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué rasgo de tu personalidad te gustaría desarrollar?",
+          "en": "Me gustaría tener más paciencia cuando las cosas no salen como esperaba.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué consejo le darías a una persona que no se siente segura de sí misma?",
+          "en": "Le diría que reconozca sus cualidades y que no se compare constantemente con los demás.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "fear-and-supernatural-experiences",
+      "title": "Fear and Supernatural Experiences",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿Qué sensaciones experimenta Cristina cuando Rodolfo se acerca al tocador?",
+          "en": "Siente un frío inexplicable y se queda inmóvil, asustada.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué ruido escucha Cristina cuando Rodolfo se sienta al borde de la cama?",
+          "en": "Escucha el crujido del colchón.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué detalle del cartel le hace dudar a Rodolfo de la realidad de Farkas?",
+          "en": "Reconoce en el cartel la cara del médico, que desaparece del consultorio.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué resulta sorprendente que Rodolfo vea a María de los Ángeles en el pasillo?",
+          "en": "Porque era su primera esposa y había muerto tres años antes.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué misterio aparece en la fotografía de los extras de la película?",
+          "en": "Habían contratado a seis extras, pero en la fotografía aparecen siete momias.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué figura misteriosa distingue Ernesto en el fondo de esa fotografía?",
+          "en": "Distingue a una mujer vestida de negro que parece llevar algo entre las manos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo intenta explicar Octavio la sombra del Callejón del Beso?",
+          "en": "Asegura que seguramente se trata del viento.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo intenta explicar Octavio los sonidos de los túneles?",
+          "en": "Dice que se trata de un fenómeno acústico, porque los túneles amplifican los sonidos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué se vuelve difícil explicar la voz que llama a Octavio?",
+          "en": "Porque la voz pronuncia su nombre y después lo llama licenciado.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué descubrimiento sorprende a todos al final de la excursión?",
+          "en": "Descubren que la caja dejada por la mujer lleva escrito el nombre de Octavio.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué tipo de situaciones te producen miedo?",
+          "en": "Me dan miedo los ruidos inesperados cuando estoy solo en un lugar desconocido.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Te gusta escuchar historias de fantasmas?",
+          "en": "Sí, me gusta escuchar historias misteriosas, aunque después me cueste dormir.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué harías si vieras una sombra extraña por la noche?",
+          "en": "Intentaría averiguar de dónde viene antes de imaginar lo peor.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Crees que todos los fenómenos extraños tienen una explicación?",
+          "en": "Creo que muchos tienen una explicación, aunque no siempre la conozcamos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo reaccionas cuando te asustas durante una película?",
+          "en": "A veces cierro los ojos o me río para disimular el susto.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Has escuchado alguna leyenda que te haya impresionado?",
+          "en": "Sí, de niño escuché varias historias sobre casas supuestamente encantadas.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Eras supersticioso cuando eras niño?",
+          "en": "Era un poco supersticioso, pero con el tiempo dejé de creer en muchas de esas cosas.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Te atreverías a participar en una excursión nocturna como la de Guanajuato?",
+          "en": "Sí, siempre que fuera con un guía y un grupo de personas.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué diferencia ves entre el miedo y la curiosidad?",
+          "en": "El miedo puede llevarnos a evitar algo, mientras que la curiosidad nos anima a investigarlo.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué haces para tranquilizarte cuando algo te inquieta?",
+          "en": "Respiro despacio, trato de mantener la calma y busco una explicación.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "travel-legends-and-traditions",
+      "title": "Travel, Legends and Traditions",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿En qué ciudad se desarrolla la excursión de medianoche?",
+          "en": "Se desarrolla en Guanajuato, una ciudad conocida por sus leyendas y su historia.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Quién dirige la excursión nocturna?",
+          "en": "Don Evaristo es el guía que conduce a los tres viajeros.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué se llama Callejón del Beso la primera parada?",
+          "en": "El nombre alude a la leyenda de Ana y Carlos, que se besaban desde balcones cercanos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué alquiló Carlos una habitación frente a la casa de Ana?",
+          "en": "Porque el padre de Ana se oponía a su relación y Carlos quería verla.",
+          "kind": "story"
+        },
+        {
+          "es": "¿De qué trata la leyenda del Callejón de la Condesa?",
+          "en": "Trata de una mujer de la nobleza que vivió una historia de celos, humillación y soledad.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Para qué se construyeron originalmente algunos túneles de Guanajuato?",
+          "en": "Se construyeron para controlar las inundaciones.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Para qué se utilizaron después esos túneles?",
+          "en": "Se utilizaron para el tránsito de vehículos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿De dónde proceden muchas de las famosas momias de Guanajuato?",
+          "en": "Proceden del histórico Panteón de Santa Paula.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué favoreció la conservación natural de algunos cuerpos?",
+          "en": "Las condiciones de las tumbas contribuyeron a su conservación.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué propone el hombre de la tienda de antigüedades para conocer otro Guanajuato?",
+          "en": "Propone que los viajeros se reúnan con él a medianoche.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué lugar de México te gustaría visitar y por qué?",
+          "en": "Me gustaría visitar Guanajuato para conocer sus calles, su historia y sus tradiciones.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué sueles hacer cuando visitas una ciudad desconocida?",
+          "en": "Me gusta caminar por el centro y descubrir lugares históricos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Prefieres viajar con un guía o por tu cuenta?",
+          "en": "Prefiero viajar por mi cuenta, aunque disfruto las visitas guiadas cuando conozco poco el lugar.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Te interesa conocer las leyendas de los lugares que visitas?",
+          "en": "Sí, porque las leyendas me ayudan a entender su cultura y su historia.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué tradición de tu comunidad le explicarías a un visitante?",
+          "en": "Le explicaría cómo celebramos las fiestas de nuestro barrio cada año.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué recuerdo sueles comprar cuando viajas?",
+          "en": "Suelo comprar una artesanía pequeña que represente el lugar que visité.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué haces antes de viajar a otro país?",
+          "en": "Investigo las costumbres, preparo mis documentos y busco lugares interesantes.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué ventajas tiene recorrer una ciudad a pie?",
+          "en": "Se pueden observar detalles que muchas veces pasan desapercibidos desde un vehículo.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Has visitado algún cementerio o monumento histórico por interés cultural?",
+          "en": "He visitado algunos monumentos históricos para aprender sobre la vida de otras generaciones.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Por qué es importante conservar las tradiciones locales?",
+          "en": "Porque transmiten la memoria y la identidad cultural de una comunidad.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "feelings-relationships-and-opinions",
+      "title": "Feelings, Relationships and Opinions",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿Cómo describe Rodolfo la tristeza que siente al hablar con el Dr. Farkas?",
+          "en": "Dice que la tristeza ya estaba allí, incluso antes de entrar en la habitación de Cristina.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué se queda Rodolfo junto a la puerta mientras Cristina juega con el niño?",
+          "en": "Porque se siente distante de ellos y una tristeza inexplicable le impide acercarse.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo cambia la reacción de Cristina cuando encuentra la máscara al final?",
+          "en": "La cercanía que antes le causaba miedo ahora le despierta ternura y recuerdos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué relación tenía María de los Ángeles con Rodolfo?",
+          "en": "Había sido su primera esposa y al final lo acompaña en su despedida.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo se siente Juanito cuando los espectadores protestan por los gritos de su padre?",
+          "en": "Está muerto de vergüenza por el comportamiento de su padre.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué resulta graciosa la última respuesta de Juanito a su madre?",
+          "en": "Porque describe lo sucedido en el cine como si su padre hubiera estado en una lucha libre.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué nueva posibilidad de amistad le plantea Farkas al conde?",
+          "en": "Le sugiere que puede construir relaciones basadas en algo más profundo que el miedo.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué decisión toma el conde respecto a El Santo al terminar la consulta?",
+          "en": "Decide hacerse su amigo y luchar a su lado contra las momias.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo demuestra Octavio su miedo en el Callejón del Beso, a pesar de negar que tenga miedo?",
+          "en": "Se agarra del brazo de Ernesto mientras asegura que todo se debe al viento.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo reacciona Lucía cuando Octavio intenta explicar la voz de los túneles?",
+          "en": "Se burla de su explicación y le pregunta si la voz también sabe que es licenciado.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué te ayuda a sentirte mejor cuando estás triste?",
+          "en": "Me ayuda hablar con una persona de confianza y salir a caminar.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo demuestras cariño a las personas que quieres?",
+          "en": "Les dedico tiempo, las escucho y trato de ayudarlas cuando lo necesitan.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué haces cuando un familiar tiene una opinión diferente de la tuya?",
+          "en": "Escucho sus razones y procuro expresar las mías con respeto.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué características consideras esenciales en una amistad?",
+          "en": "Considero esenciales la confianza, el respeto y la sinceridad.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo reaccionas cuando haces el ridículo en público?",
+          "en": "Normalmente me río de mí mismo y trato de no darle demasiada importancia.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué haces cuando alguien necesita desahogarse?",
+          "en": "Lo escucho sin interrumpirlo y le pregunto si quiere que le dé algún consejo.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Crees que es fácil aceptar los cambios en la vida?",
+          "en": "No siempre me resulta fácil, pero los cambios también pueden ofrecer nuevas oportunidades.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué te gustaría que tus amigos recordaran de ti?",
+          "en": "Me gustaría que recordaran mi sentido del humor y mi disposición para ayudarlos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué papel tiene la comunicación en las relaciones personales?",
+          "en": "La comunicación nos permite expresar sentimientos y resolver malentendidos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué opinas de las personas que nunca quieren admitir que tienen miedo?",
+          "en": "Creo que no deberían avergonzarse, porque sentir miedo forma parte de la experiencia humana.",
+          "kind": "personal"
+        }
+      ]
+    }
+  ],
+  "headerImage": {
+    "src": "data:image/webp;base64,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",
+    "alt": "El Santo's silver wrestling mask"
+  }
+};
+  </script>
+  <script src="/shared/conversational-collection.js"></script>
+</body>
+</html>
