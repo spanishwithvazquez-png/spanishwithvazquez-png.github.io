@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literary Vocabulary — Dos de tres caídas sin límite de tiempo</title>
+  <link rel="stylesheet" href="/shared/literary-vocabulary.css">
+  <style>
+    [hidden] { display: none !important; }
+    .practice-menu { max-width: 850px; margin: 0 auto 14px; border: 1px solid var(--gold, #b78a43); border-radius: 5px; overflow: hidden; background: var(--paper, #faf5e8); }
+    .practice-menu .menu-title { background: var(--navy, #192d43); border-left: 6px solid var(--gold, #b78a43); padding: 15px 22px; color: #fff0bd; }
+    .menu-title h1 { margin: 0; font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.25 Georgia, serif; }
+    .menu-title p { margin: 5px 0 0; font: italic 1rem/1.4 Georgia, serif; color: #f4d59d; }
+    .menu-body { padding: clamp(12px, 3vw, 20px); }
+    .menu-body > p { margin: 0 0 12px; font-size: .95rem; line-height: 1.5; }
+    .menu-groups { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
+    .practice-group { min-width: 0; }
+    .practice-group h2 { margin: 0 0 7px; padding-bottom: 6px; border-bottom: 1px solid var(--line, #d4c4a6); color: var(--muted, #705537); font: 600 .85rem/1.4 Arial, sans-serif; }
+    .practice-group ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 5px; }
+    .practice-choice { width: 100%; text-align: left; color: var(--navy, #192d43); background: #fffdf7; border: 1px solid var(--line, #d4c4a6); border-left: 3px solid var(--gold, #b78a43); border-radius: 3px; padding: 9px 11px; min-height: 40px; font: 600 .95rem/1.35 Arial, sans-serif; cursor: pointer; overflow-wrap: anywhere; }
+    .practice-choice:hover:not(:disabled) { background: #eee4ce; }
+    .practice-choice[aria-current="true"] { background: var(--navy, #192d43); border-color: var(--navy, #192d43); border-left-color: var(--gold, #b78a43); color: #fff0bd; }
+    .practice-choice:disabled { cursor: wait; }
+    .menu-status { margin: 12px 0 0 !important; color: var(--muted, #705537); }
+    .return-control { max-width: 850px; margin: 12px auto 0; }
+    .return-control button { background: #f7f2e9; color: var(--navy, #192d43); border: 1px solid var(--line, #d4c4a6); border-left: 4px solid var(--gold, #b78a43); border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+    @media (max-width: 550px) { .menu-groups { grid-template-columns: 1fr; gap: 12px; } .practice-menu .menu-title { padding: 12px 14px; } }
+  </style>
+</head>
+<body>
+  <nav class="practice-menu" aria-label="Literary vocabulary practices" id="practice-list">
+    <div class="menu-title">
+      <h1>Literary Vocabulary</h1>
+      <p lang="es">Dos de tres caídas sin límite de tiempo</p>
+    </div>
+    <div class="menu-body">
+      <p>Choose a practice. Each exercise contains 10 words.</p>
+      <div class="menu-groups">
+      <section class="practice-group">
+        <h2>Main Reading</h2>
+        <ul>
+          <li><button class="practice-choice" type="button" data-practice="primera-caida" aria-controls="literary-vocabulary-app" lang="es">Primera caída</button></li>
+          <li><button class="practice-choice" type="button" data-practice="segunda-caida" aria-controls="literary-vocabulary-app" lang="es">Segunda caída</button></li>
+          <li><button class="practice-choice" type="button" data-practice="tercera-caida" aria-controls="literary-vocabulary-app" lang="es">Tercera caída</button></li>
+        </ul>
+      </section>
+      <section class="practice-group">
+        <h2>Supplementary Readings</h2>
+        <ul>
+          <li><button class="practice-choice" type="button" data-practice="dos-boletos" aria-controls="literary-vocabulary-app" lang="es">Dos boletos para El Santo</button></li>
+          <li><button class="practice-choice" type="button" data-practice="vampiro-1" aria-controls="literary-vocabulary-app" lang="es">Entrevista con el vampiro — I</button></li>
+          <li><button class="practice-choice" type="button" data-practice="vampiro-2" aria-controls="literary-vocabulary-app" lang="es">Entrevista con el vampiro — II</button></li>
+          <li><button class="practice-choice" type="button" data-practice="septima-momia" aria-controls="literary-vocabulary-app" lang="es">La séptima momia</button></li>
+        </ul>
+      </section>
+      </div>
+      <p class="menu-status" id="menu-status" role="status" hidden></p>
+    </div>
+  </nav>
+  <div id="literary-vocabulary-app" hidden></div>
+  <div class="return-control" id="return-control" hidden><button type="button" id="return-to-list">↑ Choose another practice</button></div>
+  <noscript>This activity requires JavaScript.</noscript>
+  <script>
+    (() => {
+      "use strict";
+      const practices = [
+  {
+    "id": "primera-caida",
+    "label": "Primera caída",
+    "title": "Primera caída: La casa de la calle Beisbol",
+    "subtitle": "Dos de tres caídas sin límite de tiempo",
+    "paragraphs": [
+      "Rodolfo tenía el periódico abierto sobre las *rodillas*. Afuera comenzaba a *oscurecer*, mientras Cristina contemplaba el jardín. Al fondo del *pasillo* estaba la habitación donde guardaba los recuerdos de su carrera. Al entrar, le pareció volver al *cuadrilátero*: *esquivó* una llave y regresó después de caer contra las *cuerdas*. El *árbitro* contó tres segundos y el público comenzó a gritar.",
+      "Más tarde, Rodolfo encontró a Cristina frente al *tocador*. Quiso apartarle un *mechón* del hombro, pero ella se levantó y abrió la ventana. Cuando Rodolfo se sentó al borde de la cama, el colchón *crujió*. Cristina se quedó inmóvil, dominada por el miedo."
+    ]
+  },
+  {
+    "id": "segunda-caida",
+    "label": "Segunda caída",
+    "title": "Segunda caída: El consultorio del Dr. Farkas",
+    "subtitle": "Dos de tres caídas sin límite de tiempo",
+    "paragraphs": [
+      "Rodolfo le contó al Dr. Farkas lo ocurrido con Cristina. El médico lo dejó hablar sin *interrumpir*. Afuera, el viento *arrastraba* hojas secas por el patio. Según Rodolfo, Cristina se había levantado de *pronto* al sentirlo cerca y ni *siquiera* lo había mirado. Farkas bajó la *mirada* hacia sus manos y quiso saber si eso ocurría con *frecuencia*.",
+      "También le preguntó en qué lugar se sentía más a *gusto*. Rodolfo *tardó* en responder. Cuando regresó a casa, Cristina le enseñaba a su hijo a *doblar* un avión de papel. Rodolfo no quiso acercarse: aquella tristeza parecía conocer todos los *rincones* de la casa."
+    ]
+  },
+  {
+    "id": "tercera-caida",
+    "label": "Tercera caída",
+    "title": "Tercera caída: Sin límite de tiempo",
+    "subtitle": "Dos de tres caídas sin límite de tiempo",
+    "paragraphs": [
+      "Rodolfo volvió al *consultorio* del Dr. Farkas. Sentía que entre él y su familia había una distancia que no podía *atravesar*. Al regresar a casa, encontró los juguetes del niño *esparcidos* por la alfombra. María de los Ángeles le recordó que, de tanto *aferrarse* a sus recuerdos, había olvidado lo sucedido. Rodolfo sintió que algo se le *hundía* muy adentro.",
+      "Entonces recordó el sudor en los *vestidores*, los gritos del público y las voces de sus hijos. Todo regresó de *golpe*. Tomó su máscara plateada, acarició la tela *gastada* y la dejó sobre la mesa del pasillo. Tomados de la mano, Rodolfo y María de los Ángeles se *desvanecieron* en la *penumbra*."
+    ]
+  },
+  {
+    "id": "dos-boletos",
+    "label": "Dos boletos para El Santo",
+    "title": "Dos boletos para El Santo",
+    "subtitle": "",
+    "paragraphs": [
+      "Juanito *convenció* a su padre de llevarlo al Cine Ópera. Su madre se quedó en casa para ver su *telenovela* favorita. Al contemplar el *cartel* de El Santo, el padre recordó con *entusiasmo* las luchas de su juventud. Cuando comenzó la película, se levantó de su *asiento* para darle consejos al luchador. Varios *espectadores* comenzaron a protestar.",
+      "Un hombre le *reclamó* que se sentara y Juanito estuvo muerto de *vergüenza*. Al terminar la función, su padre aseguró que El Santo necesitaba un buen *entrenador*. Cuando la madre les preguntó cómo les había ido, Juanito respondió que a su padre casi lo habían sacado por *descalificación*."
+    ]
+  },
+  {
+    "id": "vampiro-1",
+    "label": "Entrevista con el vampiro — I",
+    "title": "Entrevista con el vampiro — I",
+    "subtitle": "La crisis de identidad",
+    "paragraphs": [
+      "Una noche de octubre, el Dr. Farkas recibió a un paciente muy *peculiar*. Era un hombre alto y *pálido*, vestido de negro y con una elegante *capa*. Se presentó como un conde de Transilvania que atravesaba una *crisis* de identidad. Había perdido los dos *colmillos* y, según él, también el *respeto* de la humanidad.",
+      "Durante cuatro siglos había sido el *terror* de Transilvania. Hasta los soldados de Viena *evitaban* pronunciar su nombre. Todo cambió cuando un productor de cine le prometió *fama* internacional. En México tuvo que luchar contra un hombre de máscara plateada, cuya patada *voladora* le tumbó los dos colmillos."
+    ]
+  },
+  {
+    "id": "vampiro-2",
+    "label": "Entrevista con el vampiro — II",
+    "title": "Entrevista con el vampiro — II",
+    "subtitle": "Más que sus colmillos",
+    "paragraphs": [
+      "Según el Dr. Farkas, lo que había cambiado no era solamente la *apariencia* física del conde, sino también la *percepción* que tenía de sí mismo. El vampiro se quejó de que los niños le pedían *autógrafos* y fotografías. El médico comprendió su *frustración*, pero le preguntó qué temía perder. El conde respondió: «¡Mi *reputación*!».",
+      "Farkas le sugirió que se preguntara quién era cuando dejaba de representar el *papel* que otros esperaban de él. Una sola *derrota* no podía definir cuatro siglos de existencia, aunque se hubiera *acostumbrado* a su antigua identidad. El conde decidió hablar con el *guionista* de la próxima película y ponerse unos *implantes* de titanio."
+    ]
+  },
+  {
+    "id": "septima-momia",
+    "label": "La séptima momia",
+    "title": "La séptima momia",
+    "subtitle": "",
+    "paragraphs": [
+      "Ernesto se detuvo frente a una tienda de *antigüedades*. En el *escaparate* vieron un viejo cartel de Las momias de Guanajuato. Octavio comentó que nunca había sido *aficionado* a ese tipo de películas. Un desconocido les contó que había sido una de las momias cuando *filmaron* la película. Al explicar cómo había conseguido el papel, todos soltaron una *carcajada*.",
+      "El hombre sacó de su *cartera* una fotografía *amarillenta*. Habían contratado a seis *extras*, pero en la fotografía aparecían siete momias. Según él, la séptima había trabajado *gratis*. Ernesto vio al fondo una mujer vestida de negro, pero la fotografía era demasiado *borrosa* para distinguir qué llevaba entre las manos."
+    ]
+  }
+];
+      const choices = Array.from(document.querySelectorAll(".practice-choice"));
+      const app = document.getElementById("literary-vocabulary-app");
+      const status = document.getElementById("menu-status");
+      const returnControl = document.getElementById("return-control");
+      const saved = new Map();
+      let current = null;
+      let loading = false;
+
+      function select(id) {
+        if (loading || current === id) return;
+        const practice = practices.find(item => item.id === id);
+        if (!practice) return;
+        if (current !== null) saved.set(current, Array.from(app.childNodes));
+        current = null;
+        app.replaceChildren();
+        app.hidden = true;
+        returnControl.hidden = true;
+        status.hidden = true;
+        choices.forEach(button => button.removeAttribute("aria-current"));
+        function ready() {
+          current = id;
+          app.hidden = false;
+          returnControl.hidden = false;
+          choices.find(button => button.dataset.practice === id).setAttribute("aria-current","true");
+          const heading = app.querySelector("h1");
+          if (heading) {
+            heading.setAttribute("tabindex","-1");
+            heading.focus({preventScroll:true});
+            heading.scrollIntoView({block:"nearest",behavior:"instant"});
+          }
+        }
+        if (saved.has(id)) {
+          app.replaceChildren(...saved.get(id));
+          saved.delete(id);
+          ready();
+          return;
+        }
+        loading = true;
+        choices.forEach(button => button.disabled = true);
+        status.textContent = "Loading practice…";
+        status.hidden = false;
+        window.literaryVocabularyConfig = practice;
+        const script = document.createElement("script");
+        script.src = "/shared/literary-vocabulary.js";
+        function finish(success) {
+          script.remove();
+          loading = false;
+          choices.forEach(button => button.disabled = false);
+          status.hidden = success;
+          if (!success) {
+            app.replaceChildren();
+            status.textContent = "Unable to load this practice. Please select it again.";
+          }
+        }
+        script.onload = () => {
+          const success = app.querySelectorAll(".lv-blank").length === 10;
+          finish(success);
+          if (success) ready();
+        };
+        script.onerror = () => finish(false);
+        document.body.append(script);
+      }
+      choices.forEach(button => button.addEventListener("click", () => select(button.dataset.practice)));
+      document.getElementById("return-to-list").addEventListener("click", () => {
+        const active = choices.find(button => button.dataset.practice === current);
+        if (active) {
+          active.focus({preventScroll:true});
+          active.scrollIntoView({block:"center",behavior:"instant"});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
