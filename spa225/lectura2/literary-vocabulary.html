@@ -18,7 +18,7 @@
     .practice-group h2 { margin: 0 0 7px; padding-bottom: 6px; border-bottom: 1px solid var(--line, #d4c4a6); color: var(--muted, #705537); font: 600 .85rem/1.4 Arial, sans-serif; }
     .practice-group ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 5px; }
     .practice-choice { width: 100%; text-align: left; color: var(--navy, #192d43); background: #fffdf7; border: 1px solid var(--line, #d4c4a6); border-left: 3px solid var(--gold, #b78a43); border-radius: 3px; padding: 9px 11px; min-height: 40px; font: 600 .95rem/1.35 Arial, sans-serif; cursor: pointer; overflow-wrap: anywhere; }
-    .practice-choice:hover:not(:disabled) { background: #eee4ce; }
+    .practice-choice:hover:not(:disabled):not([aria-current="true"]) { background: #eee4ce; }
     .practice-choice[aria-current="true"] { background: var(--navy, #192d43); border-color: var(--navy, #192d43); border-left-color: var(--gold, #b78a43); color: #fff0bd; }
     .practice-choice:disabled { cursor: wait; }
     .menu-status { margin: 12px 0 0 !important; color: var(--muted, #705537); }
