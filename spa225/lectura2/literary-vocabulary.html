@@ -11,20 +11,19 @@
     .practice-menu .menu-title { background: var(--navy, #192d43); border-left: 6px solid var(--gold, #b78a43); padding: 15px 22px; color: #fff0bd; }
     .menu-title h1 { margin: 0; font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.25 Georgia, serif; }
     .menu-title p { margin: 5px 0 0; font: italic 1rem/1.4 Georgia, serif; color: #f4d59d; }
-    .menu-body { padding: clamp(12px, 3vw, 20px); }
-    .menu-body > p { margin: 0 0 12px; font-size: .95rem; line-height: 1.5; }
-    .menu-groups { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
-    .practice-group { min-width: 0; }
-    .practice-group h2 { margin: 0 0 7px; padding-bottom: 6px; border-bottom: 1px solid var(--line, #d4c4a6); color: var(--muted, #705537); font: 600 .85rem/1.4 Arial, sans-serif; }
-    .practice-group ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 5px; }
-    .practice-choice { width: 100%; text-align: left; color: var(--navy, #192d43); background: #fffdf7; border: 1px solid var(--line, #d4c4a6); border-left: 3px solid var(--gold, #b78a43); border-radius: 3px; padding: 9px 11px; min-height: 40px; font: 600 .95rem/1.35 Arial, sans-serif; cursor: pointer; overflow-wrap: anywhere; }
-    .practice-choice:hover:not(:disabled):not([aria-current="true"]) { background: #eee4ce; }
-    .practice-choice[aria-current="true"] { background: var(--navy, #192d43); border-color: var(--navy, #192d43); border-left-color: var(--gold, #b78a43); color: #fff0bd; }
-    .practice-choice:disabled { cursor: wait; }
-    .menu-status { margin: 12px 0 0 !important; color: var(--muted, #705537); }
+    .menu-body { padding: 12px 18px; }
+    .menu-body label { display: block; margin-bottom: 6px; color: var(--navy, #192d43); font: 600 .9rem/1.4 Arial, sans-serif; }
+    .practice-select { display: block; width: 100%; min-width: 0; min-height: 42px; border: 1px solid #b8a585; border-radius: 4px; background: #fffdf7; color: var(--navy, #192d43); padding: 8px 11px; font: 600 .95rem/1.35 Arial, sans-serif; }
+    .practice-select:focus-visible { outline: 3px solid #87501f; outline-offset: 3px; }
+    .practice-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .practice-nav button { min-height: 38px; border: 1px solid #b8a585; background: #fffdf7; color: var(--navy, #192d43); border-radius: 4px; padding: 7px 14px; font: 600 .9rem/1.35 Arial, sans-serif; cursor: pointer; }
+    .practice-nav button:hover:not(:disabled) { background: #eee4ce; }
+    .practice-nav button:disabled { opacity: .52; cursor: default; }
+    .practice-position { color: var(--muted, #705537); font-size: .85rem; text-align: center; white-space: nowrap; }
+    .menu-status { margin: 8px 0 0; color: var(--muted, #705537); font-size: .9rem; }
     .return-control { max-width: 850px; margin: 12px auto 0; }
     .return-control button { background: #f7f2e9; color: var(--navy, #192d43); border: 1px solid var(--line, #d4c4a6); border-left: 4px solid var(--gold, #b78a43); border-radius: 4px; padding: 10px 14px; cursor: pointer; }
-    @media (max-width: 550px) { .menu-groups { grid-template-columns: 1fr; gap: 12px; } .practice-menu .menu-title { padding: 12px 14px; } }
+    @media (max-width: 550px) { .practice-menu .menu-title { padding: 12px 14px; } .menu-body { padding: 10px 12px; } .practice-nav button { padding: 7px 10px; } }
   </style>
 </head>
 <body>
@@ -34,25 +33,24 @@
       <p lang="es">Dos de tres caídas sin límite de tiempo</p>
     </div>
     <div class="menu-body">
-      <p>Choose a practice. Each exercise contains 10 words.</p>
-      <div class="menu-groups">
-      <section class="practice-group">
-        <h2>Main Reading</h2>
-        <ul>
-          <li><button class="practice-choice" type="button" data-practice="primera-caida" aria-controls="literary-vocabulary-app" lang="es">Primera caída</button></li>
-          <li><button class="practice-choice" type="button" data-practice="segunda-caida" aria-controls="literary-vocabulary-app" lang="es">Segunda caída</button></li>
-          <li><button class="practice-choice" type="button" data-practice="tercera-caida" aria-controls="literary-vocabulary-app" lang="es">Tercera caída</button></li>
-        </ul>
-      </section>
-      <section class="practice-group">
-        <h2>Supplementary Readings</h2>
-        <ul>
-          <li><button class="practice-choice" type="button" data-practice="dos-boletos" aria-controls="literary-vocabulary-app" lang="es">Dos boletos para El Santo</button></li>
-          <li><button class="practice-choice" type="button" data-practice="vampiro-1" aria-controls="literary-vocabulary-app" lang="es">Entrevista con el vampiro — I</button></li>
-          <li><button class="practice-choice" type="button" data-practice="vampiro-2" aria-controls="literary-vocabulary-app" lang="es">Entrevista con el vampiro — II</button></li>
-          <li><button class="practice-choice" type="button" data-practice="septima-momia" aria-controls="literary-vocabulary-app" lang="es">La séptima momia</button></li>
-        </ul>
-      </section>
+      <label for="practice-select">Select a practice</label>
+      <select class="practice-select" id="practice-select" aria-controls="literary-vocabulary-app">
+        <optgroup label="Main Reading">
+          <option lang="es" value="primera-caida">Primera caída</option>
+          <option lang="es" value="segunda-caida">Segunda caída</option>
+          <option lang="es" value="tercera-caida">Tercera caída</option>
+        </optgroup>
+        <optgroup label="Supplementary Readings">
+          <option lang="es" value="dos-boletos">Dos boletos para El Santo</option>
+          <option lang="es" value="vampiro-1">Entrevista con el vampiro — I</option>
+          <option lang="es" value="vampiro-2">Entrevista con el vampiro — II</option>
+          <option lang="es" value="septima-momia">La séptima momia</option>
+        </optgroup>
+      </select>
+      <div class="practice-nav">
+        <button type="button" id="practice-prev" aria-controls="literary-vocabulary-app" disabled>Previous</button>
+        <span class="practice-position" id="practice-position" role="status">Practice 1 of 7</span>
+        <button type="button" id="practice-next" aria-controls="literary-vocabulary-app" disabled>Next</button>
       </div>
       <p class="menu-status" id="menu-status" role="status" hidden></p>
     </div>
@@ -135,7 +133,10 @@
     ]
   }
 ];
-      const choices = Array.from(document.querySelectorAll(".practice-choice"));
+      const selector = document.getElementById("practice-select");
+      const previous = document.getElementById("practice-prev");
+      const next = document.getElementById("practice-next");
+      const position = document.getElementById("practice-position");
       const app = document.getElementById("literary-vocabulary-app");
       const status = document.getElementById("menu-status");
       const returnControl = document.getElementById("return-control");
@@ -143,28 +144,34 @@
       let current = null;
       let loading = false;
 
-      function select(id, moveFocus = true) {
+      function updateNavigation(index, busy = false) {
+        selector.disabled = busy;
+        selector.selectedIndex = index;
+        previous.disabled = busy || index <= 0;
+        next.disabled = busy || index < 0 || index >= practices.length - 1;
+        position.textContent = index < 0 ? `${practices.length} practices` : `Practice ${index + 1} of ${practices.length}`;
+      }
+
+      function select(id, origin = null) {
         if (loading || current === id) return;
-        const practice = practices.find(item => item.id === id);
-        if (!practice) return;
+        const index = practices.findIndex(item => item.id === id);
+        if (index < 0) return;
+        const practice = practices[index];
         if (current !== null) saved.set(current, Array.from(app.childNodes));
         current = null;
         app.replaceChildren();
         app.hidden = true;
         returnControl.hidden = true;
         status.hidden = true;
-        choices.forEach(button => button.removeAttribute("aria-current"));
+        function restoreFocus() {
+          if (origin) (origin.disabled ? selector : origin).focus({preventScroll:true});
+        }
         function ready() {
           current = id;
           app.hidden = false;
           returnControl.hidden = false;
-          choices.find(button => button.dataset.practice === id).setAttribute("aria-current","true");
-          const heading = app.querySelector("h1");
-          if (heading && moveFocus) {
-            heading.setAttribute("tabindex","-1");
-            heading.focus({preventScroll:true});
-            heading.scrollIntoView({block:"nearest",behavior:"instant"});
-          }
+          updateNavigation(index);
+          restoreFocus();
         }
         if (saved.has(id)) {
           app.replaceChildren(...saved.get(id));
@@ -173,7 +180,7 @@
           return;
         }
         loading = true;
-        choices.forEach(button => button.disabled = true);
+        updateNavigation(index, true);
         status.textContent = "Loading practice…";
         status.hidden = false;
         window.literaryVocabularyConfig = practice;
@@ -182,31 +189,35 @@
         function finish(success) {
           script.remove();
           loading = false;
-          choices.forEach(button => button.disabled = false);
           status.hidden = success;
-          if (!success) {
+          if (success) {
+            ready();
+          } else {
             app.replaceChildren();
+            updateNavigation(-1);
             status.textContent = "Unable to load this practice. Please select it again.";
+            restoreFocus();
           }
         }
-        script.onload = () => {
-          const success = app.querySelectorAll(".lv-blank").length === 10;
-          finish(success);
-          if (success) ready();
-        };
+        script.onload = () => finish(app.querySelectorAll(".lv-blank").length === 10);
         script.onerror = () => finish(false);
         document.body.append(script);
       }
-      choices.forEach(button => button.addEventListener("click", () => select(button.dataset.practice)));
+      selector.addEventListener("change", () => select(selector.value, selector));
+      previous.addEventListener("click", () => {
+        const index = practices.findIndex(item => item.id === current);
+        if (index > 0) select(practices[index - 1].id, previous);
+      });
+      next.addEventListener("click", () => {
+        const index = practices.findIndex(item => item.id === current);
+        if (index >= 0 && index < practices.length - 1) select(practices[index + 1].id, next);
+      });
       document.getElementById("return-to-list").addEventListener("click", () => {
-        const active = choices.find(button => button.dataset.practice === current);
-        if (active) {
-          active.focus({preventScroll:true});
-          active.scrollIntoView({block:"center",behavior:"instant"});
-        }
+        selector.focus({preventScroll:true});
+        selector.scrollIntoView({block:"center",behavior:"instant"});
       });
       // Open the first practice immediately without moving the parent page.
-      select(practices[0].id, false);
+      select(practices[0].id);
     })();
   </script>
 </body>
