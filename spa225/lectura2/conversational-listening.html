@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversational Listening — Dos de tres caídas sin límite de tiempo</title>
+<style>
+:root { color-scheme: light; --navy:#192b39; --gold:#b18b48; --ivory:#f5f0e4; --paper:#fff; --ink:#49382d; --border:#d4c6a8; }
+* {box-sizing:border-box;}
+html,body {margin:0;padding:0;background:transparent;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+#conversational-listening-app {max-width:850px;margin:0 auto;}
+.cl-shell {border:1px solid var(--gold);border-radius:7px;overflow:hidden;background:var(--ivory);width:100%;}
+.cl-header {display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:17px 22px 16px;}
+.cl-brand {font-size:12px;color:#f3d599;letter-spacing:1px;margin-bottom:7px;}
+.cl-header h1 {font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.18;margin:0 0 7px;font-weight:normal;color:#fff;}
+.cl-subtitle {font-family:Georgia,'Times New Roman',serif;color:#f4d59d;font-size:17px;font-style:italic;line-height:1.3;}
+.cl-emblem {display:block;width:58px;height:74px;object-fit:contain;flex:none;}
+.cl-emblem[hidden] {display:none;}
+.cl-body {padding:19px 20px;}
+.cl-set-picker {background:#fffdf8;border:1px solid var(--border);border-radius:5px;padding:10px 12px;margin:0 0 16px;}
+.cl-set-picker label {display:block;font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px;}
+.cl-set-picker select {display:block;width:100%;font:700 14px Arial,Helvetica,sans-serif;border:1px solid var(--border);border-radius:5px;min-height:40px;background:#fff;color:var(--navy);padding:8px 12px;}
+.cl-set-nav,.cl-card-nav {display:flex;justify-content:space-between;align-items:center;gap:9px;}
+.cl-set-nav {margin-top:7px;}
+.cl-set-nav span {color:#785d29;font-size:12px;text-align:center;}
+button {font-family:inherit;cursor:pointer;border:1px solid var(--border);border-radius:4px;background:#fffdf8;color:var(--navy);padding:10px 13px;font-size:13px;line-height:1.25;transition:background-color .12s;}
+button:hover:not(:disabled) {background:#eee3cd;}
+button:disabled {cursor:default;opacity:.44;}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #947335;outline-offset:2px;}
+.cl-progress-row {display:flex;align-items:center;justify-content:space-between;color:#735824;font-size:12px;gap:8px;}
+.cl-progress {display:block;width:100%;height:6px;appearance:none;border:none;overflow:hidden;border-radius:6px;background:#e8dcc2;margin-top:5px;}
+.cl-progress::-webkit-progress-bar {background:#e8dcc2;}
+.cl-progress::-webkit-progress-value {background:var(--gold);}
+.cl-progress::-moz-progress-bar {background:var(--gold);}
+.cl-instructions {margin:15px 0 17px;line-height:1.55;font-size:14px;}
+.cl-question-box {text-align:center;padding:18px 10px 10px;border:1px solid var(--border);border-radius:5px;background:#fff;margin:0 0 14px;}
+.cl-primary {background:var(--navy);color:white;border-color:var(--navy);}
+.cl-primary:hover:not(:disabled) {background:#29465c;}
+.cl-question {min-height:47px;padding:11px 20px;font-size:15px;font-weight:600;}
+.cl-speed-label {margin:12px 0 6px;font-size:12px;color:#725721;}
+.cl-speeds {display:flex;justify-content:center;gap:5px;}
+.cl-speeds button {padding:7px 12px;font-size:12px;}
+.cl-speeds button[aria-pressed="true"] {background:#e9dcc2;border-color:#b19763;font-weight:700;color:#42351d;}
+.cl-audio-status {line-height:1.35;min-height:18px;margin-top:8px;font-size:12px;color:#67532c;}
+.cl-answers {border:0;margin:0;padding:0;min-inline-size:0;display:grid;gap:7px;}
+.cl-option {display:flex;align-items:center;border:1px solid var(--border);border-radius:5px;min-height:56px;background:#fff;gap:8px;padding:0 10px 0 0;}
+.cl-choice {flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;padding:16px 10px;min-width:0;color:var(--navy);}
+.cl-choice input {width:16px;height:16px;accent-color:var(--navy);margin:0;flex:none;}
+.cl-listen {min-width:93px;background:var(--ivory);min-height:38px;}
+.cl-mark {font-weight:700;font-size:16px;}
+.cl-option.cl-selected {background:#faf4e5;border-color:#ad8a47;}
+.cl-option.cl-correct {background:#eaf4ea;border-color:#589263;color:#276238;}
+.cl-option.cl-incorrect {background:#f9e9e4;border-color:#b76a5d;color:#99352b;}
+.cl-playing {outline:2px solid var(--gold);outline-offset:2px;}
+.cl-actions {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:15px;}
+.cl-feedback {flex:1;min-width:170px;margin:0 0 0 5px;font-size:13px;line-height:1.35;}
+.cl-feedback:empty {min-width:0;}
+.cl-feedback-success {color:#276238;font-weight:600;}
+.cl-feedback-error {color:#99352b;font-weight:600;}
+.cl-card-nav {margin-top:17px;padding-top:13px;border-top:1px solid var(--border);}
+.cl-footer {background:var(--navy);text-align:center;color:#f8e3af;padding:11px 14px;font-size:12px;line-height:1.4;border-top:2px solid var(--gold);}
+.cl-footer span {font-family:Georgia,'Times New Roman',serif;font-style:italic;display:inline-block;margin-left:8px;}
+@media(max-width:480px) {
+.cl-header {padding:15px 13px;gap:9px;}
+.cl-header h1 {font-size:23px;}
+.cl-subtitle {font-size:15px;}
+.cl-emblem {width:44px;height:58px;}
+.cl-body {padding:13px 11px;}
+.cl-set-picker {padding:9px;}
+.cl-set-picker select {font-size:12px;}
+.cl-set-nav button {padding:9px 7px;font-size:11px;}
+.cl-set-nav span {font-size:11px;}
+.cl-instructions {font-size:13px;}
+.cl-question-box {padding-top:13px;}
+.cl-feedback {flex-basis:100%;margin:2px 0 0;}
+.cl-footer span {display:block;margin-left:0;}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none;}}
+
+</style>
+</head>
+<body>
+<div id="conversational-listening-app"><noscript>This listening practice requires JavaScript.</noscript></div>
+<script>
+window.conversationalListeningCollectionConfig = {
+  "title": "Conversational Listening",
+  "headerImage": "data:image/webp;base64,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",
+  "sets": [
+    {
+      "title": "Memories and Personal Experiences",
+      "questions": [
+        {
+          "question": "¿Dónde guardaba Rodolfo los recuerdos de sus mejores años?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Los guardaba en el vestíbulo del cine.",
+              "correct": false
+            },
+            {
+              "text": "Los guardaba en una habitación secreta de su casa, junto con fotografías, carteles y máscaras.",
+              "correct": true
+            },
+            {
+              "text": "Los guardaba en una vitrina de la sala.",
+              "correct": false
+            },
+            {
+              "text": "Los guardaba en el consultorio del médico.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué recuerda Rodolfo cuando entra en la habitación secreta?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Recuerda una excursión nocturna por Guanajuato.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda una lucha contra Black Shadow en la Arena Coliseo y los gritos del público.",
+              "correct": true
+            },
+            {
+              "text": "Recuerda su primera visita al Panteón de Santa Paula.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda una entrevista con un productor europeo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué se siente Rodolfo más a gusto en aquella habitación?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque recibe allí a todos sus amigos.",
+              "correct": false
+            },
+            {
+              "text": "Porque allí puede observar a los niños jugando.",
+              "correct": false
+            },
+            {
+              "text": "Porque allí ensaya sus diálogos para una nueva película.",
+              "correct": false
+            },
+            {
+              "text": "Porque allí todo sigue como lo recuerda.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le reprocha María de los Ángeles a Rodolfo?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le dice que nunca le ha contado sus aventuras al niño.",
+              "correct": false
+            },
+            {
+              "text": "Le dice que ha olvidado llevar su máscara al cine.",
+              "correct": false
+            },
+            {
+              "text": "Le dice que no debería haber abandonado la lucha libre.",
+              "correct": false
+            },
+            {
+              "text": "Le dice que se ha aferrado tanto a sus recuerdos que ya no recuerda lo que sucedió.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué imágenes de su infancia y su carrera recupera Rodolfo?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Recuerda una gira por Europa y sus estudios universitarios.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda su casa, los vestidores, la Arena Coliseo y sus películas de lucha libre.",
+              "correct": true
+            },
+            {
+              "text": "Recuerda su primer empleo en una tienda de antigüedades.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda los viajes de Octavio y las leyendas de Guanajuato.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué es importante que recuerde aquella última noche?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque le permite comprender que ha muerto y empezar a aceptar su despedida.",
+              "correct": true
+            },
+            {
+              "text": "Porque así decide participar en una última película.",
+              "correct": false
+            },
+            {
+              "text": "Porque así comprende por qué el doctor necesita su ayuda.",
+              "correct": false
+            },
+            {
+              "text": "Porque así descubre dónde dejó los boletos del cine.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué momento de su vida recuerda Cristina al tocar la máscara?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Recuerda la tarde en que El Santo se quitó la máscara y le presentó a Rodolfo.",
+              "correct": true
+            },
+            {
+              "text": "Recuerda la primera vez que vio una película de El Santo.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda una tarde en que compró la máscara en una tienda.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda la visita del niño a un museo de lucha libre.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué recuerdos despierta en el padre de Juanito el cartel del Cine Ópera?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le recuerda las luchas que veía cuando era joven.",
+              "correct": true
+            },
+            {
+              "text": "Le recuerda la primera película europea que vio.",
+              "correct": false
+            },
+            {
+              "text": "Le recuerda las historias de terror que le contaba su esposa.",
+              "correct": false
+            },
+            {
+              "text": "Le recuerda los viajes que hacía con sus compañeros de escuela.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué objeto conserva el hombre que participó en la película de las momias?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Conserva una entrada del Cine Ópera.",
+              "correct": false
+            },
+            {
+              "text": "Conserva una máscara de lucha libre.",
+              "correct": false
+            },
+            {
+              "text": "Conserva una fotografía amarillenta de aquella filmación.",
+              "correct": true
+            },
+            {
+              "text": "Conserva un guion firmado por el director.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué experiencia anterior recuerda Ernesto al ver a la mujer de negro durante la excursión?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Recuerda que había visto a esa mujer en la estación de Uruapán.",
+              "correct": true
+            },
+            {
+              "text": "Recuerda que habló con ella en el consultorio de Farkas.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda que la conoció en un museo de la capital.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda que la encontró frente a la taquilla del Cine Ópera.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué recuerdas con más cariño de tu infancia?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi infancia transcurrió en una ciudad costera.",
+              "correct": false
+            },
+            {
+              "text": "Recuerdo con mucho cariño las vacaciones que pasaba con mis abuelos.",
+              "correct": true
+            },
+            {
+              "text": "Tengo dos hijos que van a la escuela.",
+              "correct": false
+            },
+            {
+              "text": "Ahora vivo bastante lejos de mis familiares.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué objeto conservas por su valor sentimental?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Para mí, los objetos caros no son lo más importante.",
+              "correct": false
+            },
+            {
+              "text": "Hace años vendí casi todos mis muebles.",
+              "correct": false
+            },
+            {
+              "text": "Conservo un reloj que me regaló mi padre cuando terminé mis estudios.",
+              "correct": true
+            },
+            {
+              "text": "Mis abuelos guardaban muchos objetos en cajas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué lugar te trae buenos recuerdos?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Viajaba mucho durante las vacaciones de verano.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos me llaman por teléfono los sábados.",
+              "correct": false
+            },
+            {
+              "text": "El parque de mi barrio me recuerda las tardes que pasaba jugando con mis amigos.",
+              "correct": true
+            },
+            {
+              "text": "Me gustaría aprender a conducir.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hacías para divertirte cuando eras pequeño?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Estudié en una escuela cerca de mi casa.",
+              "correct": false
+            },
+            {
+              "text": "Era el menor de tres hermanos.",
+              "correct": false
+            },
+            {
+              "text": "Jugaba al fútbol con mis vecinos y veía películas con mi familia.",
+              "correct": true
+            },
+            {
+              "text": "Ahora prefiero los programas de noticias.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué canción o película te recuerda otra época de tu vida?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Tengo muchas fotografías de cuando era joven.",
+              "correct": false
+            },
+            {
+              "text": "Una comedia que veía con mis hermanos me recuerda nuestras vacaciones de verano.",
+              "correct": true
+            },
+            {
+              "text": "Escucho la radio cuando preparo la cena.",
+              "correct": false
+            },
+            {
+              "text": "Suelo ir a conciertos con mis amigos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Prefieres guardar fotografías impresas o digitales?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Guardo mis recuerdos en una caja que está en el armario.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos me mandan fotografías todos los domingos.",
+              "correct": false
+            },
+            {
+              "text": "Hace años que no compro una cámara.",
+              "correct": false
+            },
+            {
+              "text": "Prefiero guardar fotografías impresas porque me gusta compartirlas con mi familia.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Hay alguna costumbre de tu infancia que todavía conservas?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Últimamente he conocido a muchas personas.",
+              "correct": false
+            },
+            {
+              "text": "Mi abuela tenía un restaurante cerca de su casa.",
+              "correct": false
+            },
+            {
+              "text": "Nací en una ciudad bastante pequeña.",
+              "correct": false
+            },
+            {
+              "text": "Todavía preparo los platillos que me enseñó a cocinar mi abuela.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué experiencia te enseñó algo importante?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Vivir en otra ciudad me enseñó a ser más independiente.",
+              "correct": true
+            },
+            {
+              "text": "Mis padres siempre me aconsejan que tenga paciencia.",
+              "correct": false
+            },
+            {
+              "text": "Estudiar es una actividad muy importante para mí.",
+              "correct": false
+            },
+            {
+              "text": "Quiero conocer otros países el próximo año.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo puedes mantener vivo el recuerdo de una persona querida?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Las fotografías antiguas suelen perder el color.",
+              "correct": false
+            },
+            {
+              "text": "Tengo recuerdos de muchas ciudades distintas.",
+              "correct": false
+            },
+            {
+              "text": "Puedo contar anécdotas, conservar sus fotografías y recordar lo que me enseñó.",
+              "correct": true
+            },
+            {
+              "text": "La persona que más admiraba era mi abuelo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué consejo le darías a alguien que vive demasiado pendiente del pasado?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "A veces me gusta ver fotografías de otras épocas.",
+              "correct": false
+            },
+            {
+              "text": "El pasado de mi familia está lleno de experiencias interesantes.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermano suele contar historias de su juventud.",
+              "correct": false
+            },
+            {
+              "text": "Le diría que disfrute sus recuerdos, pero que también se permita vivir nuevas experiencias.",
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cinema and Popular Culture",
+      "questions": [
+        {
+          "question": "¿Qué tipo de personajes enfrenta El Santo en sus películas?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Enfrenta a músicos y empresarios teatrales.",
+              "correct": false
+            },
+            {
+              "text": "Enfrenta principalmente a detectives y abogados.",
+              "correct": false
+            },
+            {
+              "text": "Enfrenta a vampiros, momias, hombres lobo y otros seres fantásticos.",
+              "correct": true
+            },
+            {
+              "text": "Enfrenta a astronautas y exploradores de otros planetas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué película quería ver Juanito en el Cine Ópera?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Quería ver Las momias de Guanajuato.",
+              "correct": false
+            },
+            {
+              "text": "Quería ver una película de vaqueros.",
+              "correct": false
+            },
+            {
+              "text": "Quería ver una comedia europea.",
+              "correct": false
+            },
+            {
+              "text": "Quería ver Dos de tres caídas sin límite de tiempo, la nueva película de El Santo.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué no acompañó la madre de Juanito a los dos al cine?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque no quería perderse un capítulo de su telenovela favorita.",
+              "correct": true
+            },
+            {
+              "text": "Porque ya había visto aquella película.",
+              "correct": false
+            },
+            {
+              "text": "Porque tenía que reunirse con el director.",
+              "correct": false
+            },
+            {
+              "text": "Porque había perdido su boleto.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reaccionó el padre al ver a El Santo en la pantalla?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le pidió a Juanito que no hiciera ruido.",
+              "correct": false
+            },
+            {
+              "text": "Se levantó de su asiento y empezó a gritarle instrucciones de lucha libre.",
+              "correct": true
+            },
+            {
+              "text": "Se quedó dormido antes de que empezara la pelea.",
+              "correct": false
+            },
+            {
+              "text": "Se salió de la sala para hablar con el acomodador.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué protestó uno de los espectadores de la fila de atrás?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque habían ocupado los asientos que había reservado.",
+              "correct": false
+            },
+            {
+              "text": "Porque el padre se había levantado y le impedía ver la pantalla.",
+              "correct": true
+            },
+            {
+              "text": "Porque no podía escuchar la música de la película.",
+              "correct": false
+            },
+            {
+              "text": "Porque la película había comenzado demasiado tarde.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué luchadores reconoce Ernesto en el cartel de Las momias de Guanajuato?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Reconoce a El Santo, el doctor Farkas y Juanito.",
+              "correct": false
+            },
+            {
+              "text": "Reconoce solamente al productor y al director.",
+              "correct": false
+            },
+            {
+              "text": "Reconoce a Black Shadow, El Cavernario y el Médico Asesino.",
+              "correct": false
+            },
+            {
+              "text": "Reconoce a El Santo, Blue Demon y Mil Máscaras.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué clase de cine dice preferir Octavio?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Dice que siempre ha preferido el cine europeo.",
+              "correct": true
+            },
+            {
+              "text": "Dice que prefiere las películas de vaqueros.",
+              "correct": false
+            },
+            {
+              "text": "Dice que prefiere las películas de luchadores mexicanos.",
+              "correct": false
+            },
+            {
+              "text": "Dice que prefiere las películas de ciencia ficción.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le prometió el productor de cine al conde Baltasar?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le prometió un viaje a Europa y una colección de máscaras.",
+              "correct": false
+            },
+            {
+              "text": "Le prometió una casa en Transilvania y un salario fijo.",
+              "correct": false
+            },
+            {
+              "text": "Le prometió fama, fortuna y una carrera internacional.",
+              "correct": true
+            },
+            {
+              "text": "Le prometió un papel en una telenovela familiar.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo terminó la pelea del conde contra El Santo en la película?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Una patada voladora le tumbó los dos colmillos.",
+              "correct": true
+            },
+            {
+              "text": "El Santo perdió su máscara y abandonó el cuadrilátero.",
+              "correct": false
+            },
+            {
+              "text": "El conde ganó la lucha por decisión del árbitro.",
+              "correct": false
+            },
+            {
+              "text": "El director canceló la escena antes del primer golpe.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué papel interpretó el hombre de la fotografía en la película de las momias?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Interpretó al dueño de una tienda de antigüedades.",
+              "correct": false
+            },
+            {
+              "text": "Trabajó como camarógrafo durante toda la filmación.",
+              "correct": false
+            },
+            {
+              "text": "Interpretó al médico que dirigía los experimentos.",
+              "correct": false
+            },
+            {
+              "text": "Trabajó como extra e interpretó a una de las momias.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué género cinematográfico prefieres y por qué?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Generalmente veo películas los sábados.",
+              "correct": false
+            },
+            {
+              "text": "Prefiero las comedias porque me ayudan a relajarme y me hacen reír.",
+              "correct": true
+            },
+            {
+              "text": "En mi ciudad hay varias salas de cine.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermana estudia producción cinematográfica.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Con qué frecuencia vas al cine?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Prefiero ver películas con mis amigos.",
+              "correct": false
+            },
+            {
+              "text": "La última película duró dos horas.",
+              "correct": false
+            },
+            {
+              "text": "El cine queda a cinco minutos de mi casa.",
+              "correct": false
+            },
+            {
+              "text": "Voy al cine una o dos veces al mes, generalmente los fines de semana.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué película recomendarías a un amigo?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi amigo vive cerca de un cine.",
+              "correct": false
+            },
+            {
+              "text": "Le recomendaría El laberinto del fauno porque combina la historia con la fantasía.",
+              "correct": true
+            },
+            {
+              "text": "Suelo recomendar libros a mis compañeros.",
+              "correct": false
+            },
+            {
+              "text": "Las películas nuevas se estrenan los viernes.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Prefieres ver películas en el cine o en casa?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Prefiero verlas en casa porque puedo hacer una pausa cuando quiero.",
+              "correct": true
+            },
+            {
+              "text": "Me interesan los actores mexicanos.",
+              "correct": false
+            },
+            {
+              "text": "Los viernes termino de trabajar temprano.",
+              "correct": false
+            },
+            {
+              "text": "La semana pasada vi dos películas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué actor o actriz admiras?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "En mi ciudad hay varios teatros.",
+              "correct": false
+            },
+            {
+              "text": "Las películas de los años setenta me interesan.",
+              "correct": false
+            },
+            {
+              "text": "Mi género favorito es la comedia.",
+              "correct": false
+            },
+            {
+              "text": "Admiro a Salma Hayek por su trayectoria internacional y sus papeles tan distintos.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué programas de televisión solías ver de niño?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "A veces jugaba al fútbol después de la escuela.",
+              "correct": false
+            },
+            {
+              "text": "En casa teníamos un televisor bastante pequeño.",
+              "correct": false
+            },
+            {
+              "text": "Solía ver dibujos animados y programas de aventuras.",
+              "correct": true
+            },
+            {
+              "text": "De niño me acostaba a las nueve de la noche.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reaccionas cuando alguien habla durante una película?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Generalmente prefiero las películas con subtítulos.",
+              "correct": false
+            },
+            {
+              "text": "Me molesta un poco, sobre todo cuando no puedo escuchar los diálogos.",
+              "correct": true
+            },
+            {
+              "text": "Suelo llevar a mis amigos al cine.",
+              "correct": false
+            },
+            {
+              "text": "La entrada incluye un descuento para estudiantes.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Alguna vez has participado en una obra de teatro o una película?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi vecino trabaja en un teatro.",
+              "correct": false
+            },
+            {
+              "text": "Las obras de teatro suelen empezar a las ocho.",
+              "correct": false
+            },
+            {
+              "text": "Participé en una obra de teatro en la escuela, pero nunca he salido en una película.",
+              "correct": true
+            },
+            {
+              "text": "Me gusta comprar entradas por internet.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué opinas de los héroes de las películas de acción?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "El próximo mes habrá un festival de cine.",
+              "correct": false
+            },
+            {
+              "text": "Los actores entrenan para muchas escenas.",
+              "correct": false
+            },
+            {
+              "text": "Creo que algunos son divertidos, aunque sus aventuras sean poco realistas.",
+              "correct": true
+            },
+            {
+              "text": "Ayer vi una película con mi hermana.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué lugar ocupa el cine en la cultura de un país?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "El cine transmite historias, costumbres e ideas de distintas generaciones.",
+              "correct": true
+            },
+            {
+              "text": "Suelo ver películas que duran menos de dos horas.",
+              "correct": false
+            },
+            {
+              "text": "La entrada al cine cuesta menos los martes.",
+              "correct": false
+            },
+            {
+              "text": "Mi familia vive en una ciudad con tres cines.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Identity and Personal Values",
+      "questions": [
+        {
+          "question": "¿Qué diferencia hay entre Rodolfo Guzmán Huerta y El Santo?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Rodolfo era el director de cine y El Santo era su productor.",
+              "correct": false
+            },
+            {
+              "text": "Rodolfo es el hombre detrás de la máscara y El Santo es su personaje público.",
+              "correct": true
+            },
+            {
+              "text": "Rodolfo era un médico y El Santo era su paciente.",
+              "correct": false
+            },
+            {
+              "text": "Rodolfo era el padre de Juanito y El Santo era su vecino.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué simboliza la máscara plateada para Rodolfo?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Simboliza su interés por convertirse en productor.",
+              "correct": false
+            },
+            {
+              "text": "Simboliza su carrera, sus recuerdos y una parte importante de su identidad.",
+              "correct": true
+            },
+            {
+              "text": "Simboliza exclusivamente el dinero que ganó.",
+              "correct": false
+            },
+            {
+              "text": "Simboliza el deseo de ocultarse de sus antiguos amigos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué sugiere el hecho de que Rodolfo deje su máscara en la mesa?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Sugiere que todavía espera regresar al cuadrilátero.",
+              "correct": false
+            },
+            {
+              "text": "Sugiere que ha aceptado su despedida sin renunciar al valor de sus recuerdos.",
+              "correct": true
+            },
+            {
+              "text": "Sugiere que piensa vender todas sus pertenencias.",
+              "correct": false
+            },
+            {
+              "text": "Sugiere que quiere prohibir que el niño conozca su carrera.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué el conde Baltasar dice que atraviesa una crisis de identidad?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque perdió sus colmillos y cree que también perdió el respeto de los demás.",
+              "correct": true
+            },
+            {
+              "text": "Porque no recuerda el nombre de su personaje.",
+              "correct": false
+            },
+            {
+              "text": "Porque el director le pide que cambie de nacionalidad.",
+              "correct": false
+            },
+            {
+              "text": "Porque no tiene dinero para regresar a Transilvania.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué es lo que realmente teme perder el conde?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Teme perder el autógrafo de El Santo.",
+              "correct": false
+            },
+            {
+              "text": "Teme perder el contrato de alquiler de su castillo.",
+              "correct": false
+            },
+            {
+              "text": "Teme perder su reputación como figura legendaria del terror.",
+              "correct": true
+            },
+            {
+              "text": "Teme perder su colección de guiones antiguos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le aconseja el Dr. Farkas al conde sobre su apariencia?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le explica que necesita hacerse famoso en otro país.",
+              "correct": false
+            },
+            {
+              "text": "Le recomienda que no vuelva a aparecer en público.",
+              "correct": false
+            },
+            {
+              "text": "Le explica que la identidad de una persona no depende exclusivamente de su apariencia.",
+              "correct": true
+            },
+            {
+              "text": "Le dice que debe conservar exactamente el mismo aspecto.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le pregunta Farkas acerca de una sola derrota?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le pregunta por qué no cambia de profesión.",
+              "correct": false
+            },
+            {
+              "text": "Le pregunta por qué permite que una derrota defina cuatrocientos años de existencia.",
+              "correct": true
+            },
+            {
+              "text": "Le pregunta cuánto dinero perdió durante la filmación.",
+              "correct": false
+            },
+            {
+              "text": "Le pregunta quién debería haber ganado la pelea.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué resulta contradictoria la decisión de ponerse colmillos de titanio?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque el productor le había prohibido volver al cine.",
+              "correct": false
+            },
+            {
+              "text": "Porque ya había decidido convertirse en un médico.",
+              "correct": false
+            },
+            {
+              "text": "Porque afirma que su identidad no depende de sus colmillos, pero todavía quiere unos más poderosos.",
+              "correct": true
+            },
+            {
+              "text": "Porque los colmillos le impedirán pronunciar el nombre de El Santo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué intenta demostrar Octavio cuando insiste en que todo tiene una explicación racional?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Intenta demostrar que conoce a la mujer de negro.",
+              "correct": false
+            },
+            {
+              "text": "Intenta demostrar que puede organizar excursiones turísticas.",
+              "correct": false
+            },
+            {
+              "text": "Intenta mantener su imagen de hombre culto y racional.",
+              "correct": true
+            },
+            {
+              "text": "Intenta demostrar que tiene poderes sobrenaturales.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué revela la actitud del padre de Juanito en el cine sobre su imagen de adulto?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Revela que su entusiasmo puede más que su deseo de parecer serio y maduro.",
+              "correct": true
+            },
+            {
+              "text": "Revela que en realidad nunca le interesó la lucha libre.",
+              "correct": false
+            },
+            {
+              "text": "Revela que quiere quedarse solo en la sala.",
+              "correct": false
+            },
+            {
+              "text": "Revela que considera poco importante la película.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué cualidades te parecen más importantes en una persona?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Conozco a muchas personas de diferentes países.",
+              "correct": false
+            },
+            {
+              "text": "Me parecen importantes la honradez, la paciencia y la capacidad de escuchar.",
+              "correct": true
+            },
+            {
+              "text": "Cuando tengo tiempo libre leo novelas.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos viven cerca de la universidad.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Crees que tu profesión define quién eres?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Trabajo en una oficina cerca del centro.",
+              "correct": false
+            },
+            {
+              "text": "Terminé mis estudios hace varios años.",
+              "correct": false
+            },
+            {
+              "text": "Mis compañeros tienen distintos horarios.",
+              "correct": false
+            },
+            {
+              "text": "Creo que mi profesión es parte de mi identidad, pero también lo son mis valores y mis relaciones.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué significa para ti tener una buena reputación?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Hace años cambié de profesión.",
+              "correct": false
+            },
+            {
+              "text": "Con frecuencia leo las noticias del día.",
+              "correct": false
+            },
+            {
+              "text": "Tengo amigos que viven en otras ciudades.",
+              "correct": false
+            },
+            {
+              "text": "Significa que los demás pueden confiar en mí y en mi palabra.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué importancia le das a tu apariencia física?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Me gusta cuidar mi apariencia, pero considero más importante mi manera de tratar a los demás.",
+              "correct": true
+            },
+            {
+              "text": "El espejo de mi casa es bastante grande.",
+              "correct": false
+            },
+            {
+              "text": "Las tiendas cierran a las ocho.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermana suele comprar ropa en el centro.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué valoras más, la fama o el respeto?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "En la televisión aparecen muchas personas famosas.",
+              "correct": false
+            },
+            {
+              "text": "Cada año hay ceremonias de premios.",
+              "correct": false
+            },
+            {
+              "text": "Valoro más el respeto porque no hace falta ser famoso para ganárselo.",
+              "correct": true
+            },
+            {
+              "text": "El actor que más conozco vive en México.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reaccionas cuando cometes un error?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Intento reconocerlo, aprender de él y corregir lo que pueda.",
+              "correct": true
+            },
+            {
+              "text": "En mi oficina hay un reglamento de seguridad.",
+              "correct": false
+            },
+            {
+              "text": "Ayer tuve una reunión bastante larga.",
+              "correct": false
+            },
+            {
+              "text": "Me gusta trabajar con mis amigos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué puedes aprender de una derrota?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Puedo descubrir mis puntos débiles y encontrar maneras de mejorar.",
+              "correct": true
+            },
+            {
+              "text": "Hay derrotas en todos los campeonatos deportivos.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos practican diferentes deportes.",
+              "correct": false
+            },
+            {
+              "text": "El próximo partido comenzará el domingo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Te preocupa mucho lo que los demás piensan de ti?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Suelo compartir fotografías de mis viajes.",
+              "correct": false
+            },
+            {
+              "text": "Mis compañeros trabajan en varias ciudades.",
+              "correct": false
+            },
+            {
+              "text": "Conozco a muchos de mis vecinos.",
+              "correct": false
+            },
+            {
+              "text": "Me interesa su opinión, pero intento tomar mis propias decisiones.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué rasgo de tu personalidad te gustaría desarrollar?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Suelo pasar las tardes con mis hijos.",
+              "correct": false
+            },
+            {
+              "text": "Mi personalidad es distinta de la de mi hermana.",
+              "correct": false
+            },
+            {
+              "text": "De vez en cuando participo en reuniones familiares.",
+              "correct": false
+            },
+            {
+              "text": "Me gustaría tener más paciencia cuando las cosas no salen como esperaba.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué consejo le darías a una persona que no se siente segura de sí misma?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "La inseguridad es un tema frecuente en las novelas.",
+              "correct": false
+            },
+            {
+              "text": "Recientemente leí un libro sobre la historia del cine.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos siempre me llaman los fines de semana.",
+              "correct": false
+            },
+            {
+              "text": "Le diría que reconozca sus cualidades y que no se compare constantemente con los demás.",
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fear and Supernatural Experiences",
+      "questions": [
+        {
+          "question": "¿Qué sensaciones experimenta Cristina cuando Rodolfo se acerca al tocador?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Siente alivio y continúa cepillándose el cabello.",
+              "correct": false
+            },
+            {
+              "text": "Siente calor y empieza a reírse.",
+              "correct": false
+            },
+            {
+              "text": "Siente un frío inexplicable y se queda inmóvil, asustada.",
+              "correct": true
+            },
+            {
+              "text": "Siente hambre y se dirige a la cocina.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué ruido escucha Cristina cuando Rodolfo se sienta al borde de la cama?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Escucha el viento entre las ramas.",
+              "correct": false
+            },
+            {
+              "text": "Escucha el timbre de la puerta.",
+              "correct": false
+            },
+            {
+              "text": "Escucha el crujido del colchón.",
+              "correct": true
+            },
+            {
+              "text": "Escucha el teléfono de la habitación secreta.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué detalle del cartel le hace dudar a Rodolfo de la realidad de Farkas?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Reconoce en el cartel la cara del médico, que desaparece del consultorio.",
+              "correct": true
+            },
+            {
+              "text": "Descubre que el cartel tiene la fecha de la próxima función.",
+              "correct": false
+            },
+            {
+              "text": "Reconoce en el cartel el nombre de un antiguo compañero de escuela.",
+              "correct": false
+            },
+            {
+              "text": "Nota que habían cambiado el color de la máscara de El Santo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué resulta sorprendente que Rodolfo vea a María de los Ángeles en el pasillo?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque vivía en una ciudad extranjera.",
+              "correct": false
+            },
+            {
+              "text": "Porque era su primera esposa y había muerto tres años antes.",
+              "correct": true
+            },
+            {
+              "text": "Porque nunca había visitado aquella casa.",
+              "correct": false
+            },
+            {
+              "text": "Porque ella había salido al cine unos minutos antes.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué misterio aparece en la fotografía de los extras de la película?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Habían contratado a siete extras, pero solamente aparecen seis.",
+              "correct": false
+            },
+            {
+              "text": "La fotografía fue tomada en una ciudad que ninguno conocía.",
+              "correct": false
+            },
+            {
+              "text": "Habían contratado a seis extras, pero en la fotografía aparecen siete momias.",
+              "correct": true
+            },
+            {
+              "text": "En la fotografía aparece una máscara que había desaparecido del cine.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué figura misteriosa distingue Ernesto en el fondo de esa fotografía?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Distingue a un niño con un periódico.",
+              "correct": false
+            },
+            {
+              "text": "Distingue a un luchador sin máscara.",
+              "correct": false
+            },
+            {
+              "text": "Distingue a un médico que sostiene una libreta.",
+              "correct": false
+            },
+            {
+              "text": "Distingue a una mujer vestida de negro que parece llevar algo entre las manos.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo intenta explicar Octavio la sombra del Callejón del Beso?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Asegura que se trata de una fotografía.",
+              "correct": false
+            },
+            {
+              "text": "Asegura que se trata de un actor de la película.",
+              "correct": false
+            },
+            {
+              "text": "Asegura que seguramente se trata del viento.",
+              "correct": true
+            },
+            {
+              "text": "Asegura que se trata de un fenómeno acústico.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo intenta explicar Octavio los sonidos de los túneles?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Dice que se trata de una escena grabada para una película.",
+              "correct": false
+            },
+            {
+              "text": "Dice que se trata de un grupo de turistas cantando en la calle.",
+              "correct": false
+            },
+            {
+              "text": "Dice que se trata de las campanas de una iglesia.",
+              "correct": false
+            },
+            {
+              "text": "Dice que se trata de un fenómeno acústico, porque los túneles amplifican los sonidos.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué se vuelve difícil explicar la voz que llama a Octavio?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque la voz canta una canción que todos conocen.",
+              "correct": false
+            },
+            {
+              "text": "Porque la voz pronuncia su nombre y después lo llama licenciado.",
+              "correct": true
+            },
+            {
+              "text": "Porque la voz viene acompañada de música.",
+              "correct": false
+            },
+            {
+              "text": "Porque la voz habla en un idioma desconocido.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué descubrimiento sorprende a todos al final de la excursión?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Descubren que la caja está llena de boletos de cine.",
+              "correct": false
+            },
+            {
+              "text": "Descubren que la caja lleva una fotografía de Juanito.",
+              "correct": false
+            },
+            {
+              "text": "Descubren que la mujer lleva una máscara plateada.",
+              "correct": false
+            },
+            {
+              "text": "Descubren que la caja dejada por la mujer lleva escrito el nombre de Octavio.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué tipo de situaciones te producen miedo?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi película favorita es una comedia.",
+              "correct": false
+            },
+            {
+              "text": "Me dan miedo los ruidos inesperados cuando estoy solo en un lugar desconocido.",
+              "correct": true
+            },
+            {
+              "text": "Hace años visité una casa abandonada.",
+              "correct": false
+            },
+            {
+              "text": "Vivo cerca de una avenida muy transitada.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Te gusta escuchar historias de fantasmas?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Sí, me gusta escuchar historias misteriosas, aunque después me cueste dormir.",
+              "correct": true
+            },
+            {
+              "text": "Las casas antiguas suelen tener ventanas pequeñas.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermana me contó una historia la semana pasada.",
+              "correct": false
+            },
+            {
+              "text": "Las historias de fantasmas aparecen en muchas culturas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué harías si vieras una sombra extraña por la noche?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Suelo caminar por el parque durante el día.",
+              "correct": false
+            },
+            {
+              "text": "Anoche regresé a casa bastante tarde.",
+              "correct": false
+            },
+            {
+              "text": "Las sombras cambian de forma cuando cambia la luz.",
+              "correct": false
+            },
+            {
+              "text": "Intentaría averiguar de dónde viene antes de imaginar lo peor.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Crees que todos los fenómenos extraños tienen una explicación?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi amigo estudia ciencias en la universidad.",
+              "correct": false
+            },
+            {
+              "text": "Creo que muchos tienen una explicación, aunque no siempre la conozcamos.",
+              "correct": true
+            },
+            {
+              "text": "Hace poco visité un museo de historia.",
+              "correct": false
+            },
+            {
+              "text": "Leo noticias sobre fenómenos naturales.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reaccionas cuando te asustas durante una película?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "A veces cierro los ojos o me río para disimular el susto.",
+              "correct": true
+            },
+            {
+              "text": "Las películas de terror suelen tener música inquietante.",
+              "correct": false
+            },
+            {
+              "text": "Generalmente compro las entradas por internet.",
+              "correct": false
+            },
+            {
+              "text": "Ayer vi una película de aventuras.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Has escuchado alguna leyenda que te haya impresionado?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mis abuelos vivían en un pueblo pequeño.",
+              "correct": false
+            },
+            {
+              "text": "El mes pasado compré un libro de historia.",
+              "correct": false
+            },
+            {
+              "text": "Sí, de niño escuché varias historias sobre casas supuestamente encantadas.",
+              "correct": true
+            },
+            {
+              "text": "Muchas ciudades conservan edificios coloniales.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Eras supersticioso cuando eras niño?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "De niño jugaba con mis primos todos los días.",
+              "correct": false
+            },
+            {
+              "text": "Antes me acostaba más temprano.",
+              "correct": false
+            },
+            {
+              "text": "Mi familia tenía varias costumbres.",
+              "correct": false
+            },
+            {
+              "text": "Era un poco supersticioso, pero con el tiempo dejé de creer en muchas de esas cosas.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Te atreverías a participar en una excursión nocturna como la de Guanajuato?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Sí, siempre que fuera con un guía y un grupo de personas.",
+              "correct": true
+            },
+            {
+              "text": "Mi vecino trabaja como guía turístico.",
+              "correct": false
+            },
+            {
+              "text": "La excursión comienza a medianoche.",
+              "correct": false
+            },
+            {
+              "text": "Guanajuato tiene muchos callejones estrechos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué diferencia ves entre el miedo y la curiosidad?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "El miedo puede llevarnos a evitar algo, mientras que la curiosidad nos anima a investigarlo.",
+              "correct": true
+            },
+            {
+              "text": "El miedo y la curiosidad aparecen en muchas historias.",
+              "correct": false
+            },
+            {
+              "text": "He leído varios cuentos de misterio.",
+              "correct": false
+            },
+            {
+              "text": "En los museos hay objetos muy interesantes.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué haces para tranquilizarte cuando algo te inquieta?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "En mi oficina hay ventanas grandes.",
+              "correct": false
+            },
+            {
+              "text": "Respiro despacio, trato de mantener la calma y busco una explicación.",
+              "correct": true
+            },
+            {
+              "text": "Algunos días tengo muchas cosas que hacer.",
+              "correct": false
+            },
+            {
+              "text": "Me gustaría visitar un lugar tranquilo.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Travel, Legends and Traditions",
+      "questions": [
+        {
+          "question": "¿En qué ciudad se desarrolla la excursión de medianoche?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se desarrolla en Puebla.",
+              "correct": false
+            },
+            {
+              "text": "Se desarrolla en Uruapán, Michoacán.",
+              "correct": false
+            },
+            {
+              "text": "Se desarrolla en la Ciudad de México.",
+              "correct": false
+            },
+            {
+              "text": "Se desarrolla en Guanajuato, una ciudad conocida por sus leyendas y su historia.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Quién dirige la excursión nocturna?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Lucía es la encargada de la excursión.",
+              "correct": false
+            },
+            {
+              "text": "Don Evaristo es el guía que conduce a los tres viajeros.",
+              "correct": true
+            },
+            {
+              "text": "Ernesto es el guía contratado para la noche.",
+              "correct": false
+            },
+            {
+              "text": "El licenciado Octavio dirige al grupo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué se llama Callejón del Beso la primera parada?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque los turistas compraban máscaras allí.",
+              "correct": false
+            },
+            {
+              "text": "Porque una condesa dejó una caja en uno de los balcones.",
+              "correct": false
+            },
+            {
+              "text": "El nombre alude a la leyenda de Ana y Carlos, que se besaban desde balcones cercanos.",
+              "correct": true
+            },
+            {
+              "text": "Porque es el lugar donde se celebraba un concurso de baile.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué alquiló Carlos una habitación frente a la casa de Ana?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque necesitaba un lugar para guardar fotografías.",
+              "correct": false
+            },
+            {
+              "text": "Porque el guía de la ciudad le había recomendado aquella calle.",
+              "correct": false
+            },
+            {
+              "text": "Porque quería abrir una tienda de antigüedades.",
+              "correct": false
+            },
+            {
+              "text": "Porque el padre de Ana se oponía a su relación y Carlos quería verla.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿De qué trata la leyenda del Callejón de la Condesa?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Trata de dos estudiantes que encontraron una momia.",
+              "correct": false
+            },
+            {
+              "text": "Trata de una mujer de la nobleza que vivió una historia de celos, humillación y soledad.",
+              "correct": true
+            },
+            {
+              "text": "Trata de un médico que se mudó a México después de perder a sus pacientes.",
+              "correct": false
+            },
+            {
+              "text": "Trata de un luchador que perdió su máscara.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Para qué se construyeron originalmente algunos túneles de Guanajuato?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se construyeron para conectar los museos de la ciudad.",
+              "correct": false
+            },
+            {
+              "text": "Se construyeron para guardar las momias del panteón.",
+              "correct": false
+            },
+            {
+              "text": "Se construyeron para controlar las inundaciones.",
+              "correct": true
+            },
+            {
+              "text": "Se construyeron para organizar espectáculos de lucha libre.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Para qué se utilizaron después esos túneles?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se utilizaron como viviendas para los mineros.",
+              "correct": false
+            },
+            {
+              "text": "Se utilizaron para el tránsito de vehículos.",
+              "correct": true
+            },
+            {
+              "text": "Se utilizaron exclusivamente como museos subterráneos.",
+              "correct": false
+            },
+            {
+              "text": "Se utilizaron como salas de concierto.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿De dónde proceden muchas de las famosas momias de Guanajuato?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Proceden del histórico Panteón de Santa Paula.",
+              "correct": true
+            },
+            {
+              "text": "Proceden de las criptas de un castillo en Transilvania.",
+              "correct": false
+            },
+            {
+              "text": "Proceden de un estudio cinematográfico de la capital.",
+              "correct": false
+            },
+            {
+              "text": "Proceden de las bodegas de una tienda de antigüedades.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué favoreció la conservación natural de algunos cuerpos?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Los cambios de temperatura dentro de un museo moderno.",
+              "correct": false
+            },
+            {
+              "text": "El traslado de los cuerpos a los túneles de la ciudad.",
+              "correct": false
+            },
+            {
+              "text": "Las condiciones de las tumbas contribuyeron a su conservación.",
+              "correct": true
+            },
+            {
+              "text": "Los maquillajes que usaron los actores durante la película.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué propone el hombre de la tienda de antigüedades para conocer otro Guanajuato?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Propone que los viajeros se reúnan con él a medianoche.",
+              "correct": true
+            },
+            {
+              "text": "Propone que compren varios carteles y vuelvan al hotel.",
+              "correct": false
+            },
+            {
+              "text": "Propone que pasen la mañana en un estudio cinematográfico.",
+              "correct": false
+            },
+            {
+              "text": "Propone que se reúnan con el productor de una película.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué lugar de México te gustaría visitar y por qué?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "He viajado a México varias veces.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermano conoce muchas ciudades mexicanas.",
+              "correct": false
+            },
+            {
+              "text": "Me gustaría visitar Guanajuato para conocer sus calles, su historia y sus tradiciones.",
+              "correct": true
+            },
+            {
+              "text": "Los vuelos a México salen por la mañana.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué sueles hacer cuando visitas una ciudad desconocida?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Viajar a otra ciudad puede ser caro.",
+              "correct": false
+            },
+            {
+              "text": "La última vez visité una ciudad costera.",
+              "correct": false
+            },
+            {
+              "text": "Me gusta caminar por el centro y descubrir lugares históricos.",
+              "correct": true
+            },
+            {
+              "text": "Mi hotel suele estar cerca de una estación.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Prefieres viajar con un guía o por tu cuenta?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Los guías turísticos conocen muchas historias.",
+              "correct": false
+            },
+            {
+              "text": "Las estaciones de tren están en el centro.",
+              "correct": false
+            },
+            {
+              "text": "Suelo comprar los boletos con anticipación.",
+              "correct": false
+            },
+            {
+              "text": "Prefiero viajar por mi cuenta, aunque disfruto las visitas guiadas cuando conozco poco el lugar.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Te interesa conocer las leyendas de los lugares que visitas?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "El año pasado leí una guía turística.",
+              "correct": false
+            },
+            {
+              "text": "Sí, porque las leyendas me ayudan a entender su cultura y su historia.",
+              "correct": true
+            },
+            {
+              "text": "Los visitantes llegan de muchos países.",
+              "correct": false
+            },
+            {
+              "text": "Las excursiones nocturnas empiezan tarde.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué tradición de tu comunidad le explicarías a un visitante?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi barrio se encuentra cerca del centro.",
+              "correct": false
+            },
+            {
+              "text": "Le explicaría cómo celebramos las fiestas de nuestro barrio cada año.",
+              "correct": true
+            },
+            {
+              "text": "El visitante llegó el martes pasado.",
+              "correct": false
+            },
+            {
+              "text": "En mi comunidad hay varias escuelas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué recuerdo sueles comprar cuando viajas?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Las tiendas cierran temprano los domingos.",
+              "correct": false
+            },
+            {
+              "text": "Tengo un mapa de la ciudad en mi mochila.",
+              "correct": false
+            },
+            {
+              "text": "Suelo viajar con una maleta pequeña.",
+              "correct": false
+            },
+            {
+              "text": "Suelo comprar una artesanía pequeña que represente el lugar que visité.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué haces antes de viajar a otro país?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Investigo las costumbres, preparo mis documentos y busco lugares interesantes.",
+              "correct": true
+            },
+            {
+              "text": "Mis amigos viven en varios países.",
+              "correct": false
+            },
+            {
+              "text": "Los aviones suelen llegar a tiempo.",
+              "correct": false
+            },
+            {
+              "text": "Viajar al extranjero me resulta interesante.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué ventajas tiene recorrer una ciudad a pie?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Se pueden observar detalles que muchas veces pasan desapercibidos desde un vehículo.",
+              "correct": true
+            },
+            {
+              "text": "El mapa indica la distancia entre dos plazas.",
+              "correct": false
+            },
+            {
+              "text": "La ciudad tiene un centro histórico muy antiguo.",
+              "correct": false
+            },
+            {
+              "text": "Los autobuses pasan cada quince minutos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Has visitado algún cementerio o monumento histórico por interés cultural?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi profesor estudió historia en la universidad.",
+              "correct": false
+            },
+            {
+              "text": "Los cementerios antiguos tienen distintos estilos arquitectónicos.",
+              "correct": false
+            },
+            {
+              "text": "El monumento fue inaugurado hace muchos años.",
+              "correct": false
+            },
+            {
+              "text": "He visitado algunos monumentos históricos para aprender sobre la vida de otras generaciones.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué es importante conservar las tradiciones locales?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Porque transmiten la memoria y la identidad cultural de una comunidad.",
+              "correct": true
+            },
+            {
+              "text": "Hay muchas tradiciones que desconozco.",
+              "correct": false
+            },
+            {
+              "text": "Mi familia visita a mis abuelos los domingos.",
+              "correct": false
+            },
+            {
+              "text": "Las fiestas locales suelen celebrarse en verano.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Feelings, Relationships and Opinions",
+      "questions": [
+        {
+          "question": "¿Cómo describe Rodolfo la tristeza que siente al hablar con el Dr. Farkas?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Dice que la tristeza ya estaba allí, incluso antes de entrar en la habitación de Cristina.",
+              "correct": true
+            },
+            {
+              "text": "Dice que empezó cuando perdió todas sus fotografías.",
+              "correct": false
+            },
+            {
+              "text": "Dice que la sintió por primera vez después de hablar con el médico.",
+              "correct": false
+            },
+            {
+              "text": "Dice que desapareció cuando encontró la habitación secreta.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué se queda Rodolfo junto a la puerta mientras Cristina juega con el niño?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque busca un objeto que ha perdido en la sala.",
+              "correct": false
+            },
+            {
+              "text": "Porque se siente distante de ellos y una tristeza inexplicable le impide acercarse.",
+              "correct": true
+            },
+            {
+              "text": "Porque quiere preparar una sorpresa para Cristina.",
+              "correct": false
+            },
+            {
+              "text": "Porque espera a que el niño termine de leer el periódico.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo cambia la reacción de Cristina cuando encuentra la máscara al final?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Al principio siente alegría, pero después se enoja con el niño.",
+              "correct": false
+            },
+            {
+              "text": "Primero la reconoce y luego decide que es un objeto sin importancia.",
+              "correct": false
+            },
+            {
+              "text": "Pasa del entusiasmo por la carrera de Rodolfo a la indiferencia.",
+              "correct": false
+            },
+            {
+              "text": "La cercanía que antes le causaba miedo ahora le despierta ternura y recuerdos.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué relación tenía María de los Ángeles con Rodolfo?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Había sido la doctora que lo atendió durante su carrera.",
+              "correct": false
+            },
+            {
+              "text": "Había sido su compañera de trabajo en el cine.",
+              "correct": false
+            },
+            {
+              "text": "Había sido la vecina que vivía frente a su casa.",
+              "correct": false
+            },
+            {
+              "text": "Había sido su primera esposa y al final lo acompaña en su despedida.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo se siente Juanito cuando los espectadores protestan por los gritos de su padre?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se siente decepcionado por el argumento de la película.",
+              "correct": false
+            },
+            {
+              "text": "Se siente orgulloso de los gritos de su padre.",
+              "correct": false
+            },
+            {
+              "text": "Está muerto de vergüenza por el comportamiento de su padre.",
+              "correct": true
+            },
+            {
+              "text": "Se siente enojado porque prefiere ver otra película.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué resulta graciosa la última respuesta de Juanito a su madre?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque Juanito confunde al actor con un médico.",
+              "correct": false
+            },
+            {
+              "text": "Porque describe lo sucedido en el cine como si su padre hubiera estado en una lucha libre.",
+              "correct": true
+            },
+            {
+              "text": "Porque Juanito le dice a su madre que se quedó dormido.",
+              "correct": false
+            },
+            {
+              "text": "Porque Juanito cree que ha visto una película europea.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué nueva posibilidad de amistad le plantea Farkas al conde?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le sugiere que puede construir relaciones basadas en algo más profundo que el miedo.",
+              "correct": true
+            },
+            {
+              "text": "Le sugiere que haga amigos intimidando a quienes lo conocen.",
+              "correct": false
+            },
+            {
+              "text": "Le sugiere que solamente se relacione con los actores de terror.",
+              "correct": false
+            },
+            {
+              "text": "Le sugiere que se marche a vivir solo en un castillo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué decisión toma el conde respecto a El Santo al terminar la consulta?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Decide no volver a mencionar su nombre.",
+              "correct": false
+            },
+            {
+              "text": "Decide denunciarlo ante el director y abandonar el cine.",
+              "correct": false
+            },
+            {
+              "text": "Decide exigir otra pelea contra El Santo.",
+              "correct": false
+            },
+            {
+              "text": "Decide hacerse su amigo y luchar a su lado contra las momias.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo demuestra Octavio su miedo en el Callejón del Beso, a pesar de negar que tenga miedo?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Corre hacia su hotel sin esperar a los demás.",
+              "correct": false
+            },
+            {
+              "text": "Le pide a Lucía que tome una fotografía de la sombra.",
+              "correct": false
+            },
+            {
+              "text": "Se agarra del brazo de Ernesto mientras asegura que todo se debe al viento.",
+              "correct": true
+            },
+            {
+              "text": "Se pone a contar chistes y se aleja solo por el callejón.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reacciona Lucía cuando Octavio intenta explicar la voz de los túneles?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se burla de su explicación y le pregunta si la voz también sabe que es licenciado.",
+              "correct": true
+            },
+            {
+              "text": "Le recomienda que cante para comprobar el eco.",
+              "correct": false
+            },
+            {
+              "text": "Le da la razón sin hacer ningún comentario.",
+              "correct": false
+            },
+            {
+              "text": "Le pide que vuelva a la tienda de antigüedades.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te ayuda a sentirte mejor cuando estás triste?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "La tristeza aparece en muchas novelas.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos viven en diferentes ciudades.",
+              "correct": false
+            },
+            {
+              "text": "La semana pasada estuve un poco triste.",
+              "correct": false
+            },
+            {
+              "text": "Me ayuda hablar con una persona de confianza y salir a caminar.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo demuestras cariño a las personas que quieres?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Conozco a mis amigos desde hace varios años.",
+              "correct": false
+            },
+            {
+              "text": "Mis familiares tienen distintos horarios.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermano acaba de comprar una casa.",
+              "correct": false
+            },
+            {
+              "text": "Les dedico tiempo, las escucho y trato de ayudarlas cuando lo necesitan.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué haces cuando un familiar tiene una opinión diferente de la tuya?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Las opiniones de mis hermanos son diferentes.",
+              "correct": false
+            },
+            {
+              "text": "En mi familia hay personas de distintas generaciones.",
+              "correct": false
+            },
+            {
+              "text": "Escucho sus razones y procuro expresar las mías con respeto.",
+              "correct": true
+            },
+            {
+              "text": "Ayer tuvimos una reunión familiar.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué características consideras esenciales en una amistad?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Este año he conocido a mucha gente.",
+              "correct": false
+            },
+            {
+              "text": "Considero esenciales la confianza, el respeto y la sinceridad.",
+              "correct": true
+            },
+            {
+              "text": "Mi mejor amigo vive cerca de mi casa.",
+              "correct": false
+            },
+            {
+              "text": "Suelo reunirme con mis amigos los sábados.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reaccionas cuando haces el ridículo en público?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "No me gusta llegar tarde al trabajo.",
+              "correct": false
+            },
+            {
+              "text": "Normalmente me río de mí mismo y trato de no darle demasiada importancia.",
+              "correct": true
+            },
+            {
+              "text": "El otro día todos contaron chistes.",
+              "correct": false
+            },
+            {
+              "text": "Las comedias pueden tener escenas muy graciosas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué haces cuando alguien necesita desahogarse?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Tengo amigos que hablan mucho.",
+              "correct": false
+            },
+            {
+              "text": "Lo escucho sin interrumpirlo y le pregunto si quiere que le dé algún consejo.",
+              "correct": true
+            },
+            {
+              "text": "Ayer recibí una llamada telefónica.",
+              "correct": false
+            },
+            {
+              "text": "Mi vecina trabaja en un hospital.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Crees que es fácil aceptar los cambios en la vida?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "No siempre me resulta fácil, pero los cambios también pueden ofrecer nuevas oportunidades.",
+              "correct": true
+            },
+            {
+              "text": "Cuando era niño vivía en otra ciudad.",
+              "correct": false
+            },
+            {
+              "text": "La vida de mis padres ha cambiado bastante.",
+              "correct": false
+            },
+            {
+              "text": "El año pasado pude viajar a México.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te gustaría que tus amigos recordaran de ti?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Guardamos fotografías de nuestras vacaciones.",
+              "correct": false
+            },
+            {
+              "text": "Hace muchos años conocí a mis compañeros.",
+              "correct": false
+            },
+            {
+              "text": "Me gustaría que recordaran mi sentido del humor y mi disposición para ayudarlos.",
+              "correct": true
+            },
+            {
+              "text": "Mis amigos tienen distintas profesiones.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué papel tiene la comunicación en las relaciones personales?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Muchas personas se comunican por internet.",
+              "correct": false
+            },
+            {
+              "text": "El correo electrónico llegó esta mañana.",
+              "correct": false
+            },
+            {
+              "text": "La comunicación nos permite expresar sentimientos y resolver malentendidos.",
+              "correct": true
+            },
+            {
+              "text": "En casa tenemos varios teléfonos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué opinas de las personas que nunca quieren admitir que tienen miedo?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Creo que no deberían avergonzarse, porque sentir miedo forma parte de la experiencia humana.",
+              "correct": true
+            },
+            {
+              "text": "La semana pasada vi una película de terror.",
+              "correct": false
+            },
+            {
+              "text": "El miedo aparece en muchas películas.",
+              "correct": false
+            },
+            {
+              "text": "Algunas personas viven en ciudades muy grandes.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script src="/shared/conversational-listening-collection.js"></script>
+</body>
+</html>
