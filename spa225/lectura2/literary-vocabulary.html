@@ -143,7 +143,7 @@
       let current = null;
       let loading = false;
 
-      function select(id) {
+      function select(id, moveFocus = true) {
         if (loading || current === id) return;
         const practice = practices.find(item => item.id === id);
         if (!practice) return;
@@ -160,7 +160,7 @@
           returnControl.hidden = false;
           choices.find(button => button.dataset.practice === id).setAttribute("aria-current","true");
           const heading = app.querySelector("h1");
-          if (heading) {
+          if (heading && moveFocus) {
             heading.setAttribute("tabindex","-1");
             heading.focus({preventScroll:true});
             heading.scrollIntoView({block:"nearest",behavior:"instant"});
@@ -205,6 +205,8 @@
           active.scrollIntoView({block:"center",behavior:"instant"});
         }
       });
+      // Open the first practice immediately without moving the parent page.
+      select(practices[0].id, false);
     })();
   </script>
 </body>
