@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listening Quiz 1 — Player</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #163a63; background: #fff; }
+    .player { max-width: 600px; margin: 0 auto; padding: 10px 12px; border: 1px solid #dce4eb; border-left: 3px solid #d7a54a; border-radius: 8px; background: #f9fbfd; }
+    .line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+    .heading[data-embedded="true"] { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .heading { font-size: 16px; font-weight: 650; margin: 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    button, select { font: inherit; font-size: 14px; min-height: 38px; padding: 7px 10px; border: 1px solid #b3c3d4; border-radius: 6px; color: #163a63; background: #fff; cursor: pointer; }
+    button.primary { background: #163a63; border-color: #163a63; color: white; }
+    button:disabled { opacity: .5; cursor: default; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #d7a54a; outline-offset: 2px; }
+    #status { font-size: 13px; margin: 8px 0 0; min-height: 1.3em; }
+    #picker { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    #picker[hidden] { display: none; }
+    @media (max-width: 380px) { body { padding: 6px; } .player { padding: 8px; } .buttons { gap: 4px; } button { padding: 7px 8px; } }
+  </style>
+</head>
+<body>
+  <main class="player" aria-labelledby="heading">
+    <div id="picker" hidden>
+      <label for="question">Audio:</label>
+      <select id="question">
+        <option value="1">Question 1</option>
+        <option value="2">Question 2</option>
+        <option value="3">Question 3</option>
+        <option value="4">Question 4</option>
+        <option value="5">Question 5</option>
+        <option value="6">Question 6</option>
+        <option value="7">Question 7</option>
+        <option value="8">Question 8</option>
+        <option value="9">Question 9</option>
+        <option value="10">Question 10</option>
+        <option value="11">Question 11</option>
+        <option value="12">Question 12</option>
+        <option value="13">Question 13</option>
+        <option value="14">Question 14</option>
+        <option value="15">Question 15</option>
+        <option value="16">Question 16</option>
+        <option value="17">Question 17</option>
+        <option value="18">Question 18</option>
+        <option value="19">Question 19</option>
+        <option value="20">Question 20</option>
+        <option value="21">Extended listening</option>
+      </select>
+    </div>
+    <div class="line">
+      <h1 id="heading" class="heading">Question 1</h1>
+      <div class="buttons">
+        <button class="primary" id="play" type="button">▶ Play</button>
+        <button id="pause" type="button" disabled>Pause</button>
+        <button id="replay" type="button">↻ Replay</button>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+    </div>
+    <p id="status" role="status" aria-live="polite">Press Play to listen.</p>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      // Audio content only; no answers or grading. Q1–20 are spoken questions.
+      // q=21 selects the continuous listening passage for questions 21–25.
+      const questions = [
+        "¿Qué pretendía aparentar Madame Jacqueline con su nombre francés?",
+        "¿Por qué podían resultar ofensivos los grabados de José para algunos hombres poderosos?",
+        "¿Qué revela la familiaridad con la que Jacinta conversa con José en su taller?",
+        "¿Cómo representó el joven José la codicia del político en uno de sus primeros dibujos?",
+        "¿Qué le aconsejó a Jacinta uno de sus compañeros de viaje?",
+        "¿Qué buscaba José cuando entró por primera vez en la sombrerería donde trabajaba Jacinta?",
+        "¿Por qué le convenía a Jacinta tener un nombre francés, según su elegante clienta?",
+        "¿Quién incorporó la figura de la Garbancera a un mural?",
+        "¿Qué fue lo primero que hizo la muchacha después de caerse en el museo?",
+        "¿Qué quería encontrar la esposa del hombre que deseaba verlo todo en el museo?",
+        "¿A qué te dedicabas antes de venir a vivir a esta ciudad?",
+        "¿Qué fue lo que más te llamó la atención cuando visitaste el museo?",
+        "¿Con quién solías reunirte después del trabajo?",
+        "¿Por qué dejaste de comprar en aquella tienda?",
+        "¿Qué te pusiste para asistir a la recepción de anoche?",
+        "¿De qué te acordaste cuando viste aquella fotografía?",
+        "¿Cuánto tiempo hace que vives en esta ciudad?",
+        "¿Con qué soñabas cuando estudiabas en la universidad?",
+        "¿Qué extrañaban tus padres cuando vivían lejos de su país?",
+        "¿Qué pensabas de las apariencias sociales cuando eras adolescente?"
+];
+      const passage = [
+        "Cuando Teresa era niña, su abuela confeccionaba sombreros para las señoras más elegantes de la ciudad.",
+        "Aunque trabajaba muchas horas, nunca ganaba lo suficiente para comprarse uno de aquellos sombreros.",
+        "Años después, Teresa encontró en una caja una fotografía de su abuela.",
+        "En ella llevaba un sombrero de plumas que había hecho con materiales que sobraban en el taller.",
+        "Teresa decidió llevar la fotografía a una exposición sobre la moda de aquella época.",
+        "Al principio, el encargado del museo se interesó más por el sombrero que por la mujer retratada.",
+        "Entonces Teresa le contó la historia de su abuela.",
+        "Al final, el encargado colocó junto a la fotografía una pequeña descripción de su vida y de su trabajo.",
+        "Teresa sonrió: por fin alguien se fijaba en la persona y no solamente en su sombrero."
+];
+      const RATE = 0.75;
+      const params = new URLSearchParams(location.search);
+      const raw = params.get('q');
+      const embedded = raw !== null && /^(?:[1-9]|1[0-9]|2[01])$/.test(raw);
+      let index = embedded ? Number(raw)-1 : 0;
+      let current = null, mode = 'idle', serial = 0;
+      const byId = id => document.getElementById(id);
+      const play=byId('play'), pause=byId('pause'), replay=byId('replay'), stop=byId('stop');
+      const status=byId('status'), heading=byId('heading'), picker=byId('question');
+      const supported='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+      const synth=supported ? window.speechSynthesis : null;
+      const label=()=>index===20 ? 'passage' : 'question';
+      const ready=()=> 'Press Play to listen.';
+      function setMode(next,message) {
+        mode=next;
+        play.disabled=!supported || next!=='idle';
+        replay.disabled=!supported;
+        pause.disabled=!supported || next==='idle';
+        pause.textContent=next==='paused'?'Resume':'Pause';
+        stop.disabled=!supported || next==='idle';
+        if(message) status.textContent=message;
+      }
+      function voice() {
+        const spanish=synth.getVoices().filter(v=>/^es(?:[-_]|$)/i.test(v.lang));
+        const mexico=spanish.filter(v=>/^es[-_]MX$/i.test(v.lang));
+        const pool=mexico.length ? mexico : spanish;
+        return pool.find(v=>/natural|neural/i.test(v.name)) || pool.find(v=>v.default) || pool[0] || null;
+      }
+      function cancel() {
+        serial++;
+        current=null;
+        if(supported){ synth.cancel(); if(synth.paused) synth.resume(); }
+      }
+      function start() {
+        if(!supported) return;
+        cancel();
+        const token=serial, chosen=voice();
+        const parts=index===20 ? passage : [questions[index]];
+        let part=0;
+        function next() {
+          if(token!==serial) return;
+          if(part===parts.length) {
+            current=null;
+            setMode('idle','Finished. You may replay the '+label()+'.');
+            return;
+          }
+          const u=new SpeechSynthesisUtterance(parts[part++]);
+          u.lang=chosen ? chosen.lang : 'es-MX';
+          if(chosen) u.voice=chosen;
+          u.rate=RATE; u.pitch=1; u.volume=1;
+          current=u;
+          u.onstart=()=>{ if(token===serial && mode!=='paused') setMode('playing','Playing…'); };
+          u.onend=()=>{ if(token===serial){ current=null; next(); } };
+          u.onerror=()=>{ if(token===serial){ cancel(); setMode('idle','Audio could not play. Try again or use Edge or Chrome.'); } };
+          try { synth.speak(u); }
+          catch (_) { cancel(); setMode('idle','Audio could not play. Please try again.'); }
+        }
+        setMode('playing','Starting audio…');
+        next();
+      }
+      play.addEventListener('click',start);
+      replay.addEventListener('click',start);
+      pause.addEventListener('click',()=>{
+        if(!current || !supported) return;
+        if(mode==='paused'){ synth.resume(); setMode('playing','Playing…'); }
+        else if(mode==='playing'){ synth.pause(); setMode('paused','Paused.'); }
+      });
+      stop.addEventListener('click',()=>{ cancel(); setMode('idle','Stopped.'); });
+      function updateHeading(){
+        heading.textContent=index===20?'Extended listening':'Question '+(index+1);
+      }
+      byId('picker').hidden=embedded;
+      heading.dataset.embedded=String(embedded);
+      picker.value=String(index+1);
+      picker.addEventListener('change',event=>{
+        cancel(); index=Number(event.target.value)-1;
+        updateHeading();
+        setMode('idle',ready());
+      });
+      updateHeading();
+      setMode('idle',supported?ready():'Speech synthesis is unavailable in this browser. Try Edge or Chrome.');
+      if(supported) synth.getVoices();
+      window.addEventListener('pagehide',cancel);
+    })();
+  </script>
+</body>
+</html>
