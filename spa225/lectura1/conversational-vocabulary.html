@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversational Vocabulary — La dama del sombrero de plumas</title>
+  <link rel="stylesheet" href="/shared/flashcards.css">
+  <style>
+    #flashcards-app.has-collection-emblem header { position: relative; padding-right: 140px; min-height: 116px; }
+    .collection-emblem { position: absolute; width: 108px; height: 108px; object-fit: contain; top: 50%; right: 17px; transform: translateY(-50%); }
+    .deck-navigation { background: #fffdf8; border: 1px solid var(--border); border-radius: 5px; padding: 10px 12px; margin-bottom: 15px; }
+    .deck-label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+    #deckSelect { display: block; min-width: 0; width: 100%; min-height: 42px; background: #fff; font-weight: 600; }
+    .deck-buttons { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 7px; }
+    .deck-buttons button { font-size: 13px; padding: 7px 10px; min-width: 0; }
+    .deck-position { color: var(--muted-gold); font-size: 12px; text-align: center; }
+    .flashcard { min-height: 215px; }
+    .word { font-size: clamp(20px, 3.6vw, 29px); line-height: 1.35; }
+    .language { letter-spacing: 1.4px; }
+    @media (max-width: 600px) {
+      #flashcards-app.has-collection-emblem header { padding: 14px 107px 14px 14px; min-height: 98px; }
+      .collection-emblem { width: 90px; height: 90px; right: 10px; }
+      .deck-buttons button { font-size: 12px; padding: 7px 8px; }
+      .deck-navigation { padding: 9px; }
+      .flashcard { min-height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="flashcards-app"></div>
+  <noscript>This activity requires JavaScript.</noscript>
+  <script>
+    window.conversationalCollectionConfig = {
+  "title": "Conversational Vocabulary",
+  "decks": [
+    {
+      "id": "describing-people-and-expressing-opinions",
+      "title": "Describing People and Expressing Opinions",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿A qué se dedica José Guadalupe Posada?",
+          "en": "Se dedica a crear grabados y caricaturas.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo es Madame Jacqueline?",
+          "en": "Es una mujer elegante, inteligente y ambiciosa.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué clase de sombreros prefiere Jacinta?",
+          "en": "Prefiere los sombreros grandes con plumas.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué representa la Calavera Garbancera?",
+          "en": "Representa a las personas que desprecian sus propios orígenes.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué tienen en común José y Jacinta?",
+          "en": "Los dos tienen un gran sentido del humor.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué utiliza José las calaveras en sus grabados?",
+          "en": "Las utiliza para criticar las injusticias sociales.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué diferencia hay entre la Garbancera y la Catrina?",
+          "en": "La Garbancera solo tiene cabeza y sombrero, mientras que la Catrina tiene cuerpo entero.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué opinas de Madame Jacqueline?",
+          "en": "Creo que es una mujer que sabe aprovechar las oportunidades.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué te parece el sentido del humor de José?",
+          "en": "Me parece ingenioso y original.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué simboliza la Catrina en la cultura mexicana?",
+          "en": "Simboliza nuestra relación con la muerte.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo te describes?",
+          "en": "Soy una persona tranquila, responsable y sociable.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué cualidades admiras en otras personas?",
+          "en": "Admiro la honestidad y la generosidad.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿A quién admiras y por qué?",
+          "en": "Admiro a mi madre porque es una mujer muy trabajadora.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué importancia tiene la apariencia física para ti?",
+          "en": "Creo que la personalidad es más importante que la apariencia física.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué significa para ti la elegancia?",
+          "en": "Para mí, la elegancia depende de la manera de comportarse.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué piensas de las personas que aparentan ser ricas?",
+          "en": "Pienso que dan demasiada importancia a las apariencias.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué papel tiene el humor en tu vida?",
+          "en": "El humor me ayuda a superar los momentos difíciles.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué opinas de las diferencias sociales?",
+          "en": "Creo que todas las personas merecen las mismas oportunidades.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué importancia tienen las tradiciones en tu familia?",
+          "en": "Las tradiciones nos ayudan a mantener nuestra identidad.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué valor tiene el arte en nuestra sociedad?",
+          "en": "El arte nos permite expresar ideas, emociones y opiniones.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "talking-about-habits-and-preferences",
+      "title": "Talking about Habits and Preferences",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿A qué clase de fiestas asiste Madame Jacqueline?",
+          "en": "Asiste a las fiestas de los políticos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Con quién va al teatro Madame Jacqueline?",
+          "en": "Generalmente va al teatro con empresarios.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué clase de restaurantes frecuenta Madame Jacqueline?",
+          "en": "Frecuenta restaurantes elegantes y costosos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿De qué hablan los invitados de Madame Jacqueline?",
+          "en": "Algunos hablan de sus negocios y otros critican a sus amigos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Interrumpe Madame Jacqueline a sus invitados cuando hablan?",
+          "en": "No, rara vez los interrumpe.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué hace Madame Jacqueline con la información que escucha?",
+          "en": "Escucha atentamente y nunca olvida lo que oye.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué tipo de sombreros lleva Madame Jacqueline?",
+          "en": "Lleva enormes sombreros franceses adornados con plumas.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué hace José en su taller?",
+          "en": "Trabaja en sus dibujos y grabados.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué prendas de vestir prefiere Frida?",
+          "en": "Prefiere los vestidos y las faldas tradicionales mexicanas.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué clase de arte crean José y Diego?",
+          "en": "José crea grabados y Diego pinta murales.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué haces en tu tiempo libre?",
+          "en": "Leo, escucho música y paso tiempo con mi familia.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Prefieres vestir de manera elegante o informal?",
+          "en": "Generalmente prefiero vestir de manera informal.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Con qué frecuencia vas al teatro o al cine?",
+          "en": "Voy al cine una vez al mes, pero rara vez voy al teatro.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué clase de restaurantes prefieres?",
+          "en": "Prefiero los restaurantes pequeños que sirven comida tradicional.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿De qué temas hablas con tus amigos?",
+          "en": "Generalmente hablamos de nuestras familias, nuestros trabajos y nuestros planes.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Te gusta asistir a reuniones sociales?",
+          "en": "Sí, me gusta conocer gente y conversar con otras personas.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué haces cuando alguien te cuenta un secreto?",
+          "en": "Escucho atentamente y respeto su confianza.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Te interesa visitar museos?",
+          "en": "Sí, me interesa conocer la historia y el arte de otros países.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué tradiciones conserva tu familia?",
+          "en": "Mi familia conserva la tradición de reunirse durante las fiestas.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Prefieres viajar o quedarte en casa durante las vacaciones?",
+          "en": "Prefiero viajar y conocer nuevas culturas.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "talking-about-past-events",
+      "title": "Talking about Past Events",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿Qué medio de transporte utilizó Jacinta para llegar a la capital?",
+          "en": "Viajó en tren.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué le ofreció el caballero a Jacinta al llegar a la estación?",
+          "en": "Le ofreció trabajo como ayudante en una sombrerería.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué hizo Jacinta con la tarjeta del caballero?",
+          "en": "Guardó la tarjeta y salió de la estación.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Dónde conoció José a Jacinta?",
+          "en": "La conoció en una sombrerería.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cuánto pagó José por su nuevo sombrero?",
+          "en": "Pagó cinco pesos.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Adónde invitó José a Jacinta?",
+          "en": "La invitó a su taller para conocer sus grabados.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué nombre le propuso la elegante clienta a Jacinta?",
+          "en": "Le propuso el nombre de Jacqueline de Montserrat.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué hizo Jacinta aquella noche frente al espejo?",
+          "en": "Contó sus monedas y pronunció su nuevo nombre en voz baja.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué personaje reconoció Frida en los bocetos de Diego?",
+          "en": "Reconoció a la Calavera Garbancera.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué cambios hizo Diego en la figura de la Garbancera?",
+          "en": "Le dio un cuerpo y le puso una serpiente emplumada alrededor del cuello.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué hiciste el fin de semana pasado?",
+          "en": "Fui al cine y cené con unos amigos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Adónde viajaste durante tus últimas vacaciones?",
+          "en": "Viajé a México y visité varios lugares históricos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo conseguiste tu primer trabajo?",
+          "en": "Un amigo me habló de una oportunidad y presenté una solicitud.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Dónde conociste a tu mejor amigo?",
+          "en": "Lo conocí en la universidad.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué compraste la última vez que fuiste de compras?",
+          "en": "Compré una camisa y un par de zapatos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué ropa te pusiste para la última fiesta a la que asististe?",
+          "en": "Me puse una camisa elegante y unos pantalones negros.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Quién te dio un buen consejo recientemente?",
+          "en": "Mi padre me dio un buen consejo sobre mi futuro.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué película viste recientemente?",
+          "en": "Vi una película mexicana y me gustó mucho.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué aprendiste en tu última clase de español?",
+          "en": "Aprendí algunas expresiones nuevas y practiqué la pronunciación.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué dificultades tuviste cuando empezaste a estudiar español?",
+          "en": "Tuve dificultades con la pronunciación, pero poco a poco aprendí a expresarme mejor.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "describing-people-and-situations-in-the-past",
+      "title": "Describing People and Situations in the Past",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿De qué hablaba el primer caballero durante el viaje de Jacinta?",
+          "en": "Hablaba de sus negocios y de sus amistades con políticos importantes.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo se comportaba el segundo caballero durante el viaje?",
+          "en": "Escuchaba con atención y hacía pocas preguntas.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Dónde estaba situada la sombrerería?",
+          "en": "Estaba situada en una de las calles más elegantes de la capital.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué estaba de moda en los salones de la alta sociedad?",
+          "en": "Todo lo francés estaba de moda: los vestidos, los sombreros, los perfumes y hasta los nombres.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo eran los sombreros de Madame Jacqueline?",
+          "en": "Eran enormes y extravagantes.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Adónde iba Madame Jacqueline con los empresarios?",
+          "en": "Iba al teatro con los empresarios.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cuánto costaba una botella de vino en los restaurantes que frecuentaba Madame Jacqueline?",
+          "en": "Costaba más que la comida y la ropa de un peón durante un mes.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo se comportaba Madame Jacqueline durante las conversaciones?",
+          "en": "Escuchaba atentamente y rara vez interrumpía a sus invitados.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué características físicas de Diego mencionaba Frida en sus bromas?",
+          "en": "Mencionaba su barriga y sus ojos saltones.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué había sobre la mesa de trabajo de Diego?",
+          "en": "Había numerosos dibujos de personajes de distintas épocas de la historia de México.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Cómo eras de niño?",
+          "en": "Era un niño curioso, alegre y un poco travieso.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo era la casa donde vivías de niño?",
+          "en": "Era una casa pequeña que tenía un jardín muy bonito.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué hacías después de la escuela?",
+          "en": "Jugaba con mis amigos y después hacía la tarea.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Adónde ibas con tu familia durante las vacaciones?",
+          "en": "Íbamos a la playa todos los veranos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué tipo de ropa usabas cuando eras adolescente?",
+          "en": "Usaba pantalones de mezclilla, camisetas y tenis.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué música escuchabas cuando eras joven?",
+          "en": "Escuchaba música romántica y canciones de rock.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo era tu maestro favorito?",
+          "en": "Era una persona paciente que tenía un gran sentido del humor.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué querías ser cuando eras niño?",
+          "en": "Quería ser médico porque me gustaba ayudar a los demás.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué tradiciones celebraban en tu familia?",
+          "en": "Celebrábamos la Navidad y nos reuníamos en casa de mis abuelos.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué te resultaba más difícil en tus primeras clases de español?",
+          "en": "Me costaba entender a las personas cuando hablaban rápidamente.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "telling-stories-and-anecdotes",
+      "title": "Telling Stories and Anecdotes",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿Por qué entró José en la sombrerería?",
+          "en": "Entró porque necesitaba un sombrero nuevo.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué regresó José tantas veces a la sombrerería?",
+          "en": "Regresó porque disfrutaba de la compañía de Jacinta.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué admiraba la elegante clienta de Jacinta y qué oportunidad le ofreció?",
+          "en": "Admiraba su buen gusto y su sentido del humor, y la invitó a una recepción privada.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué ocurrió mientras la clienta se probaba un sombrero francés?",
+          "en": "Mientras se probaba el sombrero, observaba a Jacinta a través del espejo. De repente, le preguntó cuánto ganaba en la sombrerería.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué le propuso la clienta un nombre francés a Jacinta?",
+          "en": "Le propuso un nombre francés porque todo lo francés estaba de moda.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué hizo Jacinta aquella noche antes de acostarse?",
+          "en": "Se miró en el espejo y pronunció su nuevo nombre, mientras pensaba en su futuro.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué hizo Diego cuando Frida le preguntó cómo pensaba vestir a la Garbancera?",
+          "en": "Observó la falda que llevaba Frida y propuso vestirla de manera similar.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué comentó Frida sobre el sombrero de la Catrina?",
+          "en": "Comentó que el sombrero que le puso José era lo único francés que le quedaba.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué admiraba Diego el talento de José?",
+          "en": "Lo admiraba porque podía expresar grandes ideas con unos cuantos trazos, y así se lo explicó a Frida.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué le preguntó Frida a Diego cuando lo vio dibujar a un niño?",
+          "en": "Le preguntó quién era el niño que dibujaba junto a la elegante calavera.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué querías ser de niño y qué profesión elegiste finalmente?",
+          "en": "Quería ser arquitecto, pero finalmente estudié ingeniería.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo era el lugar donde pasaste tus últimas vacaciones?",
+          "en": "Pasé mis vacaciones en un pueblo donde había casas antiguas y calles estrechas.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué hacías cuando recibiste tu última llamada telefónica?",
+          "en": "Preparaba la cena cuando me llamó un amigo.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Por qué decidiste estudiar español?",
+          "en": "Decidí estudiar español porque quería comunicarme con más personas.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo conociste a uno de tus mejores amigos?",
+          "en": "Lo conocí cuando trabajábamos en el mismo restaurante.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué tiempo hacía cuando saliste de casa esta mañana?",
+          "en": "Hacía frío y llovía cuando salí de casa.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué hiciste la última vez que perdiste algo importante?",
+          "en": "Perdí las llaves de mi casa y llamé a mi hermano porque él tenía una copia.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Por qué compraste un teléfono nuevo?",
+          "en": "Compré un teléfono nuevo porque el anterior ya no funcionaba bien.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué experiencia de tu infancia recuerdas con cariño?",
+          "en": "Recuerdo la vez que fui a San Diego y vi por primera vez el mar.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Alguna vez cambiaste de opinión sobre una persona?",
+          "en": "Sí, pensaba que un compañero era antipático, pero cambié de opinión cuando lo conocí mejor.",
+          "kind": "personal"
+        }
+      ]
+    },
+    {
+      "id": "talking-about-personal-experiences",
+      "title": "Talking about Personal Experiences",
+      "group": "",
+      "vocabulary": [
+        {
+          "es": "¿Qué te llamó más la atención de la historia de Jacinta?",
+          "en": "Me llamó la atención su ambición. Era una joven de pocos recursos que buscaba una vida diferente.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué personaje de las lecturas te gustó más?",
+          "en": "Me gustó José porque tenía un gran sentido del humor y utilizaba su talento para criticar a la sociedad.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Crees que Jacinta tomó una buena decisión al abandonar su pueblo?",
+          "en": "Creo que sí. Tenía pocas oportunidades en su pueblo y encontró trabajo en la capital.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué opinas del consejo que recibió Jacinta de la elegante clienta?",
+          "en": "Creo que la clienta daba demasiada importancia a las apariencias y a la posición social.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué te pareció el primer encuentro entre José y Jacinta?",
+          "en": "Me pareció divertido porque José buscaba un sombrero y terminó conociendo a una mujer muy ingeniosa.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Por qué crees que Pedroza le aconsejó a José que tuviera cuidado?",
+          "en": "Porque José ridiculizaba a los hombres poderosos y eso podía causarle problemas.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué te pareció la caricatura que José hizo del político?",
+          "en": "Me pareció ingeniosa porque los enormes bolsillos llenos de monedas representaban la codicia del político.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué opinas de la transformación de la Garbancera en la Catrina?",
+          "en": "Me parece interesante. José creó una figura satírica y Diego la convirtió en un personaje de su mural.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Conocías la historia de la Catrina antes de leer estas historias?",
+          "en": "Conocía la imagen de la Catrina, pero desconocía el origen de la Calavera Garbancera.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué aprendiste sobre la cultura mexicana con estas lecturas?",
+          "en": "Aprendí que el humor y el arte desempeñan un papel importante en la cultura mexicana.",
+          "kind": "story"
+        },
+        {
+          "es": "¿Qué sueños tenías de joven y cuáles realizaste?",
+          "en": "Soñaba con viajar por el mundo y logré conocer varios países. Todavía quiero conocer muchos más.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Alguna vez te mudaste a otra ciudad?",
+          "en": "Sí, me mudé a Phoenix cuando tenía veinte años. Al principio no conocía a nadie.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Quién influyó más en tu vida?",
+          "en": "Mi abuelo. Era un hombre muy trabajador y me enseñó el valor de la honestidad.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Alguna vez recibiste un consejo que cambió tu vida?",
+          "en": "Sí, un maestro me aconsejó continuar mis estudios cuando pensaba abandonar la universidad.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Cómo cambió tu manera de vestir con los años?",
+          "en": "Antes usaba ropa muy informal, pero ahora prefiero vestir de manera más elegante.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Recuerdas alguna situación en la que las apariencias te engañaron?",
+          "en": "Sí, una vez conocí a una persona que parecía muy seria, pero tenía un gran sentido del humor.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué tradición familiar disfrutabas de niño y todavía conservas?",
+          "en": "Cuando era niño, celebrábamos la Navidad en casa de mis abuelos. Ahora nos reunimos en mi casa.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué lugar histórico o museo te impresionó más?",
+          "en": "Me impresionó el Museo Nacional de Antropología de México porque no conocía mucho sobre las culturas prehispánicas.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué actividad disfrutabas antes que ya no practicas?",
+          "en": "Antes tocaba la guitarra todos los días, pero dejé de tocarla porque tenía muchas responsabilidades.",
+          "kind": "personal"
+        },
+        {
+          "es": "¿Qué te motivó a continuar estudiando español?",
+          "en": "Al principio estudiaba español por razones profesionales, pero descubrí que también me interesaban la literatura y la cultura.",
+          "kind": "personal"
+        }
+      ]
+    }
+  ],
+  "headerImage": {
+    "src": "/shared/Antique%20Calavera%20Hat%20Emblem.png",
+    "alt": "Calavera Garbancera engraving"
+  }
+};
+  </script>
+  <script src="/shared/conversational-collection.js"></script>
+</body>
+</html>
