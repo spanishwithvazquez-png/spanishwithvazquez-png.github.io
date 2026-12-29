@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversational Listening — La dama del sombrero de plumas</title>
+<style>
+:root { color-scheme: light; --navy:#192b39; --gold:#b18b48; --ivory:#f5f0e4; --paper:#fff; --ink:#49382d; --border:#d4c6a8; }
+* {box-sizing:border-box;}
+html,body {margin:0;padding:0;background:transparent;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+#conversational-listening-app {max-width:850px;margin:0 auto;}
+.cl-shell {border:1px solid var(--gold);border-radius:7px;overflow:hidden;background:var(--ivory);width:100%;}
+.cl-header {display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:17px 22px 16px;}
+.cl-brand {font-size:12px;color:#f3d599;letter-spacing:1px;margin-bottom:7px;}
+.cl-header h1 {font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.18;margin:0 0 7px;font-weight:normal;color:#fff;}
+.cl-subtitle {font-family:Georgia,'Times New Roman',serif;color:#f4d59d;font-size:17px;font-style:italic;line-height:1.3;}
+.cl-emblem {display:block;width:108px;height:108px;object-fit:contain;flex:none;}
+.cl-emblem[hidden] {display:none;}
+.cl-body {padding:19px 20px;}
+.cl-set-picker {background:#fffdf8;border:1px solid var(--border);border-radius:5px;padding:10px 12px;margin:0 0 16px;}
+.cl-set-picker label {display:block;font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px;}
+.cl-set-picker select {display:block;width:100%;font:700 14px Arial,Helvetica,sans-serif;border:1px solid var(--border);border-radius:5px;min-height:40px;background:#fff;color:var(--navy);padding:8px 12px;}
+.cl-set-nav,.cl-card-nav {display:flex;justify-content:space-between;align-items:center;gap:9px;}
+.cl-set-nav {margin-top:7px;}
+.cl-set-nav span {color:#785d29;font-size:12px;text-align:center;}
+button {font-family:inherit;cursor:pointer;border:1px solid var(--border);border-radius:4px;background:#fffdf8;color:var(--navy);padding:10px 13px;font-size:13px;line-height:1.25;transition:background-color .12s;}
+button:hover:not(:disabled) {background:#eee3cd;}
+button:disabled {cursor:default;opacity:.44;}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #947335;outline-offset:2px;}
+.cl-progress-row {display:flex;align-items:center;justify-content:space-between;color:#735824;font-size:12px;gap:8px;}
+.cl-progress {display:block;width:100%;height:6px;appearance:none;border:none;overflow:hidden;border-radius:6px;background:#e8dcc2;margin-top:5px;}
+.cl-progress::-webkit-progress-bar {background:#e8dcc2;}
+.cl-progress::-webkit-progress-value {background:var(--gold);}
+.cl-progress::-moz-progress-bar {background:var(--gold);}
+.cl-instructions {margin:15px 0 17px;line-height:1.55;font-size:14px;}
+.cl-question-box {text-align:center;padding:18px 10px 10px;border:1px solid var(--border);border-radius:5px;background:#fff;margin:0 0 14px;}
+.cl-primary {background:var(--navy);color:white;border-color:var(--navy);}
+.cl-primary:hover:not(:disabled) {background:#29465c;}
+.cl-question {min-height:47px;padding:11px 20px;font-size:15px;font-weight:600;}
+.cl-speed-label {margin:12px 0 6px;font-size:12px;color:#725721;}
+.cl-speeds {display:flex;justify-content:center;gap:5px;}
+.cl-speeds button {padding:7px 12px;font-size:12px;}
+.cl-speeds button[aria-pressed="true"] {background:#e9dcc2;border-color:#b19763;font-weight:700;color:#42351d;}
+.cl-audio-status {line-height:1.35;min-height:18px;margin-top:8px;font-size:12px;color:#67532c;}
+.cl-answers {border:0;margin:0;padding:0;min-inline-size:0;display:grid;gap:7px;}
+.cl-option {display:flex;align-items:center;border:1px solid var(--border);border-radius:5px;min-height:56px;background:#fff;gap:8px;padding:0 10px 0 0;}
+.cl-choice {flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;padding:16px 10px;min-width:0;color:var(--navy);}
+.cl-choice input {width:16px;height:16px;accent-color:var(--navy);margin:0;flex:none;}
+.cl-listen {min-width:93px;background:var(--ivory);min-height:38px;}
+.cl-mark {font-weight:700;font-size:16px;}
+.cl-option.cl-selected {background:#faf4e5;border-color:#ad8a47;}
+.cl-option.cl-correct {background:#eaf4ea;border-color:#589263;color:#276238;}
+.cl-option.cl-incorrect {background:#f9e9e4;border-color:#b76a5d;color:#99352b;}
+.cl-playing {outline:2px solid var(--gold);outline-offset:2px;}
+.cl-actions {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:15px;}
+.cl-feedback {flex:1;min-width:170px;margin:0 0 0 5px;font-size:13px;line-height:1.35;}
+.cl-feedback:empty {min-width:0;}
+.cl-feedback-success {color:#276238;font-weight:600;}
+.cl-feedback-error {color:#99352b;font-weight:600;}
+.cl-card-nav {margin-top:17px;padding-top:13px;border-top:1px solid var(--border);}
+.cl-footer {background:var(--navy);text-align:center;color:#f8e3af;padding:11px 14px;font-size:12px;line-height:1.4;border-top:2px solid var(--gold);}
+.cl-footer span {font-family:Georgia,'Times New Roman',serif;font-style:italic;display:inline-block;margin-left:8px;}
+@media(max-width:480px) {
+.cl-header {padding:15px 13px;gap:9px;}
+.cl-header h1 {font-size:23px;}
+.cl-subtitle {font-size:15px;}
+.cl-emblem {width:90px;height:90px;}
+.cl-body {padding:13px 11px;}
+.cl-set-picker {padding:9px;}
+.cl-set-picker select {font-size:12px;}
+.cl-set-nav button {padding:9px 7px;font-size:11px;}
+.cl-set-nav span {font-size:11px;}
+.cl-instructions {font-size:13px;}
+.cl-question-box {padding-top:13px;}
+.cl-feedback {flex-basis:100%;margin:2px 0 0;}
+.cl-footer span {display:block;margin-left:0;}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none;}}
+
+</style>
+</head>
+<body>
+<div id="conversational-listening-app"><noscript>This listening practice requires JavaScript.</noscript></div>
+<script>
+window.conversationalListeningCollectionConfig = {
+  "title": "Conversational Listening",
+  "headerImage": "/shared/Antique%20Calavera%20Hat%20Emblem.png",
+  "sets": [
+    {
+      "title": "People, Habits and Opinions",
+      "questions": [
+        {
+          "question": "¿Qué hace Madame Jacqueline cuando los políticos hablan de sus negocios?",
+          "answers": [
+            {
+              "text": "Les muestra sus nuevos sombreros.",
+              "correct": false
+            },
+            {
+              "text": "Escucha atentamente sus conversaciones.",
+              "correct": true
+            },
+            {
+              "text": "Les enseña a hablar francés.",
+              "correct": false
+            },
+            {
+              "text": "Les cuenta historias de su infancia.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué se burla José de algunos hombres poderosos?",
+          "answers": [
+            {
+              "text": "Porque prefieren los sombreros mexicanos.",
+              "correct": false
+            },
+            {
+              "text": "Porque no conocen sus grabados.",
+              "correct": false
+            },
+            {
+              "text": "Porque visitan frecuentemente su taller.",
+              "correct": false
+            },
+            {
+              "text": "Porque desprecian sus propios orígenes.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le pide Jacinta a José cuando llega a su taller?",
+          "answers": [
+            {
+              "text": "Le pide café.",
+              "correct": true
+            },
+            {
+              "text": "Le pide un sombrero nuevo.",
+              "correct": false
+            },
+            {
+              "text": "Le pide dinero para un vestido.",
+              "correct": false
+            },
+            {
+              "text": "Le pide una invitación al teatro.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué le recomienda Pedroza a José que tenga cuidado con sus caricaturas?",
+          "answers": [
+            {
+              "text": "Porque los materiales de la imprenta son muy caros.",
+              "correct": false
+            },
+            {
+              "text": "Porque José necesita aprender a dibujar mejor.",
+              "correct": false
+            },
+            {
+              "text": "Porque a los hombres poderosos no siempre les gusta verse ridiculizados.",
+              "correct": true
+            },
+            {
+              "text": "Porque los periódicos necesitan más ilustraciones.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué cualidad de Jacinta aprecia el caballero que le ofrece trabajo en la capital?",
+          "answers": [
+            {
+              "text": "Su capacidad para escuchar.",
+              "correct": true
+            },
+            {
+              "text": "Su conocimiento de la moda francesa.",
+              "correct": false
+            },
+            {
+              "text": "Su experiencia en la fabricación de sombreros.",
+              "correct": false
+            },
+            {
+              "text": "Su habilidad para hablar otros idiomas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué le propone la elegante clienta un nombre francés a Jacinta?",
+          "answers": [
+            {
+              "text": "Porque quiere llevarla a vivir a París.",
+              "correct": false
+            },
+            {
+              "text": "Porque no comprende su apellido.",
+              "correct": false
+            },
+            {
+              "text": "Porque Jacinta tiene familiares en Francia.",
+              "correct": false
+            },
+            {
+              "text": "Porque todo lo francés está de moda en la alta sociedad.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "Según el licenciado Octavio, ¿qué revela la manera de vestir de una persona?",
+          "answers": [
+            {
+              "text": "Su edad y su nacionalidad.",
+              "correct": false
+            },
+            {
+              "text": "Su educación y su posición social.",
+              "correct": true
+            },
+            {
+              "text": "Su sentido del humor y su personalidad.",
+              "correct": false
+            },
+            {
+              "text": "Su conocimiento de la historia mexicana.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Según Camila, ¿qué nos enseña la Catrina?",
+          "answers": [
+            {
+              "text": "Que la elegancia depende del dinero.",
+              "correct": false
+            },
+            {
+              "text": "Que las personas cultas visitan muchos museos.",
+              "correct": false
+            },
+            {
+              "text": "Que todos somos iguales ante la muerte.",
+              "correct": true
+            },
+            {
+              "text": "Que el arte solamente es para los intelectuales.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué opina la Revolucionaria de los filtros que utilizan las personas para parecer más jóvenes?",
+          "answers": [
+            {
+              "text": "Piensa que son una pérdida de tiempo.",
+              "correct": true
+            },
+            {
+              "text": "Piensa que son necesarios para tomar fotografías.",
+              "correct": false
+            },
+            {
+              "text": "Cree que todas las calaveras necesitan utilizarlos.",
+              "correct": false
+            },
+            {
+              "text": "Considera que son una forma de expresión artística.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Según la Calavera del Fandango, ¿qué tipo de arte les interesa a los dos estudiantes que visitan el museo?",
+          "answers": [
+            {
+              "text": "El arte de pintar murales.",
+              "correct": false
+            },
+            {
+              "text": "El arte de fabricar sombreros.",
+              "correct": false
+            },
+            {
+              "text": "El arte de dibujar caricaturas.",
+              "correct": false
+            },
+            {
+              "text": "El arte de besar.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿A qué te dedicas actualmente?",
+          "answers": [
+            {
+              "text": "Vivo cerca de la universidad.",
+              "correct": false
+            },
+            {
+              "text": "Me dedico a la enseñanza y estudio español por las tardes.",
+              "correct": true
+            },
+            {
+              "text": "Me levanto a las siete de la mañana.",
+              "correct": false
+            },
+            {
+              "text": "Me interesa mucho la historia de México.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Con qué frecuencia visitas los museos?",
+          "answers": [
+            {
+              "text": "Generalmente voy con mi esposa.",
+              "correct": false
+            },
+            {
+              "text": "Prefiero los museos de historia.",
+              "correct": false
+            },
+            {
+              "text": "Visito algún museo dos o tres veces al año.",
+              "correct": true
+            },
+            {
+              "text": "El museo está cerca de mi casa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo te vistes cuando asistes a una celebración importante?",
+          "answers": [
+            {
+              "text": "Me visto de manera elegante y llevo ropa de colores oscuros.",
+              "correct": true
+            },
+            {
+              "text": "Generalmente llego unos minutos antes.",
+              "correct": false
+            },
+            {
+              "text": "Asisto a las celebraciones con mi familia.",
+              "correct": false
+            },
+            {
+              "text": "Compro mi ropa en una tienda del centro.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué haces cuando tienes tiempo libre?",
+          "answers": [
+            {
+              "text": "Tengo mucho trabajo durante la semana.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos tienen los mismos intereses que yo.",
+              "correct": false
+            },
+            {
+              "text": "Normalmente tengo tiempo libre los domingos.",
+              "correct": false
+            },
+            {
+              "text": "Leo novelas, escucho música y paso tiempo con mi familia.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué prefieres visitar los museos de historia?",
+          "answers": [
+            {
+              "text": "Los visito durante mis vacaciones.",
+              "correct": false
+            },
+            {
+              "text": "Porque me interesa conocer las costumbres de otras épocas.",
+              "correct": true
+            },
+            {
+              "text": "Generalmente los visito con mis hijos.",
+              "correct": false
+            },
+            {
+              "text": "El museo abre todos los días excepto los lunes.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué cualidades buscas en un buen amigo?",
+          "answers": [
+            {
+              "text": "Busco a mis amigos en las redes sociales.",
+              "correct": false
+            },
+            {
+              "text": "Mis mejores amigos viven en Arizona.",
+              "correct": false
+            },
+            {
+              "text": "Busco una persona honesta, generosa y con buen sentido del humor.",
+              "correct": true
+            },
+            {
+              "text": "Con frecuencia salgo a cenar con mis amigos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Con quién compartes tus preocupaciones?",
+          "answers": [
+            {
+              "text": "Comparto mis preocupaciones con mi familia y mis mejores amigos.",
+              "correct": true
+            },
+            {
+              "text": "Me preocupa mucho mi situación económica.",
+              "correct": false
+            },
+            {
+              "text": "Generalmente hablo de mis preocupaciones por teléfono.",
+              "correct": false
+            },
+            {
+              "text": "Prefiero conversar en un lugar tranquilo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué tradiciones conserva tu familia?",
+          "answers": [
+            {
+              "text": "Mi familia vive en diferentes ciudades.",
+              "correct": false
+            },
+            {
+              "text": "Nos reunimos en casa de mis abuelos.",
+              "correct": false
+            },
+            {
+              "text": "Mis hermanos tienen familias muy grandes.",
+              "correct": false
+            },
+            {
+              "text": "Celebramos el Día de Muertos y ponemos una ofrenda cada año.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué piensas de las personas que le dan demasiada importancia a las apariencias?",
+          "answers": [
+            {
+              "text": "Muchas tiendas venden ropa elegante.",
+              "correct": false
+            },
+            {
+              "text": "Pienso que los valores de una persona son más importantes que su apariencia física.",
+              "correct": true
+            },
+            {
+              "text": "Generalmente compro ropa cuando hay descuentos.",
+              "correct": false
+            },
+            {
+              "text": "Me gusta observar los retratos de personajes históricos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué quieres mejorar tu español?",
+          "answers": [
+            {
+              "text": "Estudio español tres veces a la semana.",
+              "correct": false
+            },
+            {
+              "text": "Mi clase de español empieza a las seis de la tarde.",
+              "correct": false
+            },
+            {
+              "text": "Porque quiero comunicarme con más personas y conocer mejor la cultura hispana.",
+              "correct": true
+            },
+            {
+              "text": "Practico la pronunciación con mis compañeros.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Talking about Past Events",
+      "questions": [
+        {
+          "question": "¿Qué encontró Frida sobre una mesa en el taller de Diego?",
+          "answers": [
+            {
+              "text": "Encontró varios dibujos, entre ellos el de una mujer con un enorme sombrero.",
+              "correct": true
+            },
+            {
+              "text": "Encontró una colección de sombreros franceses.",
+              "correct": false
+            },
+            {
+              "text": "Encontró unas cartas de Madame Jacqueline.",
+              "correct": false
+            },
+            {
+              "text": "Encontró una fotografía de José Guadalupe Posada.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hizo Jacinta con su sombrero cuando entró en el taller de José?",
+          "answers": [
+            {
+              "text": "Lo dejó sobre una silla.",
+              "correct": true
+            },
+            {
+              "text": "Se lo regaló a José.",
+              "correct": false
+            },
+            {
+              "text": "Lo puso sobre la mesa.",
+              "correct": false
+            },
+            {
+              "text": "Lo colgó detrás de la puerta.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Dónde nació el caballero que criticó las costumbres mexicanas durante una cena con Jacinta?",
+          "answers": [
+            {
+              "text": "Nació en la ciudad de Aguascalientes.",
+              "correct": false
+            },
+            {
+              "text": "Nació en la capital de Francia.",
+              "correct": false
+            },
+            {
+              "text": "Nació en una familia aristocrática de España.",
+              "correct": false
+            },
+            {
+              "text": "Nació en un pequeño pueblo de Oaxaca.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Cuánto pagó José por el sombrero que compró en la tienda donde trabajaba Jacinta?",
+          "answers": [
+            {
+              "text": "Pagó diez pesos.",
+              "correct": false
+            },
+            {
+              "text": "Pagó cinco pesos.",
+              "correct": true
+            },
+            {
+              "text": "Pagó quince pesos.",
+              "correct": false
+            },
+            {
+              "text": "Pagó veinte pesos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le entregó a Jacinta el segundo caballero al llegar a la capital?",
+          "answers": [
+            {
+              "text": "Le entregó unas monedas para comprar comida.",
+              "correct": false
+            },
+            {
+              "text": "Le entregó una carta de recomendación para un periódico.",
+              "correct": false
+            },
+            {
+              "text": "Le entregó un boleto para regresar a su pueblo.",
+              "correct": false
+            },
+            {
+              "text": "Le entregó una tarjeta con la dirección de una sombrerería.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué figura comenzó a dibujar Diego junto a la elegante calavera mientras conversaba con Frida?",
+          "answers": [
+            {
+              "text": "Dibujó a un vendedor de sombreros.",
+              "correct": false
+            },
+            {
+              "text": "Se dibujó a sí mismo de niño.",
+              "correct": true
+            },
+            {
+              "text": "Dibujó a una elegante mujer francesa.",
+              "correct": false
+            },
+            {
+              "text": "Dibujó a un político con los bolsillos llenos de monedas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le preguntó Camila a Octavio cuando él mencionó las exposiciones de Frida Kahlo?",
+          "answers": [
+            {
+              "text": "Le preguntó cuándo viajó a Francia.",
+              "correct": false
+            },
+            {
+              "text": "Le preguntó cuánto dinero gastó en las exposiciones.",
+              "correct": false
+            },
+            {
+              "text": "Le preguntó cuál fue su pintura favorita.",
+              "correct": true
+            },
+            {
+              "text": "Le preguntó dónde estudió historia del arte.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué museo dijo Octavio que visitó tres veces?",
+          "answers": [
+            {
+              "text": "Visitó el Museo del Louvre.",
+              "correct": true
+            },
+            {
+              "text": "Visitó el Museo Nacional de Antropología.",
+              "correct": false
+            },
+            {
+              "text": "Visitó el Museo del Prado.",
+              "correct": false
+            },
+            {
+              "text": "Visitó el Museo José Guadalupe Posada.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hizo la muchacha inmediatamente después de caerse en el museo?",
+          "answers": [
+            {
+              "text": "Les pidió ayuda a los otros visitantes.",
+              "correct": false
+            },
+            {
+              "text": "Revisó su teléfono para ver si se había roto.",
+              "correct": true
+            },
+            {
+              "text": "Llamó al guardia del museo.",
+              "correct": false
+            },
+            {
+              "text": "Se tomó otra fotografía.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cuánto tiempo pasaron los dos estudiantes frente al grabado de la Calavera del Fandango?",
+          "answers": [
+            {
+              "text": "Pasaron unos cinco minutos.",
+              "correct": false
+            },
+            {
+              "text": "Pasaron casi una hora.",
+              "correct": true
+            },
+            {
+              "text": "Pasaron toda la mañana.",
+              "correct": false
+            },
+            {
+              "text": "Pasaron más de dos horas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Adónde fuiste durante tus últimas vacaciones?",
+          "answers": [
+            {
+              "text": "Salí de casa el viernes por la mañana.",
+              "correct": false
+            },
+            {
+              "text": "Fui con mi esposa y mis hijos.",
+              "correct": false
+            },
+            {
+              "text": "Fui a la Ciudad de México.",
+              "correct": true
+            },
+            {
+              "text": "Pasé diez días fuera de casa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué compraste la última vez que fuiste al centro comercial?",
+          "answers": [
+            {
+              "text": "Compré unos zapatos y una camisa.",
+              "correct": true
+            },
+            {
+              "text": "Fui al centro comercial con mi hermana.",
+              "correct": false
+            },
+            {
+              "text": "Gasté aproximadamente cien dólares.",
+              "correct": false
+            },
+            {
+              "text": "Regresé a casa a las cinco de la tarde.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿A quién conociste en la fiesta del sábado?",
+          "answers": [
+            {
+              "text": "Llevé una botella de vino.",
+              "correct": false
+            },
+            {
+              "text": "Llegué a la fiesta después de las ocho.",
+              "correct": false
+            },
+            {
+              "text": "Conocí a un compañero de trabajo de mi hermano.",
+              "correct": true
+            },
+            {
+              "text": "Conversé durante casi dos horas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hiciste para celebrar tu último cumpleaños?",
+          "answers": [
+            {
+              "text": "Recibí varios regalos de mi familia.",
+              "correct": false
+            },
+            {
+              "text": "Recibí muchas felicitaciones de mis amigos.",
+              "correct": false
+            },
+            {
+              "text": "Cumplí cincuenta años.",
+              "correct": false
+            },
+            {
+              "text": "Organicé una cena en mi casa e invité a mis amigos.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué decidiste estudiar español?",
+          "answers": [
+            {
+              "text": "Tomé mi primer curso en Phoenix College.",
+              "correct": false
+            },
+            {
+              "text": "Empecé a estudiarlo hace dos años.",
+              "correct": false
+            },
+            {
+              "text": "Porque quería aprender más sobre la cultura hispana.",
+              "correct": true
+            },
+            {
+              "text": "Estudié con un grupo de amigos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cuándo terminaste tus estudios universitarios?",
+          "answers": [
+            {
+              "text": "Celebré mi graduación con toda mi familia.",
+              "correct": false
+            },
+            {
+              "text": "Estudié en la Universidad de Arizona.",
+              "correct": false
+            },
+            {
+              "text": "Obtuve un título en administración de empresas.",
+              "correct": false
+            },
+            {
+              "text": "Terminé mis estudios en mayo de 2015.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo llegaste al museo?",
+          "answers": [
+            {
+              "text": "Llegué a las diez de la mañana.",
+              "correct": false
+            },
+            {
+              "text": "Tomé el autobús y caminé dos cuadras.",
+              "correct": true
+            },
+            {
+              "text": "Entré por la puerta principal.",
+              "correct": false
+            },
+            {
+              "text": "Compré mi boleto por Internet.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por cuánto tiempo trabajaste en tu empleo anterior?",
+          "answers": [
+            {
+              "text": "Trabajé allí por ocho años.",
+              "correct": true
+            },
+            {
+              "text": "Trabajé en una empresa de tecnología.",
+              "correct": false
+            },
+            {
+              "text": "Empecé a trabajar allí en enero.",
+              "correct": false
+            },
+            {
+              "text": "Conocí a muchas personas interesantes.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te regaló tu familia en tu último cumpleaños?",
+          "answers": [
+            {
+              "text": "Invité a mis mejores amigos.",
+              "correct": false
+            },
+            {
+              "text": "Mi familia organizó una fiesta sorpresa.",
+              "correct": false
+            },
+            {
+              "text": "Celebramos mi cumpleaños en un restaurante.",
+              "correct": false
+            },
+            {
+              "text": "Me regaló una colección de novelas históricas.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué aprendiste sobre la cultura mexicana con las lecturas de la Catrina?",
+          "answers": [
+            {
+              "text": "Compartí las lecturas con un amigo.",
+              "correct": false
+            },
+            {
+              "text": "Leí todas las historias durante el fin de semana.",
+              "correct": false
+            },
+            {
+              "text": "Aprendí que José Guadalupe Posada utilizó el humor y el arte para criticar a la sociedad.",
+              "correct": true
+            },
+            {
+              "text": "Busqué varias imágenes de la Catrina en Internet.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Describing the Past",
+      "questions": [
+        {
+          "question": "¿Qué llevaba Frida bajo el brazo cuando visitó a Diego en su taller?",
+          "answers": [
+            {
+              "text": "Llevaba un pequeño cuaderno.",
+              "correct": true
+            },
+            {
+              "text": "Llevaba una revista de arte.",
+              "correct": false
+            },
+            {
+              "text": "Llevaba una colección de grabados.",
+              "correct": false
+            },
+            {
+              "text": "Llevaba una caja de pinturas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿A qué tipo de eventos asistía Madame Jacqueline en la capital?",
+          "answers": [
+            {
+              "text": "Asistía a exposiciones de jóvenes pintores.",
+              "correct": false
+            },
+            {
+              "text": "Asistía a reuniones de campesinos.",
+              "correct": false
+            },
+            {
+              "text": "Asistía a fiestas de políticos y acompañaba a empresarios al teatro.",
+              "correct": true
+            },
+            {
+              "text": "Asistía a reuniones de trabajadores de las imprentas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué suponían los caballeros cuando conversaban delante de Madame Jacqueline?",
+          "answers": [
+            {
+              "text": "Suponían que ella trabajaba para un periódico.",
+              "correct": false
+            },
+            {
+              "text": "Suponían que ella no entendía de política.",
+              "correct": false
+            },
+            {
+              "text": "Suponían que sus conversaciones eran privadas.",
+              "correct": true
+            },
+            {
+              "text": "Suponían que ella conocía al presidente de México.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué tareas realizaba José cuando era aprendiz en el taller de Pedroza?",
+          "answers": [
+            {
+              "text": "Limpiaba las mesas, ordenaba los materiales y escuchaba las instrucciones de su maestro.",
+              "correct": true
+            },
+            {
+              "text": "Escribía artículos sobre política.",
+              "correct": false
+            },
+            {
+              "text": "Vendía periódicos en las calles.",
+              "correct": false
+            },
+            {
+              "text": "Enseñaba a dibujar a otros jóvenes.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué representaban los enormes bolsillos del político en la caricatura del joven José?",
+          "answers": [
+            {
+              "text": "Representaban su amor por el pueblo.",
+              "correct": false
+            },
+            {
+              "text": "Representaban su generosidad.",
+              "correct": false
+            },
+            {
+              "text": "Representaban su buen gusto para vestir.",
+              "correct": false
+            },
+            {
+              "text": "Representaban la codicia del político.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "Además del buen gusto de Jacinta, ¿qué apreciaba la elegante clienta de la sombrerería?",
+          "answers": [
+            {
+              "text": "Apreciaba su experiencia en la alta sociedad.",
+              "correct": false
+            },
+            {
+              "text": "Apreciaba sus conocimientos de política.",
+              "correct": false
+            },
+            {
+              "text": "Apreciaba sus conversaciones y su sentido del humor.",
+              "correct": true
+            },
+            {
+              "text": "Apreciaba sus conocimientos de literatura francesa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Según Daniel, ¿qué criticaba José Guadalupe Posada por medio de sus caricaturas?",
+          "answers": [
+            {
+              "text": "Criticaba las apariencias sociales.",
+              "correct": true
+            },
+            {
+              "text": "Criticaba las tradiciones religiosas.",
+              "correct": false
+            },
+            {
+              "text": "Criticaba las técnicas de los pintores europeos.",
+              "correct": false
+            },
+            {
+              "text": "Criticaba las costumbres de los campesinos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué creía Octavio cuando Daniel y Camila hacían comentarios irónicos sobre él?",
+          "answers": [
+            {
+              "text": "Creía que admiraban su personalidad y sus conocimientos.",
+              "correct": true
+            },
+            {
+              "text": "Creía que querían abandonar el museo.",
+              "correct": false
+            },
+            {
+              "text": "Creía que no entendían el mural.",
+              "correct": false
+            },
+            {
+              "text": "Creía que necesitaban sus consejos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Según El Hueso, ¿cómo era la situación económica de la Catrina antes de que Diego le pintara un vestido?",
+          "answers": [
+            {
+              "text": "Era una mujer muy rica.",
+              "correct": false
+            },
+            {
+              "text": "Era tan pobre que no tenía ni dónde caerse muerta.",
+              "correct": true
+            },
+            {
+              "text": "Pertenecía a una familia aristocrática.",
+              "correct": false
+            },
+            {
+              "text": "Tenía suficiente dinero para viajar a Europa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué quería hacer la esposa del señor que visitó el museo?",
+          "answers": [
+            {
+              "text": "Quería comprar un grabado de Posada.",
+              "correct": false
+            },
+            {
+              "text": "Solamente quería ver la salida.",
+              "correct": true
+            },
+            {
+              "text": "Quería tomarse fotografías con las calaveras.",
+              "correct": false
+            },
+            {
+              "text": "Quería visitar todas las salas del museo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo eras cuando tenías diez años?",
+          "answers": [
+            {
+              "text": "Iba a una escuela cerca de mi casa.",
+              "correct": false
+            },
+            {
+              "text": "Vivía con mis padres y mis hermanos.",
+              "correct": false
+            },
+            {
+              "text": "Era bastante tímido, pero muy curioso.",
+              "correct": true
+            },
+            {
+              "text": "Jugaba con mis primos los fines de semana.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿A qué jugabas cuando eras niño?",
+          "answers": [
+            {
+              "text": "Tenía muchos amigos en mi vecindario.",
+              "correct": false
+            },
+            {
+              "text": "Jugaba al escondite y al fútbol con mis amigos.",
+              "correct": true
+            },
+            {
+              "text": "Mi hermano era tres años mayor que yo.",
+              "correct": false
+            },
+            {
+              "text": "Pasaba mucho tiempo en casa de mis abuelos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo era la casa donde vivías de niño?",
+          "answers": [
+            {
+              "text": "Vivía allí con toda mi familia.",
+              "correct": false
+            },
+            {
+              "text": "Era pequeña y tenía un jardín lleno de árboles.",
+              "correct": true
+            },
+            {
+              "text": "Estaba cerca de la escuela.",
+              "correct": false
+            },
+            {
+              "text": "Mis abuelos nos visitaban todos los domingos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué querías ser cuando eras pequeño?",
+          "answers": [
+            {
+              "text": "Quería ser veterinario.",
+              "correct": true
+            },
+            {
+              "text": "Me gustaban mucho los animales.",
+              "correct": false
+            },
+            {
+              "text": "Mi padre trabajaba en un hospital.",
+              "correct": false
+            },
+            {
+              "text": "Estudiaba en una escuela pública.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Con quién pasabas las vacaciones de verano?",
+          "answers": [
+            {
+              "text": "Nadaba todas las mañanas.",
+              "correct": false
+            },
+            {
+              "text": "Íbamos a la playa todos los años.",
+              "correct": false
+            },
+            {
+              "text": "Viajábamos en el automóvil de mi padre.",
+              "correct": false
+            },
+            {
+              "text": "Pasaba las vacaciones con mis abuelos.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué tipo de música escuchabas cuando eras adolescente?",
+          "answers": [
+            {
+              "text": "Tenía una colección de discos.",
+              "correct": false
+            },
+            {
+              "text": "Escuchaba música todas las tardes.",
+              "correct": false
+            },
+            {
+              "text": "Escuchaba principalmente rock y música romántica.",
+              "correct": true
+            },
+            {
+              "text": "Mis amigos y yo íbamos a muchos conciertos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿A qué hora te levantabas cuando trabajabas en tu empleo anterior?",
+          "answers": [
+            {
+              "text": "Iba al trabajo en autobús.",
+              "correct": false
+            },
+            {
+              "text": "Me despertaba con el sonido de una alarma.",
+              "correct": false
+            },
+            {
+              "text": "Desayunaba antes de salir de casa.",
+              "correct": false
+            },
+            {
+              "text": "Me levantaba a las cinco y media de la mañana.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué te gustaba visitar a tus abuelos?",
+          "answers": [
+            {
+              "text": "Generalmente iba con mis hermanos.",
+              "correct": false
+            },
+            {
+              "text": "Mis abuelos vivían en un pueblo pequeño.",
+              "correct": false
+            },
+            {
+              "text": "Los visitaba casi todos los domingos.",
+              "correct": false
+            },
+            {
+              "text": "Porque me contaban historias de su juventud.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo te vestías cuando ibas a la universidad?",
+          "answers": [
+            {
+              "text": "Trabajaba los fines de semana.",
+              "correct": false
+            },
+            {
+              "text": "Compraba mi ropa en una tienda del centro.",
+              "correct": false
+            },
+            {
+              "text": "Asistía a clases por las mañanas.",
+              "correct": false
+            },
+            {
+              "text": "Generalmente llevaba pantalones de mezclilla, camisetas y tenis.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué tradiciones celebraban en tu familia cuando eras niño?",
+          "answers": [
+            {
+              "text": "Mis tíos vivían cerca de nuestra casa.",
+              "correct": false
+            },
+            {
+              "text": "Celebrábamos la Navidad y preparábamos una cena especial para el Año Nuevo.",
+              "correct": true
+            },
+            {
+              "text": "Nos reuníamos en casa de mis abuelos.",
+              "correct": false
+            },
+            {
+              "text": "Mis primos llegaban generalmente por la tarde.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stories and Anecdotes",
+      "questions": [
+        {
+          "question": "¿Por qué tuvo que inclinar la cabeza Jacinta cuando entró en el taller de José?",
+          "answers": [
+            {
+              "text": "Porque buscaba algo en el suelo.",
+              "correct": false
+            },
+            {
+              "text": "Porque la puerta estaba cerrada.",
+              "correct": false
+            },
+            {
+              "text": "Porque le dolía el cuello.",
+              "correct": false
+            },
+            {
+              "text": "Porque llevaba un sombrero enorme.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hacía normalmente Jacinta mientras José trabajaba en sus grabados?",
+          "answers": [
+            {
+              "text": "Le preparaba la comida.",
+              "correct": false
+            },
+            {
+              "text": "Pasaba la tarde conversando con él.",
+              "correct": true
+            },
+            {
+              "text": "Le ayudaba a preparar las tintas.",
+              "correct": false
+            },
+            {
+              "text": "Leía los periódicos de la capital.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hizo José cuando encontró un dibujo antiguo entre sus papeles?",
+          "answers": [
+            {
+              "text": "Llamó a Pedroza porque necesitaba su ayuda.",
+              "correct": false
+            },
+            {
+              "text": "Guardó el dibujo porque no le gustaba.",
+              "correct": false
+            },
+            {
+              "text": "Buscó a Jacinta porque quería regalarle el dibujo.",
+              "correct": false
+            },
+            {
+              "text": "Recordó las conversaciones con Jacinta y comenzó a esbozar una figura.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué entró José en la sombrerería donde conoció a Jacinta?",
+          "answers": [
+            {
+              "text": "Porque necesitaba un sombrero nuevo, pues el suyo comenzaba a mostrar los estragos de los años.",
+              "correct": true
+            },
+            {
+              "text": "Porque quería vender algunos de sus grabados.",
+              "correct": false
+            },
+            {
+              "text": "Porque buscaba un regalo para una amiga.",
+              "correct": false
+            },
+            {
+              "text": "Porque deseaba hablar con el dueño de la tienda.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le dijo Jacinta a José cuando él le explicó que dibujaba calaveras?",
+          "answers": [
+            {
+              "text": "Que necesitaba un sombrero que lo hiciera parecer vivo.",
+              "correct": true
+            },
+            {
+              "text": "Que quería aprender a dibujar calaveras.",
+              "correct": false
+            },
+            {
+              "text": "Que no le gustaban sus grabados.",
+              "correct": false
+            },
+            {
+              "text": "Que quería que dibujara su retrato.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué tiempo hacía cuando Jacinta llegó a la Ciudad de México?",
+          "answers": [
+            {
+              "text": "Hacía mucho calor.",
+              "correct": false
+            },
+            {
+              "text": "Llovía.",
+              "correct": true
+            },
+            {
+              "text": "Hacía mucho viento.",
+              "correct": false
+            },
+            {
+              "text": "Nevaba.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué dijo Daniel que Posada habría encontrado mucha inspiración en Octavio?",
+          "answers": [
+            {
+              "text": "Porque Octavio coleccionaba las obras de Posada.",
+              "correct": false
+            },
+            {
+              "text": "Porque Octavio conocía muy bien las técnicas del grabado.",
+              "correct": false
+            },
+            {
+              "text": "Porque Octavio tenía muchos amigos pintores.",
+              "correct": false
+            },
+            {
+              "text": "Porque Octavio defendía precisamente las apariencias sociales que Posada criticaba.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reaccionó Octavio cuando Camila le preguntó si quería decir que todos íbamos a morir?",
+          "answers": [
+            {
+              "text": "Aceptó la explicación de Camila, pero insistió en que su manera de expresarla era más sofisticada.",
+              "correct": true
+            },
+            {
+              "text": "Cambió de tema porque no sabía qué contestar.",
+              "correct": false
+            },
+            {
+              "text": "Se enojó porque Camila no comprendía sus explicaciones.",
+              "correct": false
+            },
+            {
+              "text": "Se despidió porque tenía prisa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué diferencia había entre las preferencias musicales de Don Folías y las de la Calavera del Fandango?",
+          "answers": [
+            {
+              "text": "Don Folías prefería el vals y Fandango el jarabe.",
+              "correct": true
+            },
+            {
+              "text": "Los dos preferían los bailes franceses.",
+              "correct": false
+            },
+            {
+              "text": "Don Folías prefería el jarabe y Fandango el vals.",
+              "correct": false
+            },
+            {
+              "text": "A ninguno de los dos le gustaba bailar.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué consideraba Fandango que José les había hecho un gran favor al convertirlos en calaveras?",
+          "answers": [
+            {
+              "text": "Porque les enseñó a bailar el vals y el jarabe.",
+              "correct": false
+            },
+            {
+              "text": "Porque les permitió conservar sus riquezas.",
+              "correct": false
+            },
+            {
+              "text": "Porque les permitió ser amigos a pesar de sus diferencias sociales.",
+              "correct": true
+            },
+            {
+              "text": "Porque los convirtió en personajes de la alta sociedad.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hacías cuando empezó a llover ayer?",
+          "answers": [
+            {
+              "text": "Caminaba por el parque con mi perro.",
+              "correct": true
+            },
+            {
+              "text": "Empezó a llover a las cuatro de la tarde.",
+              "correct": false
+            },
+            {
+              "text": "Llovió durante casi dos horas.",
+              "correct": false
+            },
+            {
+              "text": "Hacía bastante frío.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Dónde estabas cuando recibiste la noticia?",
+          "answers": [
+            {
+              "text": "Recibí la noticia por teléfono.",
+              "correct": false
+            },
+            {
+              "text": "Estaba en la oficina hablando con un compañero.",
+              "correct": true
+            },
+            {
+              "text": "Me sorprendió mucho la noticia.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermana me dio la noticia.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué llegaste tarde a la reunión?",
+          "answers": [
+            {
+              "text": "La reunión era en el centro de la ciudad.",
+              "correct": false
+            },
+            {
+              "text": "La reunión empezó a las nueve.",
+              "correct": false
+            },
+            {
+              "text": "Llegué unos veinte minutos tarde.",
+              "correct": false
+            },
+            {
+              "text": "Porque había mucho tráfico en la carretera.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué pasó mientras preparabas la cena?",
+          "answers": [
+            {
+              "text": "La cena estaba casi lista.",
+              "correct": false
+            },
+            {
+              "text": "Preparaba una sopa de verduras.",
+              "correct": false
+            },
+            {
+              "text": "Sonó el teléfono y dejé de cocinar para contestar.",
+              "correct": true
+            },
+            {
+              "text": "Mi esposo estaba en la sala.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo conociste a tu mejor amigo?",
+          "answers": [
+            {
+              "text": "Vivía cerca de mi casa.",
+              "correct": false
+            },
+            {
+              "text": "Era una persona muy simpática.",
+              "correct": false
+            },
+            {
+              "text": "Lo conocí cuando los dos estudiábamos en la universidad.",
+              "correct": true
+            },
+            {
+              "text": "Teníamos muchos intereses en común.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué decidiste comprar otro automóvil?",
+          "answers": [
+            {
+              "text": "Compré un automóvil de color azul.",
+              "correct": false
+            },
+            {
+              "text": "Porque mi automóvil anterior tenía muchos problemas mecánicos.",
+              "correct": true
+            },
+            {
+              "text": "Fui a la agencia con mi hermano.",
+              "correct": false
+            },
+            {
+              "text": "Pagué una parte en efectivo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué tiempo hacía cuando llegaste a la playa?",
+          "answers": [
+            {
+              "text": "Llegué poco antes del mediodía.",
+              "correct": false
+            },
+            {
+              "text": "Hacía calor y brillaba el sol.",
+              "correct": true
+            },
+            {
+              "text": "Había muchos turistas en la playa.",
+              "correct": false
+            },
+            {
+              "text": "Fui a la playa con mi familia.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué encontraste mientras limpiabas tu habitación?",
+          "answers": [
+            {
+              "text": "Mi habitación era bastante pequeña.",
+              "correct": false
+            },
+            {
+              "text": "Limpiaba mi habitación todos los sábados.",
+              "correct": false
+            },
+            {
+              "text": "Encontré unas fotografías de cuando era niño.",
+              "correct": true
+            },
+            {
+              "text": "Tardé casi dos horas en limpiarla.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo te sentías antes de presentar tu primer examen de español?",
+          "answers": [
+            {
+              "text": "Estudié con dos compañeros de clase.",
+              "correct": false
+            },
+            {
+              "text": "Presenté el examen el lunes por la mañana.",
+              "correct": false
+            },
+            {
+              "text": "Estaba un poco nervioso porque no conocía bien los verbos irregulares.",
+              "correct": true
+            },
+            {
+              "text": "Obtuve una buena calificación.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué decidiste visitar México por primera vez?",
+          "answers": [
+            {
+              "text": "Pasé dos semanas en la Ciudad de México.",
+              "correct": false
+            },
+            {
+              "text": "Viajé a México con unos amigos.",
+              "correct": false
+            },
+            {
+              "text": "Visité varios museos y sitios arqueológicos.",
+              "correct": false
+            },
+            {
+              "text": "Porque me interesaban mucho la historia y la cultura mexicanas.",
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Experiences and Reflections",
+      "questions": [
+        {
+          "question": "¿Con qué adornó José el enorme sombrero de la figura que estaba dibujando?",
+          "answers": [
+            {
+              "text": "Con pequeñas piedras preciosas.",
+              "correct": false
+            },
+            {
+              "text": "Con flores de distintos colores.",
+              "correct": false
+            },
+            {
+              "text": "Con largas plumas de avestruz.",
+              "correct": true
+            },
+            {
+              "text": "Con cintas de seda francesa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué personajes reconoció Frida cuando observó el mural de Diego?",
+          "answers": [
+            {
+              "text": "A la emperatriz Carlota y a Maximiliano.",
+              "correct": false
+            },
+            {
+              "text": "A José Guadalupe Posada y a Diego representado como niño.",
+              "correct": true
+            },
+            {
+              "text": "A Jacinta y a su amiga francesa.",
+              "correct": false
+            },
+            {
+              "text": "A Pedroza y a su joven aprendiz.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué quería Diego al incluir a la Catrina entre los personajes de su mural?",
+          "answers": [
+            {
+              "text": "Quería rendir homenaje a la moda francesa.",
+              "correct": false
+            },
+            {
+              "text": "Quería representar exclusivamente a las damas de la alta sociedad.",
+              "correct": false
+            },
+            {
+              "text": "Quería que estuviera entre todos ellos, con su sombrero francés y sus huesos mexicanos.",
+              "correct": true
+            },
+            {
+              "text": "Quería mostrar cómo se vestían las mujeres durante el Imperio de Maximiliano.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué comprendió el joven José después de escuchar los consejos de Pedroza?",
+          "answers": [
+            {
+              "text": "Que necesitaba aprender a dibujar rostros más realistas.",
+              "correct": false
+            },
+            {
+              "text": "Que un dibujo podía hacer reír, pero también revelar verdades que muchas personas preferían ocultar.",
+              "correct": true
+            },
+            {
+              "text": "Que debía abandonar su trabajo en el taller.",
+              "correct": false
+            },
+            {
+              "text": "Que los políticos apreciaban mucho las caricaturas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hizo Jacinta antes de acostarse, la noche que recibió la invitación a la recepción?",
+          "answers": [
+            {
+              "text": "Se miró en el espejo y pronunció en voz baja su nuevo nombre.",
+              "correct": true
+            },
+            {
+              "text": "Escribió una carta a su familia.",
+              "correct": false
+            },
+            {
+              "text": "Preparó el vestido que llevaba a las fiestas.",
+              "correct": false
+            },
+            {
+              "text": "Fue al taller de José para pedirle consejo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Según Diego, ¿qué tenía de maravilloso el trabajo artístico de José Guadalupe Posada?",
+          "answers": [
+            {
+              "text": "Con unos cuantos trazos podía decir lo que otros necesitaban páginas enteras para explicar.",
+              "correct": true
+            },
+            {
+              "text": "Utilizaba materiales que importaba de Francia.",
+              "correct": false
+            },
+            {
+              "text": "Dibujaba retratos que parecían fotografías.",
+              "correct": false
+            },
+            {
+              "text": "Conocía personalmente a todos los personajes que dibujaba.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué cuestionaba Camila cuando le preguntó a Octavio sobre la Catrina y el Louvre?",
+          "answers": [
+            {
+              "text": "La relación que Octavio establecía entre el museo francés y la Catrina.",
+              "correct": true
+            },
+            {
+              "text": "La importancia de los museos mexicanos.",
+              "correct": false
+            },
+            {
+              "text": "El interés de Daniel por la pintura francesa.",
+              "correct": false
+            },
+            {
+              "text": "La nacionalidad de Diego Rivera.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué resultó irónica la respuesta de Octavio cuando Camila le preguntó por su pintura favorita de Frida Kahlo?",
+          "answers": [
+            {
+              "text": "Porque confundió a Frida Kahlo con otra pintora mexicana.",
+              "correct": false
+            },
+            {
+              "text": "Porque dijo que prefería los grabados de Posada.",
+              "correct": false
+            },
+            {
+              "text": "Porque reconoció que nunca visitaba los museos.",
+              "correct": false
+            },
+            {
+              "text": "Porque evitó responder una pregunta sencilla mientras intentaba parecer intelectualmente superior.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué extrañaba El Hueso del taller de José?",
+          "answers": [
+            {
+              "text": "Las visitas de los políticos y los empresarios.",
+              "correct": false
+            },
+            {
+              "text": "Las conversaciones, el olor de la tinta y las carcajadas de José.",
+              "correct": true
+            },
+            {
+              "text": "Los elegantes sombreros de las clientas.",
+              "correct": false
+            },
+            {
+              "text": "Las fiestas que organizaban los artistas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿De quiénes se burlaba José en sus grabados?",
+          "answers": [
+            {
+              "text": "Exclusivamente de los revolucionarios.",
+              "correct": false
+            },
+            {
+              "text": "Solamente de los aristócratas.",
+              "correct": false
+            },
+            {
+              "text": "Tanto de los poderosos como de los revolucionarios.",
+              "correct": true
+            },
+            {
+              "text": "Únicamente de las personas pobres.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te gustaba hacer de niño que todavía disfrutas?",
+          "answers": [
+            {
+              "text": "Pasé mi infancia en un pueblo pequeño.",
+              "correct": false
+            },
+            {
+              "text": "Mis hermanos eran mayores que yo.",
+              "correct": false
+            },
+            {
+              "text": "Me gustaba dibujar y todavía dibujo cuando tengo tiempo libre.",
+              "correct": true
+            },
+            {
+              "text": "Mi padre trabajaba en una escuela.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué lugar visitaste que te gustaría volver a visitar?",
+          "answers": [
+            {
+              "text": "Visité Guanajuato y me gustaría regresar algún día.",
+              "correct": true
+            },
+            {
+              "text": "Viajé con unos amigos de la universidad.",
+              "correct": false
+            },
+            {
+              "text": "Pasé una semana de vacaciones.",
+              "correct": false
+            },
+            {
+              "text": "Compré los boletos por Internet.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué te interesaste en la cultura mexicana?",
+          "answers": [
+            {
+              "text": "Estudié español durante varios años.",
+              "correct": false
+            },
+            {
+              "text": "Porque de niño escuchaba las historias que me contaban mis abuelos sobre México.",
+              "correct": true
+            },
+            {
+              "text": "Visité México por primera vez en 2018.",
+              "correct": false
+            },
+            {
+              "text": "Tengo varios amigos mexicanos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué diferencias notas entre la manera de vestir de antes y la de ahora?",
+          "answers": [
+            {
+              "text": "Generalmente compro mi ropa por Internet.",
+              "correct": false
+            },
+            {
+              "text": "Ayer compré una camisa y unos pantalones.",
+              "correct": false
+            },
+            {
+              "text": "Antes la gente se vestía de manera más formal; ahora prefiere la ropa cómoda e informal.",
+              "correct": true
+            },
+            {
+              "text": "Mi abuela tenía muchos vestidos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué experiencia cambió tu manera de ver el mundo?",
+          "answers": [
+            {
+              "text": "Mi hermano vive en otro país.",
+              "correct": false
+            },
+            {
+              "text": "Siempre me interesan las noticias internacionales.",
+              "correct": false
+            },
+            {
+              "text": "Leo el periódico todas las mañanas.",
+              "correct": false
+            },
+            {
+              "text": "Un viaje que hice a otro país, donde conocí personas con costumbres muy diferentes de las mías.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué tradición familiar conservas desde tu infancia?",
+          "answers": [
+            {
+              "text": "Todavía preparo los tamales que mi abuela me enseñó a hacer.",
+              "correct": true
+            },
+            {
+              "text": "Mis abuelos vivían cerca de nuestra casa.",
+              "correct": false
+            },
+            {
+              "text": "Mi madre preparaba la comida todos los días.",
+              "correct": false
+            },
+            {
+              "text": "El año pasado celebramos la Navidad en casa de mi hermana.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué aprendiste de una persona que admirabas cuando eras joven?",
+          "answers": [
+            {
+              "text": "Mi maestro trabajaba en una escuela pública.",
+              "correct": false
+            },
+            {
+              "text": "Mi maestro de historia era una persona muy paciente.",
+              "correct": false
+            },
+            {
+              "text": "Conocí a mi maestro cuando tenía quince años.",
+              "correct": false
+            },
+            {
+              "text": "Aprendí que escuchar a los demás es tan importante como expresar mis propias opiniones.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hacías antes para comunicarte con tus amigos y qué haces ahora?",
+          "answers": [
+            {
+              "text": "Ayer recibí un mensaje de un viejo amigo.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos vivían en diferentes ciudades.",
+              "correct": false
+            },
+            {
+              "text": "Compré mi primer teléfono celular hace muchos años.",
+              "correct": false
+            },
+            {
+              "text": "Antes les escribía cartas; ahora les envío mensajes por teléfono.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué opinas de las personas que intentan aparentar lo que no son?",
+          "answers": [
+            {
+              "text": "Conocí a muchas personas elegantes en una fiesta.",
+              "correct": false
+            },
+            {
+              "text": "Pienso que es más importante ser auténtico que impresionar a los demás.",
+              "correct": true
+            },
+            {
+              "text": "Mi abuelo siempre llevaba sombrero.",
+              "correct": false
+            },
+            {
+              "text": "Cuando era joven, me gustaba comprar ropa elegante.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Después de conocer la historia de la Catrina, ¿cómo interpretas ahora esta figura?",
+          "answers": [
+            {
+              "text": "Mi familia celebra el Día de Muertos todos los años.",
+              "correct": false
+            },
+            {
+              "text": "Leí la historia el fin de semana pasado.",
+              "correct": false
+            },
+            {
+              "text": "Vi varias imágenes de la Catrina en un museo.",
+              "correct": false
+            },
+            {
+              "text": "Antes pensaba que era solamente una decoración del Día de Muertos; ahora comprendo que también representa una crítica social.",
+              "correct": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script src="/shared/conversational-listening-collection.js"></script>
+<script>
+  const emblem = document.getElementById("cl-emblem");
+  if (emblem) emblem.alt = "Calavera Garbancera engraving";
+</script>
+</body>
+</html>
