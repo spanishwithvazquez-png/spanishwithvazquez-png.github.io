@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literary Vocabulary — La dama del sombrero de plumas</title>
+  <link rel="stylesheet" href="/shared/literary-vocabulary.css">
+  <style>
+    [hidden] { display: none !important; }
+    .practice-menu { max-width: 850px; margin: 0 auto 14px; border: 1px solid var(--gold, #b78a43); border-radius: 5px; overflow: hidden; background: var(--paper, #faf5e8); }
+    .practice-menu .menu-title { position: relative; background: var(--navy, #192d43); border-left: 6px solid var(--gold, #b78a43); padding: 15px 140px 15px 22px; min-height: 116px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; color: #fff0bd; }
+    .menu-mask { position: absolute; top: 50%; right: 17px; transform: translateY(-50%); width: 108px; height: 108px; object-fit: contain; display: block; }
+    .menu-title h1 { margin: 0; font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.25 Georgia, serif; }
+    .menu-title p { margin: 5px 0 0; font: italic 1rem/1.4 Georgia, serif; color: #f4d59d; }
+    .menu-body { padding: 12px 18px; }
+    .menu-body label { display: block; margin-bottom: 6px; color: var(--navy, #192d43); font: 600 .9rem/1.4 Arial, sans-serif; }
+    .practice-select { display: block; width: 100%; min-width: 0; min-height: 42px; border: 1px solid #b8a585; border-radius: 4px; background: #fffdf7; color: var(--navy, #192d43); padding: 8px 11px; font: 600 .95rem/1.35 Arial, sans-serif; }
+    .practice-select:focus-visible { outline: 3px solid #87501f; outline-offset: 3px; }
+    .practice-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .practice-nav button { min-height: 38px; border: 1px solid #b8a585; background: #fffdf7; color: var(--navy, #192d43); border-radius: 4px; padding: 7px 14px; font: 600 .9rem/1.35 Arial, sans-serif; cursor: pointer; }
+    .practice-nav button:hover:not(:disabled) { background: #eee4ce; }
+    .practice-nav button:disabled { opacity: .52; cursor: default; }
+    .practice-position { color: var(--muted, #705537); font-size: .85rem; text-align: center; white-space: nowrap; }
+    .menu-status { margin: 8px 0 0; color: var(--muted, #705537); font-size: .9rem; }
+    .return-control { max-width: 850px; margin: 12px auto 0; }
+    .return-control button { background: #f7f2e9; color: var(--navy, #192d43); border: 1px solid var(--line, #d4c4a6); border-left: 4px solid var(--gold, #b78a43); border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+    @media (max-width: 550px) { .practice-menu .menu-title { padding: 12px 112px 12px 14px; min-height: 100px; } .menu-mask { width: 90px; height: 90px; right: 10px; } .menu-body { padding: 10px 12px; } .practice-nav button { padding: 7px 10px; } }
+  </style>
+</head>
+<body>
+  <nav class="practice-menu" aria-label="Literary vocabulary practices" id="practice-list">
+    <div class="menu-title">
+      <h1>Literary Vocabulary</h1>
+      <p lang="es">La dama del sombrero de plumas</p>
+      <img class="menu-mask" src="/shared/Antique%20Calavera%20Hat%20Emblem.png" alt="La Calavera Garbancera wearing an elaborate feathered hat">
+    </div>
+    <div class="menu-body">
+      <label for="practice-select">Select a practice</label>
+      <select class="practice-select" id="practice-select" aria-controls="literary-vocabulary-app">
+        <optgroup label="Main Reading">
+          <option lang="es" value="la-joven-y-madame-jacqueline">La joven y Madame Jacqueline</option>
+          <option lang="es" value="en-los-tiempos-de-jose">En los tiempos de José</option>
+          <option lang="es" value="el-nacimiento-de-la-garbancera">El nacimiento de la Garbancera</option>
+        </optgroup>
+        <optgroup label="Supplementary Readings">
+          <option lang="es" value="el-joven-que-dibujaba-la-muerte">El joven que dibujaba la muerte</option>
+          <option lang="es" value="el-viaje-de-jacinta">El viaje de Jacinta</option>
+          <option lang="es" value="un-encuentro-inesperado">Un encuentro inesperado</option>
+          <option lang="es" value="el-precio-de-un-sombrero">El precio de un sombrero</option>
+          <option lang="es" value="de-la-garbancera-a-la-catrina">De la Garbancera a la Catrina</option>
+        </optgroup>
+      </select>
+      <div class="practice-nav">
+        <button type="button" id="practice-prev" aria-controls="literary-vocabulary-app" disabled>Previous</button>
+        <span class="practice-position" id="practice-position" role="status">Practice 1 of 8</span>
+        <button type="button" id="practice-next" aria-controls="literary-vocabulary-app" disabled>Next</button>
+      </div>
+      <p class="menu-status" id="menu-status" role="status" hidden></p>
+    </div>
+  </nav>
+  <div id="literary-vocabulary-app" hidden></div>
+  <div class="return-control" id="return-control" hidden><button type="button" id="return-to-list">↑ Choose another practice</button></div>
+  <noscript>This activity requires JavaScript.</noscript>
+  <script>
+    (() => {
+      "use strict";
+      const practices = [
+  {
+    "id": "la-joven-y-madame-jacqueline",
+    "label": "La joven y Madame Jacqueline",
+    "title": "La joven y Madame Jacqueline",
+    "subtitle": "La dama del sombrero de plumas",
+    "paragraphs": [
+      "En 1928, una joven que llevaba un *cuaderno* bajo el brazo se acercó a Diego Rivera mientras este pintaba un *mural*. Diego dejó su *pincel* por un momento para mostrarle un *grabado* de José Guadalupe Posada. En él aparecía el *rostro* de una mujer que llevaba un enorme sombrero *adornado* con plumas.",
+      "A principios del siglo XX, Madame Jacqueline frecuentaba los salones más elegantes de la capital, aunque no procedía de una familia *aristocrática*. Los hombres más influyentes de México hablaban delante de ella de *asuntos* políticos y económicos. Jacqueline sabía escuchar sin *interrumpir* a sus acompañantes. El mundo en que se movía era muy diferente del de un *peón* que trabajaba en una hacienda."
+    ]
+  },
+  {
+    "id": "en-los-tiempos-de-jose",
+    "label": "En los tiempos de José",
+    "title": "En los tiempos de José",
+    "subtitle": "La dama del sombrero de plumas",
+    "paragraphs": [
+      "Después de que cerró el museo, las calaveras comenzaron a recordar los años que habían pasado en el *taller* de José Guadalupe Posada. Don Folías recordaba la elegancia de los *caballeros* de aquella época, mientras que la Revolucionaria criticaba el *lujo* en que vivían los ricos. Algunos gastaban su dinero en ropa francesa para *aparentar* que tenían una posición social más elevada. A José le gustaba *burlarse de* los poderosos mediante sus dibujos.",
+      "Ahora, convertidos todos en calaveras, resultaba difícil *distinguir* a los ricos de los pobres. Ya no importaba *pertenecer* a una familia importante. Don Pancho le dijo a Don Folías que, cuando estaban vivos, era lógico *suponer* que jamás lo habría invitado a su casa. Al escuchar la respuesta de Don Folías, sus compañeros *soltaron* una enorme *carcajada*."
+    ]
+  },
+  {
+    "id": "el-nacimiento-de-la-garbancera",
+    "label": "El nacimiento de la Garbancera",
+    "title": "El nacimiento de la Garbancera",
+    "subtitle": "La dama del sombrero de plumas",
+    "paragraphs": [
+      "Una tarde, Jacinta llegó a visitar a José con un sombrero tan grande que el artista bromeó diciendo que iba a *derribar* la puerta. Mientras tomaban café, Jacinta le contó que un mexicano consideraba *atrasadas* las costumbres de su propio país, aunque *apenas* sabía pronunciar el nombre de un restaurante francés. Después hablaron de los *sacrificios* que exigía la elegancia. Jacinta le anunció que su próximo sombrero llevaría tres plumas de *avestruz*, pues lo importante era *llamar la atención*.",
+      "Unos años después, José recordó aquella conversación y comenzó a *esbozar* una figura sobre una hoja de papel. Dibujó primero los *rasgos* faciales y después añadió un sombrero con unas plumas tan *extravagantes* que habrían provocado la envidia de una emperatriz. Recordó también que Jacinta le había pedido que, si algún día la dibujaba, procurara que saliera *favorecida*."
+    ]
+  },
+  {
+    "id": "el-joven-que-dibujaba-la-muerte",
+    "label": "El joven que dibujaba la muerte",
+    "title": "El joven que dibujaba la muerte",
+    "subtitle": "",
+    "paragraphs": [
+      "José Guadalupe Posada comenzó a trabajar como *aprendiz* de Trinidad Pedroza. Allí aprendió a utilizar las *herramientas* de impresión y a preparar las *tintas*. Tenía la *costumbre* de dibujar todo lo que veía. Una mañana encontró en un periódico el *retrato* de un político que hablaba de la *honestidad* y del servicio al pueblo.",
+      "José decidió dibujar al político con unos enormes *bolsillos* llenos de *monedas*. Cuando Pedroza descubrió la caricatura, no pudo contener la risa. Reconoció que su joven discípulo tenía mucho *talento*, pero le advirtió que debía tener cuidado con los hombres poderosos. José comenzaba a comprender que sus dibujos podían revelar las verdades que otros preferían *ocultar*."
+    ]
+  },
+  {
+    "id": "el-viaje-de-jacinta",
+    "label": "El viaje de Jacinta",
+    "title": "El viaje de Jacinta",
+    "subtitle": "",
+    "paragraphs": [
+      "En 1889, Jacinta llegó a la Ciudad de México con una vieja *maleta* y unos cuantos pesos escondidos en el *forro* de su *abrigo*. Durante el viaje en tren, compartió el *vagón* con dos hombres elegantemente vestidos. Uno de ellos hablaba *sin parar* de sus negocios y sus relaciones políticas. Con cierto aire de *superioridad*, le aconsejó que buscara un buen *marido* en lugar de preocuparse por su futuro profesional.",
+      "Al llegar a la estación, el otro viajero se acercó *discretamente* a Jacinta y le ofreció una oportunidad de trabajo. Su hermana necesitaba una *ayudante* para atender a los clientes de su tienda de sombreros. El hombre le entregó una *tarjeta* con la dirección del establecimiento. Jacinta salió de la estación con una nueva esperanza."
+    ]
+  },
+  {
+    "id": "un-encuentro-inesperado",
+    "label": "Un encuentro inesperado",
+    "title": "Un encuentro inesperado",
+    "subtitle": "",
+    "paragraphs": [
+      "Una mañana de 1889, José entró en una *sombrerería* del centro de la Ciudad de México. Su viejo sombrero mostraba los *estragos* de los años. Una joven le preguntó si buscaba algún modelo *en particular*. Al ver los hermosos ojos de la muchacha, José olvidó *por un instante* el *motivo* de su visita.",
+      "La joven le mostró varios sombreros. José se probó uno frente al *espejo*, pero no estaba del todo *convencido* de que le quedara bien. Cuando le contó que era *grabador* y que se dedicaba a dibujar calaveras, ella bromeó diciendo que necesitaba un sombrero que lo hiciera parecer vivo. Le *entregó* otro modelo que finalmente decidió comprar. Antes de despedirse, José la invitó a conocer sus dibujos y le explicó que, aunque prefería dibujar calaveras, *de vez en cuando* también dibujaba a los vivos."
+    ]
+  },
+  {
+    "id": "el-precio-de-un-sombrero",
+    "label": "El precio de un sombrero",
+    "title": "El precio de un sombrero",
+    "subtitle": "",
+    "paragraphs": [
+      "Una *clienta habitual* de la sombrerería admiraba el *buen gusto* de Jacinta para elegir los sombreros más elegantes. Un día le preguntó cuánto ganaba trabajando en la tienda. Jacinta le respondió que ganaba apenas *lo suficiente* para comer. La mujer la invitó a una *recepción privada* donde tendría la oportunidad de conocer a políticos y *empresarios* adinerados.",
+      "Según la mujer, el nombre de Jacinta Robles era más apropiado para vender *garbanzos* en el mercado que para conquistar los salones de la *alta sociedad*. Le sugirió que adoptara un nombre francés y le explicó que muchos *títulos de nobleza* eran producto de la imaginación. También prometió *encargarse* del vestido y del sombrero si aceptaba la invitación. Aquella noche, Jacinta se quedó *pensativa*, considerando la posibilidad de convertirse en Jacqueline de Montserrat."
+    ]
+  },
+  {
+    "id": "de-la-garbancera-a-la-catrina",
+    "label": "De la Garbancera a la Catrina",
+    "title": "De la Garbancera a la Catrina",
+    "subtitle": "",
+    "paragraphs": [
+      "En 1947, Frida encontró a Diego trabajando en los *bocetos* de su nuevo mural, en el que aparecerían personajes de *distintas épocas* de la historia de México. Frida examinó *detenidamente* uno de los dibujos y reconoció a la Garbancera. Diego le había dado *por fin* un cuerpo a la famosa calavera. Entre bromas, Frida le aconsejó que no le pusiera su enorme *barriga* ni sus *ojos saltones*.",
+      "Diego sugirió vestir a la calavera con una *falda* como la que llevaba Frida. Además, le había dibujado una *serpiente emplumada*, símbolo de Quetzalcóatl, *alrededor del cuello*. Los dos artistas recordaron el extraordinario talento de Posada, quien era capaz de expresar una profunda crítica social con *unos cuantos trazos*."
+    ]
+  }
+];
+      const selector = document.getElementById("practice-select");
+      const previous = document.getElementById("practice-prev");
+      const next = document.getElementById("practice-next");
+      const position = document.getElementById("practice-position");
+      const app = document.getElementById("literary-vocabulary-app");
+      const status = document.getElementById("menu-status");
+      const returnControl = document.getElementById("return-control");
+      const saved = new Map();
+      let current = null;
+      let loading = false;
+
+      function updateNavigation(index, busy = false) {
+        selector.disabled = busy;
+        selector.selectedIndex = index;
+        previous.disabled = busy || index <= 0;
+        next.disabled = busy || index < 0 || index >= practices.length - 1;
+        position.textContent = index < 0 ? `${practices.length} practices` : `Practice ${index + 1} of ${practices.length}`;
+      }
+
+      function select(id, origin = null) {
+        if (loading || current === id) return;
+        const index = practices.findIndex(item => item.id === id);
+        if (index < 0) return;
+        const practice = practices[index];
+        if (current !== null) saved.set(current, Array.from(app.childNodes));
+        current = null;
+        app.replaceChildren();
+        app.hidden = true;
+        returnControl.hidden = true;
+        status.hidden = true;
+        function restoreFocus() {
+          if (origin) (origin.disabled ? selector : origin).focus({preventScroll:true});
+        }
+        function ready() {
+          current = id;
+          app.hidden = false;
+          returnControl.hidden = false;
+          updateNavigation(index);
+          restoreFocus();
+        }
+        if (saved.has(id)) {
+          app.replaceChildren(...saved.get(id));
+          saved.delete(id);
+          ready();
+          return;
+        }
+        loading = true;
+        updateNavigation(index, true);
+        status.textContent = "Loading practice…";
+        status.hidden = false;
+        window.literaryVocabularyConfig = practice;
+        const script = document.createElement("script");
+        script.src = "/shared/literary-vocabulary.js";
+        function finish(success) {
+          script.remove();
+          loading = false;
+          status.hidden = success;
+          if (success) {
+            ready();
+          } else {
+            app.replaceChildren();
+            updateNavigation(-1);
+            status.textContent = "Unable to load this practice. Please select it again.";
+            restoreFocus();
+          }
+        }
+        script.onload = () => finish(app.querySelectorAll(".lv-blank").length === 10);
+        script.onerror = () => finish(false);
+        document.body.append(script);
+      }
+      selector.addEventListener("change", () => select(selector.value, selector));
+      previous.addEventListener("click", () => {
+        const index = practices.findIndex(item => item.id === current);
+        if (index > 0) select(practices[index - 1].id, previous);
+      });
+      next.addEventListener("click", () => {
+        const index = practices.findIndex(item => item.id === current);
+        if (index >= 0 && index < practices.length - 1) select(practices[index + 1].id, next);
+      });
+      document.getElementById("return-to-list").addEventListener("click", () => {
+        selector.focus({preventScroll:true});
+        selector.scrollIntoView({block:"center",behavior:"instant"});
+      });
+      // Open the first practice immediately without moving the parent page.
+      select(practices[0].id);
+    })();
+  </script>
+</body>
+</html>
