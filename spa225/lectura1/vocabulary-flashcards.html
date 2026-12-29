@@ -9,13 +9,15 @@
   <style>
     #flashcards-app.has-collection-emblem header {
       position: relative;
-      padding-right: 104px;
+      padding-right: 140px;
+      min-height: 116px;
+      box-sizing: border-box;
     }
 
     .collection-emblem {
       position: absolute;
-      width: 72px;
-      height: 72px;
+      width: 108px;
+      height: 108px;
       object-fit: contain;
       top: 50%;
       right: 17px;
@@ -68,12 +70,13 @@
 
     @media (max-width: 600px) {
       #flashcards-app.has-collection-emblem header {
-        padding: 14px 77px 14px 14px;
+        padding: 14px 107px 14px 14px;
+        min-height: 98px;
       }
 
       .collection-emblem {
-        width: 60px;
-        height: 60px;
+        width: 90px;
+        height: 90px;
         right: 10px;
       }
 
