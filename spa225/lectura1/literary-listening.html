@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literary Listening — La dama del sombrero de plumas</title>
+  <link rel="stylesheet" href="/shared/literary-vocabulary.css">
+  <style>
+    #listening-app { max-width: 850px; margin: 0 auto; border: 1px solid var(--gold); border-radius: 5px; overflow: hidden; background: var(--paper); }
+    .listening-header { background: var(--navy); border-left: 6px solid var(--gold); padding: 15px 140px 15px 22px; min-height: 108px; box-sizing: border-box; color: #fff0bd; position: relative; }
+    .listening-header h1 { margin: 0; font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.25 Georgia, serif; }
+    .listening-header p { margin: 5px 0 0; font: italic 1rem/1.4 Georgia, serif; color: #f4d59d; }
+    .menu-mask { position: absolute; top: 50%; right: 17px; transform: translateY(-50%); width: 108px; height: 108px; object-fit: contain; }
+    .scene-nav { padding: 13px 18px; border-bottom: 1px solid var(--line); }
+    .scene-nav label { display: block; margin-bottom: 6px; color: var(--navy); font: 600 .9rem/1.4 Arial, sans-serif; }
+    #scene-select { display: block; width: 100%; min-height: 42px; border: 1px solid #b8a585; border-radius: 4px; background: #fffdf7; color: var(--navy); padding: 8px 11px; font: 600 .95rem/1.35 Arial, sans-serif; }
+    .scene-buttons { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .scene-buttons button { min-height: 38px; border: 1px solid #b8a585; background: #fffdf7; color: var(--navy); border-radius: 4px; padding: 7px 14px; font: 600 .9rem/1.35 Arial, sans-serif; cursor: pointer; }
+    .scene-buttons button:disabled { opacity: .5; cursor: default; }
+    #scene-position { color: var(--muted); font-size: .85rem; text-align: center; }
+    #scene-status { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    .audio-area { padding: 15px 18px 0; }
+    .audio-instructions { font-size: .95rem; text-align: center; line-height: 1.5; margin: 0 0 10px; }
+    .audio-frame { max-width: 460px; margin: 0 auto; border: 3px solid #192d43; border-radius: 6px; overflow: hidden; background: #192d43; }
+    .audio-frame iframe { display: block; width: calc(100% + 4px); max-width: none; aspect-ratio: 600 / 315; border: 0; margin: -2px; overflow: hidden; }
+    #literary-vocabulary-app { max-width: none; margin: 0; border: 0; border-radius: 0; overflow: visible; background: var(--paper); }
+    #literary-vocabulary-app .lv-header { display: none; }
+    #literary-vocabulary-app .lv-main { padding: 15px 18px 18px; }
+    #literary-vocabulary-app .lv-passage { font-size: 1rem; line-height: 1.85; }
+    #literary-vocabulary-app .lv-passage p { margin: 0 0 8px; }
+    #literary-vocabulary-app .lv-passage p:last-child { margin-bottom: 0; }
+    #literary-vocabulary-app .lv-bank { margin-bottom: 12px; }
+    #literary-vocabulary-app .lv-blank { min-width: 5.8em; }
+    #literary-vocabulary-app .speaker { color: var(--navy); font-family: Arial, Helvetica, sans-serif; font-size: .9em; }
+    @media (max-width: 550px) {
+      .listening-header { padding: 12px 110px 12px 14px; min-height: 90px; }
+      .menu-mask { width: 90px; height: 90px; right: 10px; }
+      .scene-nav, .audio-area { padding-left: 12px; padding-right: 12px; }
+      .scene-buttons button { padding: 7px 10px; }
+      #literary-vocabulary-app .lv-main { padding: 12px; }
+      #literary-vocabulary-app .lv-blank { max-width: 100%; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="listening-app">
+    <header class="listening-header">
+      <h1>Literary Listening</h1>
+      <p lang="es">La dama del sombrero de plumas</p>
+      <img class="menu-mask" width="108" height="108" src="/shared/Antique%20Calavera%20Hat%20Emblem.png" alt="La Calavera Garbancera wearing an elaborate feathered hat">
+    </header>
+    <nav class="scene-nav" aria-label="Listening practices">
+      <label for="scene-select">Select a scene</label>
+      <select id="scene-select"><optgroup label="Una tarde en la Alameda"><option value="0">Una señora muy elegante</option><option value="1">Un niño muy conocido</option><option value="2">La importancia de la elegancia</option><option value="3">La última palabra</option></optgroup><optgroup label="Cuando las calaveras hablan"><option value="4">Cuando se van los vivos</option><option value="5">En los tiempos de José</option><option value="6">Una tradición de película</option><option value="7">Los problemas de estar vivo</option></optgroup></select>
+      <div class="scene-buttons">
+        <button type="button" id="scene-prev">Previous</button>
+        <span id="scene-position" aria-live="polite"></span>
+        <button type="button" id="scene-next">Next</button>
+      </div>
+      <p id="scene-status" role="status" hidden></p>
+    </nav>
+    <section class="audio-area" aria-label="Listen to the scene">
+      <p class="audio-instructions">Play the dialogue. Complete the selected excerpts in the order you hear them.</p>
+      <div class="audio-frame" id="audio-frame"></div>
+    </section>
+    <div id="literary-vocabulary-app"></div>
+  </div>
+  <noscript>This activity requires JavaScript.</noscript>
+  <script>
+    (() => {
+      "use strict";
+      const scenes = [
+  {
+    "id": "scene-1",
+    "label": "Una señora muy elegante",
+    "title": "Una señora muy elegante",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293085505839235808/embed",
+    "paragraphs": [
+      "Daniel: Bienvenidos al Museo Mural Diego Rivera. Frente a ustedes está Sueño de una tarde dominical en la Alameda Central , una de las *obras más conocidas* del artista.",
+      "Camila: ¡Qué mural tan *impresionante*! ¿Quién es esa mujer tan elegante que aparece en el centro?",
+      "Daniel: Es La Catrina, una figura relacionada con la obra de José Guadalupe Posada. Su elegancia es parte de una crítica a las *apariencias sociales*.",
+      "Octavio: Eso es bastante *evidente*, joven. He visitado el Louvre tres veces y conozco perfectamente ese tipo de *simbolismo*.",
+      "Octavio: No, señorita. Pero el arte es *universal*. No espero que todo el mundo *comprenda* esas conexiones."
+    ]
+  },
+  {
+    "id": "scene-2",
+    "label": "Un niño muy conocido",
+    "title": "Un niño muy conocido",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293085497659156938/embed",
+    "paragraphs": [
+      "Camila: ¿Y quiénes son las personas que *acompañan* a La Catrina?",
+      "Daniel: A un lado está José Guadalupe Posada, el *grabador* que *inspiró* esta figura. Al otro lado vemos a Diego Rivera, *representado* cuando era niño. Detrás de él está Frida Kahlo.",
+      "Octavio: Naturalmente. Frida Kahlo. He visto varias *exposiciones* de su obra en Europa.",
+      "Octavio: Bueno, señorita, no acostumbro reducir el arte a simples *preferencias personales*.",
+      "Camila: Ah, qué lástima. Me *habría gustado* conocer su opinión."
+    ]
+  },
+  {
+    "id": "scene-3",
+    "label": "La importancia de la elegancia",
+    "title": "La importancia de la elegancia",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293085497912577748/embed",
+    "paragraphs": [
+      "Daniel: Rivera *reunió* en este mural personajes de diferentes *épocas* de la historia de México. También representó las diferencias entre las clases sociales.",
+      "Camila: Qué interesante. ¿Por qué algunas personas llevan ropa tan elegante, mientras que otras parecen bastante *humildes*?",
+      "Octavio: Permítame contestar, señorita. La elegancia siempre *ha distinguido* a las personas cultas. La ropa revela mucho sobre la educación y la *posición social* de una persona.",
+      "Octavio: No necesariamente, pero es un buen comienzo. Por algo existen las *primeras impresiones*.",
+      "Daniel: Qué interesante, licenciado. Es una lástima que Posada no *haya tenido* la oportunidad de conocerlo. Seguramente habría encontrado mucha *inspiración*."
+    ]
+  },
+  {
+    "id": "scene-4",
+    "label": "La última palabra",
+    "title": "La última palabra",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293085498159089998/embed",
+    "paragraphs": [
+      "Daniel: Antes de terminar, quisiera preguntarles qué *enseñanza* podemos obtener de La Catrina.",
+      "Camila: Creo que nos recuerda que todos somos *iguales ante la muerte*, *sin importar* cuánto dinero tengamos.",
+      "Octavio: Una interpretación *aceptable*, aunque bastante sencilla. Yo diría que representa una *profunda reflexión* sobre nuestra *condición existencial*.",
+      "Octavio: Bueno... sí, pero expresado de una manera mucho más *sofisticada*.",
+      "Daniel: Muchas gracias por acompañarnos. Espero que *hayan disfrutado* la visita."
+    ]
+  },
+  {
+    "id": "scene-5",
+    "label": "Cuando se van los vivos",
+    "title": "Cuando se van los vivos",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293087065878268538/embed",
+    "paragraphs": [
+      "NARRADOR: El *vigilante* del museo apagó las luces y cerró la puerta. Durante unos minutos, el silencio *reinó* en las salas. De pronto, una voz rompió la *tranquilidad* de la noche.",
+      "EL HUESO: Y pensar que antes no tenía *ni dónde caerse muerta*.",
+      "NARRADOR: Las calaveras soltaron una *carcajada*.",
+      "LA CALAVERA DEL FANDANGO: Sí. Dio tantos pasos *hacia atrás* que terminó en el suelo.",
+      "LA CALAVERA DEL FANDANGO: No sé. Lo primero que hizo fue *comprobar* si se había roto el teléfono.",
+      "DON PANCHO: Pues yo vi a una señora que se tomó veinte fotografías y después les puso unos *filtros* para parecer más joven.",
+      "DON FOLÍAS: ¡Qué *aficionados* al arte!"
+    ]
+  },
+  {
+    "id": "scene-6",
+    "label": "En los tiempos de José",
+    "title": "En los tiempos de José",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293087066596318208/embed",
+    "paragraphs": [
+      "EL HUESO: ¡Cómo extraño los tiempos en que estábamos en el *taller* de José!",
+      "EL HUESO: Las conversaciones, el olor de la *tinta* y las carcajadas de José cuando terminaba un grabado.",
+      "DON FOLÍAS: ¡Ah, aquellos tiempos! La gente sabía vestir con *elegancia*.",
+      "LA REVOLUCIONARIA: ¡Y mientras unos compraban *sombreros franceses*, otros no tenían para comer!",
+      "LA CALAVERA DEL FANDANGO: ¡Y nosotros el *jarabe*! ¿Quieres que te enseñe?",
+      "DON FOLÍAS: No, gracias. Ya no estoy para *esos trotes*.",
+      "LA REVOLUCIONARIA: A mí lo que me gustaba de José era que no tenía miedo de *burlarse* de los *poderosos*.",
+      "LA CALAVERA DEL FANDANGO: Porque, de haber sido ricos y pobres toda la vida, seguramente nunca *habríamos sido* amigos."
+    ]
+  },
+  {
+    "id": "scene-7",
+    "label": "Una tradición de película",
+    "title": "Una tradición de película",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293087067313668758/embed",
+    "paragraphs": [
+      "LA CALAVERA DEL FANDANGO: Sí, y miles de personas *aplaudiendo*.",
+      "DON FOLÍAS: Seguramente era el *desfile* del Día de Muertos.",
+      "LA REVOLUCIONARIA: ¡*Lo que nos faltaba*! ¿Ahora necesitamos que un inglés nos enseñe a celebrar el Día de Muertos?",
+      "DON FOLÍAS: Tienes que reconocer que ha sido un *éxito*. Vienen *turistas* de todas partes del mundo.",
+      "EL HUESO: Sí, pero antes los vivos iban a visitar a sus muertos. Ahora los muertos tienen que salir a *entretener* a los vivos.",
+      "DON PANCHO: ¿Se imaginan lo que *habría dicho* José si hubiera visto ese desfile?",
+      "DON PANCHO: ¡Por supuesto! Aunque conociendo a José, la película se habría llamado Agente 007: *permiso para resucitar*."
+    ]
+  },
+  {
+    "id": "scene-8",
+    "label": "Los problemas de estar vivo",
+    "title": "Los problemas de estar vivo",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293087067976815778/embed",
+    "paragraphs": [
+      "DON FOLÍAS: ¡Por supuesto! Extraño las buenas comidas, el vino francés y mis *trajes elegantes*.",
+      "DON FOLÍAS: ¡Ah, no! *En esas condiciones*, prefiero seguir muerto.",
+      "LA CALAVERA DEL FANDANGO: A mí me gustaría volver a bailar con alguien de *carne y hueso*.",
+      "LA REVOLUCIONARIA: Sí. Todavía hay muchas *injusticias* en el mundo.",
+      "LA REVOLUCIONARIA: ¡No habría sido necesaria si ustedes *hubieran compartido* un poquito de su riqueza!",
+      "DON PANCHO: Pues yo estoy muy contento aquí. No tengo que trabajar, no pago *alquiler* y nunca recibo una *factura*.",
+      "EL HUESO: Porque, si pudiera volver a la vida, me gustaría *abrazar* a las personas que quise.",
+      "DON PANCHO: ¡Qué barbaridad! ¡Hasta después de muertos tenemos que *cumplir un horario*!"
+    ]
+  }
+];
+      const selector = document.getElementById("scene-select");
+      const previous = document.getElementById("scene-prev");
+      const next = document.getElementById("scene-next");
+      const position = document.getElementById("scene-position");
+      const status = document.getElementById("scene-status");
+      const audio = document.getElementById("audio-frame");
+      const app = document.getElementById("literary-vocabulary-app");
+      const saved = new Map();
+      let current = -1;
+      let busy = false;
+      function navigation(index) {
+        selector.disabled = busy;
+        selector.selectedIndex = index;
+        previous.disabled = busy || index <= 0;
+        next.disabled = busy || index < 0 || index >= scenes.length - 1;
+        position.textContent = index < 0 ? scenes.length + " scenes" : "Scene " + (index+1) + " of " + scenes.length;
+      }
+      function setAudio(scene) {
+        // Replace the frame to stop playback when leaving a scene. No autoplay.
+        const frame = document.createElement("iframe");
+        frame.src = scene.audio;
+        frame.title = scene.label + " — Listen to the dialogue";
+        frame.setAttribute("allow", "autoplay");
+        frame.setAttribute("scrolling", "no");
+        frame.setAttribute("width", "460");
+        frame.setAttribute("height", "242");
+        // Use CSS aspect ratio for the same proportions in narrow viewports.
+        frame.style.height = "auto";
+        audio.replaceChildren(frame);
+      }
+      function decorate() {
+        const instructions = app.querySelector(".lv-instructions");
+        if (instructions) instructions.textContent = "Drag each word into the correct blank, or select a word and then a blank. Select a filled blank to return its word to the bank.";
+        const passage = app.querySelector(".lv-passage");
+        if (passage) {
+          passage.setAttribute("aria-label", "Dialogue excerpts and blanks");
+          passage.querySelectorAll("p").forEach(p => {
+            const first = p.firstChild;
+            if (!first || first.nodeType !== 3) return;
+            const match = first.textContent.match(/^([^:]+:)\s*/);
+            if (!match) return;
+            const strong = document.createElement("strong");
+            strong.className = "speaker";
+            strong.textContent = match[1] + " ";
+            first.textContent = first.textContent.slice(match[0].length);
+            p.insertBefore(strong, first);
+          });
+        }
+      }
+      function selectScene(index, origin = null) {
+        if (busy || index < 0 || index >= scenes.length || current === index) return;
+        if (current >= 0) saved.set(current, Array.from(app.childNodes));
+        current = -1;
+        app.replaceChildren();
+        audio.replaceChildren();
+        status.hidden = true;
+        function ready() {
+          current = index;
+          busy = false;
+          status.hidden = true;
+          setAudio(scenes[index]);
+          navigation(index);
+          if (origin) (origin.disabled ? selector : origin).focus({preventScroll: true});
+        }
+        if (saved.has(index)) {
+          app.replaceChildren(...saved.get(index));
+          saved.delete(index);
+          ready();
+          return;
+        }
+        busy = true;
+        navigation(index);
+        status.textContent = "Loading practice…";
+        status.hidden = false;
+        window.literaryVocabularyConfig = scenes[index];
+        const script = document.createElement("script");
+        script.src = "/shared/literary-vocabulary.js";
+        const expected = scenes[index].paragraphs.reduce((sum, row) => sum + (row.match(/\*/g) || []).length / 2, 0);
+        function finish(success) {
+          script.remove();
+          busy = false;
+          if (success) {
+            decorate();
+            ready();
+          } else {
+            app.replaceChildren();
+            navigation(-1);
+            status.textContent = "Unable to load the practice. Select a scene to try again.";
+            status.hidden = false;
+          }
+        }
+        script.onload = () => finish(app.querySelectorAll(".lv-blank").length === expected);
+        script.onerror = () => finish(false);
+        document.body.append(script);
+      }
+      selector.addEventListener("change", () => selectScene(selector.selectedIndex, selector));
+      previous.addEventListener("click", () => selectScene(current-1, previous));
+      next.addEventListener("click", () => selectScene(current+1, next));
+      selectScene(0);
+    })();
+  </script>
+</body>
+</html>
