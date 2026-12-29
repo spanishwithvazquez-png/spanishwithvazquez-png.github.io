@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listening Flashcards — La dama del sombrero de plumas</title>
+  <link rel="stylesheet" href="/shared/flashcards.css">
+
+  <style>
+    #flashcards-app.has-collection-emblem header {
+      position: relative;
+      padding-right: 140px;
+      min-height: 116px;
+      box-sizing: border-box;
+    }
+
+    .collection-emblem {
+      position: absolute;
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      top: 50%;
+      right: 17px;
+      transform: translateY(-50%);
+    }
+
+    .deck-navigation {
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+    }
+
+    .deck-label {
+      display: block;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    #deckSelect {
+      display: block;
+      min-width: 0;
+      width: 100%;
+      min-height: 42px;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .deck-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .deck-buttons button {
+      font-size: 13px;
+      padding: 7px 10px;
+      min-width: 0;
+    }
+
+    .deck-position {
+      color: var(--muted-gold);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      #flashcards-app.has-collection-emblem header {
+        padding: 14px 107px 14px 14px;
+        min-height: 98px;
+      }
+
+      .collection-emblem {
+        width: 90px;
+        height: 90px;
+        right: 10px;
+      }
+
+      .deck-buttons button {
+        font-size: 12px;
+        padding: 7px 8px;
+      }
+
+      .deck-navigation {
+        padding: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="flashcards-app"></div>
+
+  <noscript>This activity requires JavaScript.</noscript>
+
+  <script>
+    window.flashcardsCollectionConfig = {
+
+      title: "Listening Flashcards",
+
+      decks: [
+  {
+    "id": "una-tarde-en-la-alameda",
+    "title": "Una tarde en la Alameda",
+    "group": "Listening Activity",
+    "vocabulary": [
+      {
+        "es": "frente a ustedes",
+        "en": "in front of you"
+      },
+      {
+        "es": "el mural",
+        "en": "mural"
+      },
+      {
+        "es": "la obra",
+        "en": "work of art"
+      },
+      {
+        "es": "impresionante",
+        "en": "impressive"
+      },
+      {
+        "es": "aparecer",
+        "en": "to appear"
+      },
+      {
+        "es": "la elegancia",
+        "en": "elegance"
+      },
+      {
+        "es": "las apariencias sociales",
+        "en": "social appearances"
+      },
+      {
+        "es": "bastante evidente",
+        "en": "quite obvious"
+      },
+      {
+        "es": "el simbolismo",
+        "en": "symbolism"
+      },
+      {
+        "es": "comprender",
+        "en": "to understand"
+      },
+      {
+        "es": "acompañar",
+        "en": "to accompany"
+      },
+      {
+        "es": "a un lado",
+        "en": "on one side"
+      },
+      {
+        "es": "el grabador",
+        "en": "engraver"
+      },
+      {
+        "es": "inspirar",
+        "en": "to inspire"
+      },
+      {
+        "es": "representar",
+        "en": "to depict"
+      },
+      {
+        "es": "detrás de él",
+        "en": "behind him"
+      },
+      {
+        "es": "la exposición",
+        "en": "exhibition"
+      },
+      {
+        "es": "acostumbrar",
+        "en": "to be accustomed to"
+      },
+      {
+        "es": "las preferencias personales",
+        "en": "personal preferences"
+      },
+      {
+        "es": "me habría gustado",
+        "en": "I would have liked"
+      },
+      {
+        "es": "reunir",
+        "en": "to bring together"
+      },
+      {
+        "es": "las épocas",
+        "en": "historical periods"
+      },
+      {
+        "es": "las clases sociales",
+        "en": "social classes"
+      },
+      {
+        "es": "mientras que",
+        "en": "whereas"
+      },
+      {
+        "es": "humilde",
+        "en": "humble"
+      },
+      {
+        "es": "permítame contestar",
+        "en": "allow me to answer"
+      },
+      {
+        "es": "las personas cultas",
+        "en": "cultured people"
+      },
+      {
+        "es": "la posición social",
+        "en": "social standing"
+      },
+      {
+        "es": "las primeras impresiones",
+        "en": "first impressions"
+      },
+      {
+        "es": "no me cabe la menor duda",
+        "en": "I have absolutely no doubt"
+      },
+      {
+        "es": "antes de terminar",
+        "en": "before finishing"
+      },
+      {
+        "es": "la enseñanza",
+        "en": "lesson"
+      },
+      {
+        "es": "obtener",
+        "en": "to obtain"
+      },
+      {
+        "es": "ante la muerte",
+        "en": "in the face of death"
+      },
+      {
+        "es": "sin importar",
+        "en": "regardless of"
+      },
+      {
+        "es": "aceptable",
+        "en": "acceptable"
+      },
+      {
+        "es": "una profunda reflexión",
+        "en": "a profound reflection"
+      },
+      {
+        "es": "la condición existencial",
+        "en": "existential condition"
+      },
+      {
+        "es": "de una manera más sofisticada",
+        "en": "in a more sophisticated way"
+      },
+      {
+        "es": "compartir mis conocimientos",
+        "en": "to share my knowledge"
+      }
+    ]
+  },
+  {
+    "id": "cuando-las-calaveras-hablan",
+    "title": "Cuando las calaveras hablan",
+    "group": "Listening Activity",
+    "vocabulary": [
+      {
+        "es": "apagar las luces",
+        "en": "to turn off the lights"
+      },
+      {
+        "es": "de pronto",
+        "en": "suddenly"
+      },
+      {
+        "es": "¡Qué día tan pesado!",
+        "en": "What an exhausting day!"
+      },
+      {
+        "es": "no tener ni dónde caerse muerto",
+        "en": "to be completely broke"
+      },
+      {
+        "es": "dar pasos hacia atrás",
+        "en": "to take steps backward"
+      },
+      {
+        "es": "lastimarse",
+        "en": "to hurt oneself"
+      },
+      {
+        "es": "comprobar si…",
+        "en": "to check whether…"
+      },
+      {
+        "es": "¡Qué pérdida de tiempo!",
+        "en": "What a waste of time!"
+      },
+      {
+        "es": "ser aficionado a algo",
+        "en": "to be a fan of something"
+      },
+      {
+        "es": "por lo menos",
+        "en": "at least"
+      },
+      {
+        "es": "extrañar",
+        "en": "to miss"
+      },
+      {
+        "es": "el olor de la tinta",
+        "en": "the smell of ink"
+      },
+      {
+        "es": "vestir con elegancia",
+        "en": "to dress elegantly"
+      },
+      {
+        "es": "no tener para comer",
+        "en": "to have no money for food"
+      },
+      {
+        "es": "no estar para esos trotes",
+        "en": "to be too old for that sort of thing"
+      },
+      {
+        "es": "burlarse de alguien",
+        "en": "to make fun of someone"
+      },
+      {
+        "es": "merecérselo",
+        "en": "to deserve it"
+      },
+      {
+        "es": "hacerle un favor a alguien",
+        "en": "to do someone a favor"
+      },
+      {
+        "es": "ni siquiera",
+        "en": "not even"
+      },
+      {
+        "es": "¡Tampoco exageres!",
+        "en": "Come on, don't exaggerate!"
+      },
+      {
+        "es": "cientos de personas",
+        "en": "hundreds of people"
+      },
+      {
+        "es": "aplaudir",
+        "en": "to applaud"
+      },
+      {
+        "es": "el desfile",
+        "en": "the parade"
+      },
+      {
+        "es": "¿Desde cuándo…?",
+        "en": "Since when…?"
+      },
+      {
+        "es": "un tal…",
+        "en": "someone named…"
+      },
+      {
+        "es": "¡Lo que nos faltaba!",
+        "en": "That's just what we needed!"
+      },
+      {
+        "es": "tener éxito",
+        "en": "to be successful"
+      },
+      {
+        "es": "de todas partes del mundo",
+        "en": "from all over the world"
+      },
+      {
+        "es": "entretener a alguien",
+        "en": "to entertain someone"
+      },
+      {
+        "es": "resucitar",
+        "en": "to come back to life"
+      },
+      {
+        "es": "volver a la vida",
+        "en": "to come back to life"
+      },
+      {
+        "es": "en esas condiciones",
+        "en": "under those circumstances"
+      },
+      {
+        "es": "de carne y hueso",
+        "en": "of flesh and blood"
+      },
+      {
+        "es": "la injusticia",
+        "en": "injustice"
+      },
+      {
+        "es": "compartir la riqueza",
+        "en": "to share the wealth"
+      },
+      {
+        "es": "discutir de política",
+        "en": "to argue about politics"
+      },
+      {
+        "es": "pagar alquiler",
+        "en": "to pay rent"
+      },
+      {
+        "es": "recibir una factura",
+        "en": "to receive a bill"
+      },
+      {
+        "es": "dar dolores de cabeza",
+        "en": "to cause headaches"
+      },
+      {
+        "es": "cumplir un horario",
+        "en": "to follow a schedule"
+      }
+    ]
+  }
+],
+
+      headerImage: {
+        src: "/shared/Antique%20Calavera%20Hat%20Emblem.png",
+        alt: "La Calavera Garbancera wearing an elaborate feathered hat"
+      }
+
+    };
+  </script>
+
+  <script src="/shared/flashcards-collection.js"></script>
+
+</body>
+</html>
