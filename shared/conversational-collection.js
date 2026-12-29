@@ -297,7 +297,7 @@
 
                                 <span class="check-description">
                                     Display the question or answer being spoken
-                                    during Play all.
+                                    during pronunciation and Play all.
                                 </span>
                             </span>
 
@@ -545,7 +545,7 @@ Cada palabra tiene memoria.
         );
 
         get("cardHint").textContent =
-            playingAll && get("syncCards").checked
+            (playingAll || activeSpeech || pendingDelay) && get("syncCards").checked
                 ? "Automatic listening mode"
                 : "Click to flip the card";
 
@@ -605,7 +605,7 @@ Cada palabra tiene memoria.
 
     function flipCard() {
 
-        if (playingAll && get("syncCards").checked) {
+        if ((playingAll || activeSpeech || pendingDelay) && get("syncCards").checked) {
             return;
         }
 
@@ -735,7 +735,11 @@ Cada palabra tiene memoria.
             paused ? "▶ Resume" : "⏸ Pause";
 
         const synchronizedPlayback =
-            playingAll && get("syncCards").checked;
+            Boolean((playingAll || activeSpeech || pendingDelay) && get("syncCards").checked);
+
+        get("cardHint").textContent = synchronizedPlayback
+            ? "Automatic listening mode"
+            : "Click to flip the card";
 
         get("flashcard").disabled =
             synchronizedPlayback;
@@ -941,7 +945,6 @@ Cada palabra tiene memoria.
                 }
 
                 if (
-                    playingAll &&
                     get("syncCards").checked
                 ) {
                     showLanguage(language);
