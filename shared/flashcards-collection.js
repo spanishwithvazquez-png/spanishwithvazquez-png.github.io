@@ -297,7 +297,7 @@
 
                                 <span class="check-description">
                                     Display the language being spoken
-                                    during Play all.
+                                    during pronunciation.
                                 </span>
                             </span>
 
@@ -975,7 +975,6 @@ Cada palabra tiene memoria.
                 }
 
                 if (
-                    playingAll &&
                     get("syncCards").checked
                 ) {
                     showLanguage(language);
