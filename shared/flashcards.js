@@ -889,7 +889,6 @@ Cada palabra tiene memoria.
                 }
 
                 if (
-                    playingAll &&
                     get("syncCards").checked
                 ) {
                     showLanguage(language);
