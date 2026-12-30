@@ -22,7 +22,7 @@
     .audio-area { padding: 15px 18px 0; }
     .audio-instructions { font-size: .95rem; text-align: center; line-height: 1.5; margin: 0 0 10px; }
     .audio-frame { max-width: 460px; margin: 0 auto; border: 3px solid #192d43; border-radius: 6px; overflow: hidden; background: #192d43; }
-    .audio-frame iframe { display: block; width: calc(100% + 4px); max-width: none; aspect-ratio: 600 / 315; border: 0; margin: -2px; overflow: hidden; }
+    .audio-frame iframe { display: block; width: calc(100% + 4px); max-width: none; aspect-ratio: 600 / 307; border: 0; margin: -2px; overflow: hidden; }
     #literary-vocabulary-app { max-width: none; margin: 0; border: 0; border-radius: 0; overflow: visible; background: var(--paper); }
     #literary-vocabulary-app .lv-header { display: none; }
     #literary-vocabulary-app .lv-main { padding: 15px 18px 18px; }
@@ -219,7 +219,7 @@
         frame.setAttribute("allow", "autoplay");
         frame.setAttribute("scrolling", "no");
         frame.setAttribute("width", "460");
-        frame.setAttribute("height", "242");
+        frame.setAttribute("height", "235");
         // Use CSS aspect ratio for the same proportions in narrow viewports.
         frame.style.height = "auto";
         audio.replaceChildren(frame);
