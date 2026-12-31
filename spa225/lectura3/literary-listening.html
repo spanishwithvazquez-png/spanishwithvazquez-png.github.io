@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literary Listening — Guanajuato a medianoche</title>
+  <link rel="stylesheet" href="/shared/literary-vocabulary.css">
+  <style>
+    #listening-app { max-width: 850px; margin: 0 auto; border: 1px solid var(--gold); border-radius: 5px; overflow: hidden; background: var(--paper); }
+    .listening-header { background: var(--navy); border-left: 6px solid var(--gold); padding: 15px 104px 15px 22px; color: #fff0bd; position: relative; }
+    .listening-header h1 { margin: 0; font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.25 Georgia, serif; }
+    .listening-header p { margin: 5px 0 0; font: italic 1rem/1.4 Georgia, serif; color: #f4d59d; }
+    .menu-mask { position: absolute; top: 50%; right: 17px; transform: translateY(-50%); width: 72px; height: 72px; object-fit: contain; }
+    .scene-nav { padding: 13px 18px; border-bottom: 1px solid var(--line); }
+    .scene-nav label { display: block; margin-bottom: 6px; color: var(--navy); font: 600 .9rem/1.4 Arial, sans-serif; }
+    #scene-select { display: block; width: 100%; min-height: 42px; border: 1px solid #b8a585; border-radius: 4px; background: #fffdf7; color: var(--navy); padding: 8px 11px; font: 600 .95rem/1.35 Arial, sans-serif; }
+    .scene-buttons { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .scene-buttons button { min-height: 38px; border: 1px solid #b8a585; background: #fffdf7; color: var(--navy); border-radius: 4px; padding: 7px 14px; font: 600 .9rem/1.35 Arial, sans-serif; cursor: pointer; }
+    .scene-buttons button:disabled { opacity: .5; cursor: default; }
+    #scene-position { color: var(--muted); font-size: .85rem; text-align: center; }
+    #scene-status { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    .audio-area { padding: 15px 18px 0; }
+    .audio-instructions { font-size: .95rem; text-align: center; line-height: 1.5; margin: 0 0 10px; }
+    .audio-frame { max-width: 460px; margin: 0 auto; border: 3px solid #192d43; border-radius: 6px; overflow: hidden; background: #192d43; }
+    .audio-frame iframe { display: block; width: calc(100% + 4px); max-width: none; aspect-ratio: 600 / 315; border: 0; margin: -2px; overflow: hidden; }
+    #literary-vocabulary-app { max-width: none; margin: 0; border: 0; border-radius: 0; overflow: visible; background: var(--paper); }
+    #literary-vocabulary-app .lv-header { display: none; }
+    #literary-vocabulary-app .lv-main { padding: 15px 18px 18px; }
+    #literary-vocabulary-app .lv-passage { font-size: 1rem; line-height: 1.85; }
+    #literary-vocabulary-app .lv-passage p { margin: 0 0 8px; }
+    #literary-vocabulary-app .lv-passage p:last-child { margin-bottom: 0; }
+    #literary-vocabulary-app .lv-bank { margin-bottom: 12px; }
+    #literary-vocabulary-app .lv-blank { min-width: 5.8em; }
+    #literary-vocabulary-app .speaker { color: var(--navy); font-family: Arial, Helvetica, sans-serif; font-size: .9em; }
+    @media (max-width: 550px) {
+      .listening-header { padding: 12px 77px 12px 14px; }
+      .menu-mask { width: 60px; height: 60px; right: 10px; }
+      .scene-nav, .audio-area { padding-left: 12px; padding-right: 12px; }
+      .scene-buttons button { padding: 7px 10px; }
+      #literary-vocabulary-app .lv-main { padding: 12px; }
+      #literary-vocabulary-app .lv-blank { max-width: 100%; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="listening-app">
+    <header class="listening-header">
+      <h1>Literary Listening</h1>
+      <p lang="es">Guanajuato a medianoche</p>
+      <img class="menu-mask" width="72" height="72" src="data:image/webp;base64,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" alt="El Santo&#x27;s silver wrestling mask">
+    </header>
+    <nav class="scene-nav" aria-label="Listening practices">
+      <label for="scene-select">Select a scene</label>
+      <select id="scene-select"><option value="0">El Callejón del Beso</option><option value="1">El Callejón de la Condesa</option><option value="2">Los túneles subterráneos</option><option value="3">El Panteón de Santa Paula</option></select>
+      <div class="scene-buttons">
+        <button type="button" id="scene-prev">Previous</button>
+        <span id="scene-position" aria-live="polite"></span>
+        <button type="button" id="scene-next">Next</button>
+      </div>
+      <p id="scene-status" role="status" hidden></p>
+    </nav>
+    <section class="audio-area" aria-label="Listen to the scene">
+      <p class="audio-instructions">Play the dialogue. Complete the selected excerpts in the order you hear them.</p>
+      <div class="audio-frame" id="audio-frame"></div>
+    </section>
+    <div id="literary-vocabulary-app"></div>
+  </div>
+  <noscript>This activity requires JavaScript.</noscript>
+  <script>
+    (() => {
+      "use strict";
+      const scenes = [
+  {
+    "id": "beso",
+    "label": "El Callejón del Beso",
+    "title": "El Callejón del Beso",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293099223562061938/embed",
+    "paragraphs": [
+      "Don Evaristo: Nuestra primera parada es el famoso *Callejón* del Beso.",
+      "Lucía: ¡Qué *estrecho*! ¡Los balcones casi se tocan!",
+      "Don Evaristo: Cuenta la leyenda que Ana y Carlos estaban enamorados, pero el padre de Ana se *oponía a* su relación. Carlos *alquiló* una habitación frente a la casa de Ana para poder besarla desde el *balcón*.",
+      "Don Evaristo: *Desgraciadamente*, la historia terminó en tragedia.",
+      "Don Evaristo: Dicen que algunas noches todavía se escuchan los *suspiros* de los enamorados.",
+      "Lucía: Entonces, licenciado, ¿por qué está *agarrado del brazo* de Ernesto?"
+    ]
+  },
+  {
+    "id": "condesa",
+    "label": "El Callejón de la Condesa",
+    "title": "El Callejón de la Condesa",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293099226230171788/embed",
+    "paragraphs": [
+      "Don Evaristo: Según la tradición, una mujer de la *nobleza* vivió aquí una historia de *celos*, *humillación* y *soledad*.",
+      "Don Evaristo: Algunas personas *aseguran* haber visto una figura femenina caminando lentamente por el callejón.",
+      "Octavio: Las *apariciones* femeninas son muy comunes en el *folclore* europeo.",
+      "Lucía: ¡Miren! ¡Ha *desaparecido*!",
+      "Octavio: Mi estimado Ernesto, una caja de madera no *constituye evidencia* de un fenómeno sobrenatural.",
+      "Octavio: Preferiría no especular sin *disponer de* más información."
+    ]
+  },
+  {
+    "id": "tuneles",
+    "label": "Los túneles subterráneos",
+    "title": "Los túneles subterráneos",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293099225183201138/embed",
+    "paragraphs": [
+      "Don Evaristo: Algunos se construyeron para controlar las *inundaciones* y después se utilizaron para el *tránsito de vehículos*.",
+      "Don Evaristo: Estos túneles también han inspirado historias de apariciones, *pasos misteriosos* y voces que nadie consigue explicar.",
+      "Don Evaristo: Pero algunos aseguran haber escuchado el *llanto* de una mujer cuando no hay nadie cerca.",
+      "Octavio: Evidentemente, se trata de un *fenómeno acústico*. Los túneles *amplifican* los sonidos.",
+      "Octavio: ¡Debe ser una *coincidencia*! ¡Octavio es un nombre muy común!",
+      "Ernesto: ¡Pero, licenciado, no corra! ¡La *salida* está del otro lado!"
+    ]
+  },
+  {
+    "id": "panteon",
+    "label": "El Panteón de Santa Paula",
+    "title": "El Panteón de Santa Paula",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293099224133920988/embed",
+    "paragraphs": [
+      "Don Evaristo: De este *cementerio* proceden muchas de las famosas momias de Guanajuato.",
+      "Lucía: ¿Es verdad que algunos cuerpos se *conservaron* naturalmente?",
+      "Don Evaristo: Las condiciones de las *tumbas* favorecieron su conservación.",
+      "Octavio: Eso pertenece al mundo de la *superstición*.",
+      "Lucía: Entonces, ¿quién está caminando detrás de aquella *reja*?",
+      "Octavio: Seguramente es el *vigilante*.",
+      "Octavio: Señorita, la verdadera *sabiduría* consiste en reconocer cuándo una investigación ha terminado.",
+      "Don Evaristo: ¿Y por qué tiene escrito el *nombre* de Octavio?"
+    ]
+  }
+];
+      const selector = document.getElementById("scene-select");
+      const previous = document.getElementById("scene-prev");
+      const next = document.getElementById("scene-next");
+      const position = document.getElementById("scene-position");
+      const status = document.getElementById("scene-status");
+      const audio = document.getElementById("audio-frame");
+      const app = document.getElementById("literary-vocabulary-app");
+      const saved = new Map();
+      let current = -1;
+      let busy = false;
+      function navigation(index) {
+        selector.disabled = busy;
+        selector.selectedIndex = index;
+        previous.disabled = busy || index <= 0;
+        next.disabled = busy || index < 0 || index >= scenes.length - 1;
+        position.textContent = index < 0 ? scenes.length + " scenes" : "Scene " + (index+1) + " of " + scenes.length;
+      }
+      function setAudio(scene) {
+        // Replace the frame to stop playback when leaving a scene. No autoplay.
+        const frame = document.createElement("iframe");
+        frame.src = scene.audio;
+        frame.title = scene.label + " — Listen to the dialogue";
+        frame.setAttribute("allow", "autoplay");
+        frame.setAttribute("scrolling", "no");
+        frame.setAttribute("width", "460");
+        frame.setAttribute("height", "242");
+        // Use CSS aspect ratio for the same proportions in narrow viewports.
+        frame.style.height = "auto";
+        audio.replaceChildren(frame);
+      }
+      function decorate() {
+        const instructions = app.querySelector(".lv-instructions");
+        if (instructions) instructions.textContent = "Drag each word into the correct blank, or select a word and then a blank. Select a filled blank to return its word to the bank.";
+        const passage = app.querySelector(".lv-passage");
+        if (passage) {
+          passage.setAttribute("aria-label", "Dialogue excerpts and blanks");
+          passage.querySelectorAll("p").forEach(p => {
+            const first = p.firstChild;
+            if (!first || first.nodeType !== 3) return;
+            const match = first.textContent.match(/^([^:]+:)\s*/);
+            if (!match) return;
+            const strong = document.createElement("strong");
+            strong.className = "speaker";
+            strong.textContent = match[1] + " ";
+            first.textContent = first.textContent.slice(match[0].length);
+            p.insertBefore(strong, first);
+          });
+        }
+      }
+      function selectScene(index, origin = null) {
+        if (busy || index < 0 || index >= scenes.length || current === index) return;
+        if (current >= 0) saved.set(current, Array.from(app.childNodes));
+        current = -1;
+        app.replaceChildren();
+        audio.replaceChildren();
+        status.hidden = true;
+        function ready() {
+          current = index;
+          busy = false;
+          status.hidden = true;
+          setAudio(scenes[index]);
+          navigation(index);
+          if (origin) (origin.disabled ? selector : origin).focus({preventScroll: true});
+        }
+        if (saved.has(index)) {
+          app.replaceChildren(...saved.get(index));
+          saved.delete(index);
+          ready();
+          return;
+        }
+        busy = true;
+        navigation(index);
+        status.textContent = "Loading practice…";
+        status.hidden = false;
+        window.literaryVocabularyConfig = scenes[index];
+        const script = document.createElement("script");
+        script.src = "/shared/literary-vocabulary.js";
+        const expected = scenes[index].paragraphs.reduce((sum, row) => sum + (row.match(/\*/g) || []).length / 2, 0);
+        function finish(success) {
+          script.remove();
+          busy = false;
+          if (success) {
+            decorate();
+            ready();
+          } else {
+            app.replaceChildren();
+            navigation(-1);
+            status.textContent = "Unable to load the practice. Select a scene to try again.";
+            status.hidden = false;
+          }
+        }
+        script.onload = () => finish(app.querySelectorAll(".lv-blank").length === expected);
+        script.onerror = () => finish(false);
+        document.body.append(script);
+      }
+      selector.addEventListener("change", () => selectScene(selector.selectedIndex, selector));
+      previous.addEventListener("click", () => selectScene(current-1, previous));
+      next.addEventListener("click", () => selectScene(current+1, next));
+      selectScene(0);
+    })();
+  </script>
+</body>
+</html>
