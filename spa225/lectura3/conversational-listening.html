@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversational Listening — La maldición de Don Pedro de Montenegro</title>
+<style>
+:root { color-scheme: light; --navy:#192b39; --gold:#b18b48; --ivory:#f5f0e4; --paper:#fff; --ink:#49382d; --border:#d4c6a8; }
+* {box-sizing:border-box;}
+html,body {margin:0;padding:0;background:transparent;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+#conversational-listening-app {max-width:850px;margin:0 auto;}
+.cl-shell {border:1px solid var(--gold);border-radius:7px;overflow:hidden;background:var(--ivory);width:100%;}
+.cl-header {display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:17px 22px 16px;}
+.cl-brand {font-size:12px;color:#f3d599;letter-spacing:1px;margin-bottom:7px;}
+.cl-header h1 {font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.18;margin:0 0 7px;font-weight:normal;color:#fff;}
+.cl-subtitle {font-family:Georgia,'Times New Roman',serif;color:#f4d59d;font-size:17px;font-style:italic;line-height:1.3;}
+.cl-emblem {display:block;width:58px;height:74px;object-fit:contain;flex:none;}
+.cl-emblem[hidden] {display:none;}
+.cl-body {padding:19px 20px;}
+.cl-set-picker {background:#fffdf8;border:1px solid var(--border);border-radius:5px;padding:10px 12px;margin:0 0 16px;}
+.cl-set-picker label {display:block;font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px;}
+.cl-set-picker select {display:block;width:100%;font:700 14px Arial,Helvetica,sans-serif;border:1px solid var(--border);border-radius:5px;min-height:40px;background:#fff;color:var(--navy);padding:8px 12px;}
+.cl-set-nav,.cl-card-nav {display:flex;justify-content:space-between;align-items:center;gap:9px;}
+.cl-set-nav {margin-top:7px;}
+.cl-set-nav span {color:#785d29;font-size:12px;text-align:center;}
+button {font-family:inherit;cursor:pointer;border:1px solid var(--border);border-radius:4px;background:#fffdf8;color:var(--navy);padding:10px 13px;font-size:13px;line-height:1.25;transition:background-color .12s;}
+button:hover:not(:disabled) {background:#eee3cd;}
+button:disabled {cursor:default;opacity:.44;}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #947335;outline-offset:2px;}
+.cl-progress-row {display:flex;align-items:center;justify-content:space-between;color:#735824;font-size:12px;gap:8px;}
+.cl-progress {display:block;width:100%;height:6px;appearance:none;border:none;overflow:hidden;border-radius:6px;background:#e8dcc2;margin-top:5px;}
+.cl-progress::-webkit-progress-bar {background:#e8dcc2;}
+.cl-progress::-webkit-progress-value {background:var(--gold);}
+.cl-progress::-moz-progress-bar {background:var(--gold);}
+.cl-instructions {margin:15px 0 17px;line-height:1.55;font-size:14px;}
+.cl-question-box {text-align:center;padding:18px 10px 10px;border:1px solid var(--border);border-radius:5px;background:#fff;margin:0 0 14px;}
+.cl-primary {background:var(--navy);color:white;border-color:var(--navy);}
+.cl-primary:hover:not(:disabled) {background:#29465c;}
+.cl-question {min-height:47px;padding:11px 20px;font-size:15px;font-weight:600;}
+.cl-speed-label {margin:12px 0 6px;font-size:12px;color:#725721;}
+.cl-speeds {display:flex;justify-content:center;gap:5px;}
+.cl-speeds button {padding:7px 12px;font-size:12px;}
+.cl-speeds button[aria-pressed="true"] {background:#e9dcc2;border-color:#b19763;font-weight:700;color:#42351d;}
+.cl-audio-status {line-height:1.35;min-height:18px;margin-top:8px;font-size:12px;color:#67532c;}
+.cl-answers {border:0;margin:0;padding:0;min-inline-size:0;display:grid;gap:7px;}
+.cl-option {display:flex;align-items:center;border:1px solid var(--border);border-radius:5px;min-height:56px;background:#fff;gap:8px;padding:0 10px 0 0;}
+.cl-choice {flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;padding:16px 10px;min-width:0;color:var(--navy);}
+.cl-choice input {width:16px;height:16px;accent-color:var(--navy);margin:0;flex:none;}
+.cl-listen {min-width:93px;background:var(--ivory);min-height:38px;}
+.cl-mark {font-weight:700;font-size:16px;}
+.cl-option.cl-selected {background:#faf4e5;border-color:#ad8a47;}
+.cl-option.cl-correct {background:#eaf4ea;border-color:#589263;color:#276238;}
+.cl-option.cl-incorrect {background:#f9e9e4;border-color:#b76a5d;color:#99352b;}
+.cl-playing {outline:2px solid var(--gold);outline-offset:2px;}
+.cl-actions {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:15px;}
+.cl-feedback {flex:1;min-width:170px;margin:0 0 0 5px;font-size:13px;line-height:1.35;}
+.cl-feedback:empty {min-width:0;}
+.cl-feedback-success {color:#276238;font-weight:600;}
+.cl-feedback-error {color:#99352b;font-weight:600;}
+.cl-card-nav {margin-top:17px;padding-top:13px;border-top:1px solid var(--border);}
+.cl-footer {background:var(--navy);text-align:center;color:#f8e3af;padding:11px 14px;font-size:12px;line-height:1.4;border-top:2px solid var(--gold);}
+.cl-footer span {font-family:Georgia,'Times New Roman',serif;font-style:italic;display:inline-block;margin-left:8px;}
+@media(max-width:480px) {
+.cl-header {padding:15px 13px;gap:9px;}
+.cl-header h1 {font-size:23px;}
+.cl-subtitle {font-size:15px;}
+.cl-emblem {width:44px;height:58px;}
+.cl-body {padding:13px 11px;}
+.cl-set-picker {padding:9px;}
+.cl-set-picker select {font-size:12px;}
+.cl-set-nav button {padding:9px 7px;font-size:11px;}
+.cl-set-nav span {font-size:11px;}
+.cl-instructions {font-size:13px;}
+.cl-question-box {padding-top:13px;}
+.cl-feedback {flex-basis:100%;margin:2px 0 0;}
+.cl-footer span {display:block;margin-left:0;}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none;}}
+
+</style>
+</head>
+<body>
+<div id="conversational-listening-app"><noscript>This listening practice requires JavaScript.</noscript></div>
+<script>
+window.conversationalListeningCollectionConfig = {
+  "title": "Conversational Listening",
+  "headerImage": "data:image/webp;base64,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",
+  "sets": [
+    {
+      "title": "Childhood and Personal Memories",
+      "questions": [
+        {
+          "question": "¿Qué llevaba Ignacio consigo el día que llegó al monasterio?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Llevaba una maleta de cartón y unos zapatos demasiado grandes.",
+              "correct": true
+            },
+            {
+              "text": "Llevaba un álbum completo y una máscara azul.",
+              "correct": false
+            },
+            {
+              "text": "Llevaba una caja de fotografías y unos libros.",
+              "correct": false
+            },
+            {
+              "text": "Llevaba una bolsa de arroz y varias tortillas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le prometió el hermano Anselmo a Ignacio al recibirlo?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le ofreció una habitación para él solo.",
+              "correct": false
+            },
+            {
+              "text": "Le ofreció un puesto en la tienda.",
+              "correct": false
+            },
+            {
+              "text": "Le prometió muchos hermanitos en el monasterio.",
+              "correct": true
+            },
+            {
+              "text": "Le prometió una colección de máscaras.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué los niños se rieron cuando Nachito se sentó a la mesa?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque el hermano Anselmo había quemado la comida.",
+              "correct": false
+            },
+            {
+              "text": "Porque Ignacio se había puesto una máscara para comer.",
+              "correct": false
+            },
+            {
+              "text": "Porque el tendero había llegado con varios regalos.",
+              "correct": false
+            },
+            {
+              "text": "Porque uno de ellos dijo que había llegado justo a tiempo para comer frijoles.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Con qué soñaba Nachito cuando miraba la máscara de la tienda?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Soñaba con convertirse en cocinero de un restaurante.",
+              "correct": false
+            },
+            {
+              "text": "Soñaba con recorrer el país vendiendo juguetes.",
+              "correct": false
+            },
+            {
+              "text": "Soñaba con abrir su propia tienda de abarrotes.",
+              "correct": false
+            },
+            {
+              "text": "Soñaba con ser luchador y vencer a sus adversarios.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué había escuchado el hermano Anselmo desde el pasillo antes de que apareciera el paquete?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Había escuchado a los niños cantar en el comedor.",
+              "correct": false
+            },
+            {
+              "text": "Había escuchado a Ignacio discutir con un luchador.",
+              "correct": false
+            },
+            {
+              "text": "Había escuchado la oración de Nachito pidiendo el álbum.",
+              "correct": true
+            },
+            {
+              "text": "Había escuchado al tendero anunciar una oferta.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué estaba buscando Nachito cuando encontró el paquete debajo de su cama?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Estaba buscando una canica que había perdido.",
+              "correct": true
+            },
+            {
+              "text": "Estaba buscando la máscara de El Santo.",
+              "correct": false
+            },
+            {
+              "text": "Estaba buscando sus zapatos nuevos.",
+              "correct": false
+            },
+            {
+              "text": "Estaba buscando la carta de Hechicero.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué hace Nachito para salvar la barajita que se rompe al pegarla?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "La ha tirado y ha comprado otra.",
+              "correct": false
+            },
+            {
+              "text": "La ha devuelto al tendero.",
+              "correct": false
+            },
+            {
+              "text": "La ha intercambiado por una máscara.",
+              "correct": false
+            },
+            {
+              "text": "Une los dos pedazos con un poco más de engrudo.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "En la tienda, ¿por qué le dice Nachito al tendero que tiene mucha paciencia?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque ya ha completado toda la colección.",
+              "correct": false
+            },
+            {
+              "text": "Porque todavía no tiene una alcancía ni dinero para comprar el álbum.",
+              "correct": true
+            },
+            {
+              "text": "Porque el tendero le ha regalado la máscara.",
+              "correct": false
+            },
+            {
+              "text": "Porque no le interesa el álbum de luchadores.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Al encontrar el álbum de adulto, ¿qué nombre de luchador descubre bajo el espacio vacío?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Descubre el nombre de Hechicero.",
+              "correct": false
+            },
+            {
+              "text": "Descubre el nombre de Nacho Libre.",
+              "correct": false
+            },
+            {
+              "text": "Descubre el nombre de Blue Demon.",
+              "correct": false
+            },
+            {
+              "text": "Descubre el nombre de El Santo.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿A qué se dedicaba Ignacio cuando volvió a encontrar su colección?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Era vendedor en el mercado de Oaxaca.",
+              "correct": false
+            },
+            {
+              "text": "Era cocinero en el monasterio.",
+              "correct": true
+            },
+            {
+              "text": "Era entrenador de luchadores profesionales.",
+              "correct": false
+            },
+            {
+              "text": "Era árbitro en la Arena México.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué juego te ha traído recuerdos de tus primeros años?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi hermano colecciona revistas de deportes.",
+              "correct": false
+            },
+            {
+              "text": "Ayer preparé una sopa para la cena.",
+              "correct": false
+            },
+            {
+              "text": "Jugar a las canicas me ha hecho recordar las tardes con mis primos.",
+              "correct": true
+            },
+            {
+              "text": "La próxima semana voy a comprar unos zapatos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Dónde solías pasar las tardes después de la escuela?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Solía jugar en el parque cerca de mi casa.",
+              "correct": true
+            },
+            {
+              "text": "Mis padres han cambiado de trabajo.",
+              "correct": false
+            },
+            {
+              "text": "Siempre me ha gustado viajar en avión.",
+              "correct": false
+            },
+            {
+              "text": "El verano próximo visitaré a mi familia.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Antes de entrar a la escuela, ¿quién te había enseñado a leer algunas palabras?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi hermana mayor ya me había enseñado algunas.",
+              "correct": true
+            },
+            {
+              "text": "Mañana le enseñaré español a un amigo.",
+              "correct": false
+            },
+            {
+              "text": "Me alegra que mi hijo haya terminado el curso.",
+              "correct": false
+            },
+            {
+              "text": "Mi maestro de universidad vive en Tucson.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué actividad compartías con tus abuelos cuando eras niño?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Este año compraré una bicicleta nueva.",
+              "correct": false
+            },
+            {
+              "text": "Mi abuela nació en una ciudad muy pequeña.",
+              "correct": false
+            },
+            {
+              "text": "Mis padres han viajado a varios países.",
+              "correct": false
+            },
+            {
+              "text": "Solíamos preparar dulces y contar historias en la cocina.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Te alegra que tus familiares hayan conservado fotos de cuando eras pequeño?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Sí, me emociona que las hayan guardado durante tantos años.",
+              "correct": true
+            },
+            {
+              "text": "Ya había aprendido a nadar a los siete años.",
+              "correct": false
+            },
+            {
+              "text": "Mi familia viajará a México el mes próximo.",
+              "correct": false
+            },
+            {
+              "text": "Siempre he celebrado mi cumpleaños en agosto.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo conseguías las cosas que coleccionabas en tu infancia?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mis abuelos me contaban leyendas por las noches.",
+              "correct": false
+            },
+            {
+              "text": "Intercambiaba objetos repetidos con mis amigos.",
+              "correct": true
+            },
+            {
+              "text": "De niño vivía cerca de mi escuela.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermano siempre prefería jugar al tenis.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué les contarás a los niños de tu familia acerca de tu infancia?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "En esa época mi escuela tenía un patio enorme.",
+              "correct": false
+            },
+            {
+              "text": "Les contaré cómo jugábamos en la calle antes de tener internet.",
+              "correct": true
+            },
+            {
+              "text": "Ayer mis amigos me mostraron unas fotos.",
+              "correct": false
+            },
+            {
+              "text": "Mis sobrinos han aprendido a usar la computadora.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Para cuando termine este año, ¿qué recuerdos de tu familia habrás organizado?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Prepararé una comida para mis vecinos.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermano ya había terminado la secundaria.",
+              "correct": false
+            },
+            {
+              "text": "Habré ordenado las fotos antiguas y las cartas de mis abuelos.",
+              "correct": true
+            },
+            {
+              "text": "Me encanta escuchar música al caminar.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te sorprende que tus padres hayan conservado de tu niñez?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "He conocido a varios compañeros nuevos.",
+              "correct": false
+            },
+            {
+              "text": "Me sorprende que hayan guardado mis primeros dibujos.",
+              "correct": true
+            },
+            {
+              "text": "Mi madre prepara un pastel delicioso.",
+              "correct": false
+            },
+            {
+              "text": "Antes de mudarme vivía lejos de mis padres.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reaccionas cuando encuentras algo que creías perdido desde la infancia?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "A mis hijos les gustan los deportes.",
+              "correct": false
+            },
+            {
+              "text": "Mañana iré a visitar una exposición.",
+              "correct": false
+            },
+            {
+              "text": "Me lleno de alegría y recuerdo la época en que lo usaba.",
+              "correct": true
+            },
+            {
+              "text": "He aprendido bastante de historia.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Love, Jealousy and Betrayal",
+      "questions": [
+        {
+          "question": "¿Por qué Don Pedro desconfiaba de la mujer con quien estaba comprometido?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Sospechaba que Isabel amaba a otro hombre.",
+              "correct": true
+            },
+            {
+              "text": "Pensaba que Isabel había perdido una máscara.",
+              "correct": false
+            },
+            {
+              "text": "Creía que Isabel le había robado unas monedas.",
+              "correct": false
+            },
+            {
+              "text": "Temía que Isabel no conociera a Martín.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿A quién debía entregar Martín la carta que Isabel le había confiado?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Debía llevársela al propio Don Pedro.",
+              "correct": false
+            },
+            {
+              "text": "Debía llevársela al misterioso brujo.",
+              "correct": false
+            },
+            {
+              "text": "Debía entregársela al hermano Anselmo.",
+              "correct": false
+            },
+            {
+              "text": "Debía entregársela a Don Ignacio de la Colina.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo había cerrado Isabel la carta antes de entregársela a Martín?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Había cerrado la carta con un sello de cera.",
+              "correct": true
+            },
+            {
+              "text": "La había guardado en un arcón de madera.",
+              "correct": false
+            },
+            {
+              "text": "La había atado con un pedazo de tela negra.",
+              "correct": false
+            },
+            {
+              "text": "La había colocado entre las páginas de un libro.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué relación tenía Martín con la familia de Doña Isabel?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Era un primo de Isabel que vivía lejos.",
+              "correct": false
+            },
+            {
+              "text": "Era el hermano mayor de Don Ignacio.",
+              "correct": false
+            },
+            {
+              "text": "Era uno de los criados de la familia.",
+              "correct": true
+            },
+            {
+              "text": "Era el brujo que protegía a Don Pedro.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reacciona Don Pedro al conocer el contenido de la carta?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se alegra y felicita a Isabel.",
+              "correct": false
+            },
+            {
+              "text": "Se disculpa con Martín por haber desconfiado.",
+              "correct": false
+            },
+            {
+              "text": "Se tranquiliza porque sus sospechas eran falsas.",
+              "correct": false
+            },
+            {
+              "text": "Se llena de desprecio hacia Ignacio y arruga el papel.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿A qué felicidad se refiere Isabel en las primeras palabras de su carta?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "A la felicidad de su próxima boda con Don Pedro.",
+              "correct": false
+            },
+            {
+              "text": "A la felicidad que ha conocido con Ignacio.",
+              "correct": true
+            },
+            {
+              "text": "A la alegría que le han dado las monedas de Martín.",
+              "correct": false
+            },
+            {
+              "text": "A la tranquilidad que ha encontrado en un monasterio.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué explica que las monedas pesen tanto a Martín después de salir de la casa?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque siente el peso de la culpa por haber traicionado a Isabel.",
+              "correct": true
+            },
+            {
+              "text": "Porque Ignacio le había pagado por proteger la carta.",
+              "correct": false
+            },
+            {
+              "text": "Porque había encontrado las monedas en la calle.",
+              "correct": false
+            },
+            {
+              "text": "Porque Isabel le había pedido que comprara un regalo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué demuestra la frase de la carta sobre la cercanía de la boda?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Que Isabel desea enviar invitaciones a sus amigos.",
+              "correct": false
+            },
+            {
+              "text": "Que Isabel está organizando una boda en el monasterio.",
+              "correct": false
+            },
+            {
+              "text": "Que Isabel siente que se aleja de la felicidad.",
+              "correct": true
+            },
+            {
+              "text": "Que Isabel espera con alegría casarse con Don Pedro.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Después de leer la carta, ¿adónde se dirige Don Pedro durante la tormenta?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se dirige a la iglesia para celebrar la boda.",
+              "correct": false
+            },
+            {
+              "text": "Se dirige a la casa de Ignacio para felicitarlo.",
+              "correct": false
+            },
+            {
+              "text": "Se dirige al mercado de Oaxaca.",
+              "correct": false
+            },
+            {
+              "text": "Se dirige a unas cavernas en las montañas.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "Según la maldición, ¿contra quién dirigirá Don Pedro su venganza a través de los siglos?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Contra todos los aficionados de la Arena México.",
+              "correct": false
+            },
+            {
+              "text": "Contra el último descendiente de Don Ignacio.",
+              "correct": true
+            },
+            {
+              "text": "Contra los niños que ayudan al hermano Anselmo.",
+              "correct": false
+            },
+            {
+              "text": "Contra el tendero que vende barajitas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué haces para que un amigo pueda confiar en ti?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Antes vivía en una casa muy pequeña.",
+              "correct": false
+            },
+            {
+              "text": "He visitado varias ciudades con mis amigos.",
+              "correct": false
+            },
+            {
+              "text": "Cumplo mis promesas y respeto su privacidad.",
+              "correct": true
+            },
+            {
+              "text": "Mañana le compraré zapatos a mi hijo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te ha enseñado una amistad duradera?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Ayer encontré un libro en la biblioteca.",
+              "correct": false
+            },
+            {
+              "text": "Me ha enseñado a escuchar y respetar las diferencias.",
+              "correct": true
+            },
+            {
+              "text": "Mis primos han vuelto de vacaciones.",
+              "correct": false
+            },
+            {
+              "text": "El próximo sábado iré al cine.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué habías hecho para resolver un malentendido antes de pedir ayuda?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Ya había intentado hablar con la otra persona.",
+              "correct": true
+            },
+            {
+              "text": "He comprado una mesa para la cocina.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos estudian en la misma universidad.",
+              "correct": false
+            },
+            {
+              "text": "Mañana celebraré mi aniversario.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo actuarás si alguien te cuenta algo confidencial?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Guardaré su secreto y no lo divulgaré.",
+              "correct": true
+            },
+            {
+              "text": "De pequeño coleccionaba monedas.",
+              "correct": false
+            },
+            {
+              "text": "He leído una novela sobre dos hermanas.",
+              "correct": false
+            },
+            {
+              "text": "Mis vecinos han vendido su casa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te preocupa que una persona haya hecho sin consultar a su pareja?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi pareja y yo hemos viajado a varios lugares.",
+              "correct": false
+            },
+            {
+              "text": "Nos conocimos en una fiesta familiar.",
+              "correct": false
+            },
+            {
+              "text": "El próximo año aprenderemos italiano.",
+              "correct": false
+            },
+            {
+              "text": "Me preocupa que haya tomado una decisión importante sin hablar con ella.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Con qué acciones demuestras el cariño que sientes por alguien?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Nunca había visto esa película.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermana vive en una ciudad costera.",
+              "correct": false
+            },
+            {
+              "text": "Le dedico tiempo y le ofrezco ayuda cuando la necesita.",
+              "correct": true
+            },
+            {
+              "text": "La semana pasada terminé un proyecto.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le dices a un amigo que está dominado por los celos?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "He dejado las llaves sobre la mesa.",
+              "correct": false
+            },
+            {
+              "text": "Tu hermano ha comprado una bicicleta.",
+              "correct": false
+            },
+            {
+              "text": "Habla con tu pareja y no saques conclusiones sin conocer los hechos.",
+              "correct": true
+            },
+            {
+              "text": "El sábado tienes entradas para un concierto.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cuánto habrá durado tu amistad más antigua cuando llegue el próximo año?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Le presté un abrigo a mi amigo.",
+              "correct": false
+            },
+            {
+              "text": "Habrá durado más de veinte años.",
+              "correct": true
+            },
+            {
+              "text": "Mañana iremos a un restaurante.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermana acabará de llegar a casa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué esperas que tu mejor amigo haya comprendido después de una discusión?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi amigo prefiere caminar por las mañanas.",
+              "correct": false
+            },
+            {
+              "text": "Antes de llegar, ya había cenado.",
+              "correct": false
+            },
+            {
+              "text": "He encontrado un apartamento más grande.",
+              "correct": false
+            },
+            {
+              "text": "Espero que haya comprendido por qué me sentí herido.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué importancia tiene pedir perdón cuando cometemos un error?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Los domingos suelo trabajar en el jardín.",
+              "correct": false
+            },
+            {
+              "text": "Pedir perdón permite reconocer el daño y reconstruir la confianza.",
+              "correct": true
+            },
+            {
+              "text": "Las reuniones familiares duran varias horas.",
+              "correct": false
+            },
+            {
+              "text": "Me gusta conversar en la cafetería.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ambition, Power and Consequences",
+      "questions": [
+        {
+          "question": "¿En qué condiciones llega Don Pedro a las cavernas de las montañas?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Llega al amanecer, rodeado de peregrinos.",
+              "correct": false
+            },
+            {
+              "text": "Llega por la tarde, acompañado de Martín.",
+              "correct": false
+            },
+            {
+              "text": "Llega de noche, en medio de una tormenta.",
+              "correct": true
+            },
+            {
+              "text": "Llega al mediodía, bajo un sol intenso.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué ocurre con las antorchas mientras el brujo pronuncia sus palabras?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Las llamas se vuelven de color azul.",
+              "correct": false
+            },
+            {
+              "text": "Las antorchas se convierten en piedras.",
+              "correct": false
+            },
+            {
+              "text": "Las llamas comienzan a temblar.",
+              "correct": true
+            },
+            {
+              "text": "Las antorchas iluminan toda la montaña.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿De dónde sacó el brujo la máscara que le entregó a Don Pedro?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "La sacó de una bolsa que llevaba Martín.",
+              "correct": false
+            },
+            {
+              "text": "La sacó de un viejo arcón.",
+              "correct": true
+            },
+            {
+              "text": "La sacó de un bolsillo de su túnica.",
+              "correct": false
+            },
+            {
+              "text": "La sacó de un altar del monasterio.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Según las condiciones del pacto, ¿qué deberá hacer Don Pedro para poner fin a su condena?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Tendrá que destruir al último descendiente de Ignacio.",
+              "correct": true
+            },
+            {
+              "text": "Tendrá que ganar tres combates en la Arena México.",
+              "correct": false
+            },
+            {
+              "text": "Tendrá que devolver las monedas a Martín.",
+              "correct": false
+            },
+            {
+              "text": "Tendrá que volver a casarse con Isabel.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Cuando Don Pedro contempla sus manos después del pacto, ¿qué cambio ha experimentado?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Ha perdido toda la fuerza de sus brazos.",
+              "correct": false
+            },
+            {
+              "text": "Ha olvidado por completo el nombre de Ignacio.",
+              "correct": false
+            },
+            {
+              "text": "Ha comenzado a envejecer rápidamente.",
+              "correct": false
+            },
+            {
+              "text": "Ha adquirido una fuerza extraordinaria.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué diferencia establece el brujo entre vivir eternamente y existir eternamente?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le explica que la vida eterna depende de poseer muchas monedas.",
+              "correct": false
+            },
+            {
+              "text": "Le advierte que existir para siempre no equivale necesariamente a vivir de verdad.",
+              "correct": true
+            },
+            {
+              "text": "Le asegura que nunca tendrá que preocuparse por nada.",
+              "correct": false
+            },
+            {
+              "text": "Le garantiza una vida eterna llena de felicidad.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué objeto cotidiano utiliza el brujo para advertir a Don Pedro de su peligro?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Utiliza un puñado de tierra.",
+              "correct": true
+            },
+            {
+              "text": "Utiliza una moneda de oro.",
+              "correct": false
+            },
+            {
+              "text": "Utiliza una carta sellada.",
+              "correct": false
+            },
+            {
+              "text": "Utiliza una vela encendida.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿De qué estaba convencido Don Pedro al salir de la caverna?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "De que había perdido sus poderes.",
+              "correct": false
+            },
+            {
+              "text": "De que había conseguido engañar a la muerte.",
+              "correct": true
+            },
+            {
+              "text": "De que Ignacio ya había abandonado el país.",
+              "correct": false
+            },
+            {
+              "text": "De que había recuperado el amor de Isabel.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Al producirse la desaparición de Hechicero, ¿se ha cumplido el objetivo de su pacto?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Sí, porque ha recuperado el amor de Isabel.",
+              "correct": false
+            },
+            {
+              "text": "No, porque aún no ha conseguido ponerse la máscara negra.",
+              "correct": false
+            },
+            {
+              "text": "Sí, porque ha destruido a Nacho en el combate.",
+              "correct": false
+            },
+            {
+              "text": "No, porque el último descendiente de Ignacio ha sobrevivido.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "Si llega al final del combate sin destruir a Nacho y conserva la máscara, ¿habrá cumplido Hechicero la condición del pacto?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "No, porque el último descendiente de Ignacio todavía estará vivo.",
+              "correct": true
+            },
+            {
+              "text": "Sí, porque habrá ganado la libertad con solo participar en el combate.",
+              "correct": false
+            },
+            {
+              "text": "No, porque todavía no habrá conseguido casarse con Doña Isabel.",
+              "correct": false
+            },
+            {
+              "text": "Sí, porque la condición del pacto era recuperar el álbum de luchadores.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué proyecto profesional has iniciado recientemente?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mis padres se conocieron en la escuela.",
+              "correct": false
+            },
+            {
+              "text": "El invierno pasado viajé a la playa.",
+              "correct": false
+            },
+            {
+              "text": "He comenzado a preparar un curso para adultos.",
+              "correct": true
+            },
+            {
+              "text": "Mi vecino colecciona fotografías antiguas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Antes de aceptar tu primer trabajo, ¿qué preparación habías recibido?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "El próximo verano descansaré en casa.",
+              "correct": false
+            },
+            {
+              "text": "Me alegra que hayas venido a visitarme.",
+              "correct": false
+            },
+            {
+              "text": "Ya había tomado varios cursos de computación.",
+              "correct": true
+            },
+            {
+              "text": "Mis compañeros juegan al tenis.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿En qué invertirás tu tiempo libre cuando tengas más experiencia profesional?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Ayer limpié el patio con mis hijos.",
+              "correct": false
+            },
+            {
+              "text": "Mi sobrino acaba de encontrar su primer trabajo.",
+              "correct": false
+            },
+            {
+              "text": "He guardado las cartas de mis abuelos.",
+              "correct": false
+            },
+            {
+              "text": "Lo dedicaré a aprender cosas nuevas y a colaborar con mi comunidad.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué esperas que tus esfuerzos hayan aportado a tu comunidad al terminar este año?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "La semana pasada comí con mis compañeros.",
+              "correct": false
+            },
+            {
+              "text": "A mi hermana le gusta correr en el parque.",
+              "correct": false
+            },
+            {
+              "text": "Ya había comprado un par de zapatos.",
+              "correct": false
+            },
+            {
+              "text": "Espero que hayan ayudado a mejorar la vida de algunas personas.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "Para cuando termine el semestre, ¿cuántos libros habrás leído?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mañana compraré un cuaderno.",
+              "correct": false
+            },
+            {
+              "text": "Habré leído cuatro libros completos.",
+              "correct": true
+            },
+            {
+              "text": "Mis libros preferidos son las novelas históricas.",
+              "correct": false
+            },
+            {
+              "text": "El año pasado visitamos una librería.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo piensas equilibrar el trabajo con la vida familiar en el futuro?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Reservaré tiempo para mi familia aunque tenga muchas obligaciones.",
+              "correct": true
+            },
+            {
+              "text": "Antes mi oficina estaba cerca de casa.",
+              "correct": false
+            },
+            {
+              "text": "He trabajado en distintas ciudades.",
+              "correct": false
+            },
+            {
+              "text": "Los niños del barrio juegan al fútbol.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué decisión económica te alegras de haber tomado?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "El café de la oficina es muy bueno.",
+              "correct": false
+            },
+            {
+              "text": "La próxima semana visitaré a mi tío.",
+              "correct": false
+            },
+            {
+              "text": "Me alegra haber ahorrado parte de mis ingresos durante varios años.",
+              "correct": true
+            },
+            {
+              "text": "Mi hermano fue a la universidad ayer.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué significa para ti tener éxito sin perjudicar a los demás?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "El trabajo empieza a las nueve.",
+              "correct": false
+            },
+            {
+              "text": "Mi primo cumple años en primavera.",
+              "correct": false
+            },
+            {
+              "text": "En mi ciudad hay muchas oficinas nuevas.",
+              "correct": false
+            },
+            {
+              "text": "Significa alcanzar mis metas con honestidad y respeto.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "Dentro de una década, ¿qué hábito positivo esperas haber desarrollado?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "He comprado un reloj para un amigo.",
+              "correct": false
+            },
+            {
+              "text": "Espero que para entonces haya aprendido a organizar mejor mi tiempo.",
+              "correct": true
+            },
+            {
+              "text": "El mes pasado fui a una conferencia.",
+              "correct": false
+            },
+            {
+              "text": "Mi padre siempre cocina los domingos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué importancia tendrá la perseverancia durante tus estudios?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Será fundamental para seguir aprendiendo cuando aparezcan dificultades.",
+              "correct": true
+            },
+            {
+              "text": "Mi amiga había comprado unas entradas.",
+              "correct": false
+            },
+            {
+              "text": "Ayer recogí un paquete en la oficina.",
+              "correct": false
+            },
+            {
+              "text": "Me gustan los cuadros de colores vivos.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Courage and Overcoming Challenges",
+      "questions": [
+        {
+          "question": "¿Qué dificultad encuentra Nacho cuando intenta levantar el saco de arena?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "El hermano Anselmo se lo quita antes de que lo toque.",
+              "correct": false
+            },
+            {
+              "text": "Lo levanta sin esfuerzo y lo lanza al patio.",
+              "correct": false
+            },
+            {
+              "text": "Apenas logra moverlo.",
+              "correct": true
+            },
+            {
+              "text": "Descubre que está vacío.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué entra Nacho en la capilla una noche antes del combate?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Ha recibido allí una invitación a una fiesta.",
+              "correct": false
+            },
+            {
+              "text": "No puede dormir y está preocupado por su capacidad para vencer a Hechicero.",
+              "correct": true
+            },
+            {
+              "text": "Quiere anunciar su victoria a los niños.",
+              "correct": false
+            },
+            {
+              "text": "Va a entregar una carta a Don Pedro.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo se despide Nacho de la figura misteriosa en la capilla?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le entrega su máscara de luchador antes de salir.",
+              "correct": false
+            },
+            {
+              "text": "Le da las gracias y sale corriendo antes de escuchar toda la explicación.",
+              "correct": true
+            },
+            {
+              "text": "Le pide que lo acompañe al mercado.",
+              "correct": false
+            },
+            {
+              "text": "Se queda junto a ella hasta que amanece.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué practica Nacho frente al espejo después de su visita a la capilla?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Practica la lectura de cartas antiguas.",
+              "correct": false
+            },
+            {
+              "text": "Practica canciones religiosas.",
+              "correct": false
+            },
+            {
+              "text": "Practica pasos de un baile tradicional.",
+              "correct": false
+            },
+            {
+              "text": "Practica expresiones aterradoras.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué recurso intenta usar Nacho al comienzo de la primera caída?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Intenta intimidar a Hechicero con gestos y un grito.",
+              "correct": true
+            },
+            {
+              "text": "Intenta convencer al árbitro de cancelar el encuentro.",
+              "correct": false
+            },
+            {
+              "text": "Intenta esconderse entre los niños del monasterio.",
+              "correct": false
+            },
+            {
+              "text": "Intenta quitarse su propia máscara para abandonar la lucha.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué ha perdido Nacho la primera caída?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque Hechicero lo ha arrojado a la lona y lo ha inmovilizado.",
+              "correct": true
+            },
+            {
+              "text": "Porque el público ha abandonado la arena.",
+              "correct": false
+            },
+            {
+              "text": "Porque Nacho no ha llegado a tiempo al combate.",
+              "correct": false
+            },
+            {
+              "text": "Porque el árbitro ha descubierto una barajita falsa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué dice el aficionado que impide el regreso de Hechicero al cuadrilátero?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Dice que ha hablado con el árbitro antes del combate.",
+              "correct": false
+            },
+            {
+              "text": "Dice que lo ha hecho sin querer y esconde el pie debajo de su asiento.",
+              "correct": true
+            },
+            {
+              "text": "Dice que ha venido a entregar un premio a Hechicero.",
+              "correct": false
+            },
+            {
+              "text": "Dice que ha perdido su entrada para la función.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Cuando termina la segunda caída, ¿qué tendrán que hacer los luchadores para decidir el campeonato?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Tendrán que compartir el título de campeón.",
+              "correct": false
+            },
+            {
+              "text": "Tendrán que disputar la última caída.",
+              "correct": true
+            },
+            {
+              "text": "Tendrán que volver al mercado de Oaxaca.",
+              "correct": false
+            },
+            {
+              "text": "Tendrán que esperar otros cuatrocientos años.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué indicación le da la figura plateada a Nacho cuando está a punto de rendirse?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le dice que le entregue su propia máscara al árbitro.",
+              "correct": false
+            },
+            {
+              "text": "Le dice que ignore las debilidades de su rival.",
+              "correct": false
+            },
+            {
+              "text": "Le dice que busque aquello que su enemigo protege.",
+              "correct": true
+            },
+            {
+              "text": "Le dice que salga de la arena y vuelva al monasterio.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué detalle indica que la máscara de Hechicero está a punto de destruirse?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "La tela empieza a romperse al quedar tierra entre los hilos.",
+              "correct": true
+            },
+            {
+              "text": "La máscara ha desaparecido antes de empezar la lucha.",
+              "correct": false
+            },
+            {
+              "text": "La máscara se ha cubierto de agua y se ha vuelto azul.",
+              "correct": false
+            },
+            {
+              "text": "La tela comienza a brillar con una luz plateada.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué actividad difícil has empezado a practicar últimamente?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "La próxima semana compraré una mesa.",
+              "correct": false
+            },
+            {
+              "text": "Cuando era niño vivía en el campo.",
+              "correct": false
+            },
+            {
+              "text": "He empezado a practicar natación aunque al principio me daba miedo.",
+              "correct": true
+            },
+            {
+              "text": "Mi hermana ha visitado a sus suegros.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo te preparas antes de hablar ante un grupo de personas?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Los grupos de mi escuela son pequeños.",
+              "correct": false
+            },
+            {
+              "text": "Mañana voy a preparar una ensalada.",
+              "correct": false
+            },
+            {
+              "text": "He encontrado unas fotos familiares.",
+              "correct": false
+            },
+            {
+              "text": "Repaso mis ideas y practico en voz alta.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "Antes de superar tu primer examen importante, ¿qué habías hecho para prepararte?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Había repasado mis apuntes y hecho varios ejercicios.",
+              "correct": true
+            },
+            {
+              "text": "He comprado una chamarra para el invierno.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos cenan temprano.",
+              "correct": false
+            },
+            {
+              "text": "El próximo año aprenderé a conducir.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te tranquiliza cuando algo no sale como esperabas?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Ayer vi un partido por televisión.",
+              "correct": false
+            },
+            {
+              "text": "La biblioteca abre a las ocho.",
+              "correct": false
+            },
+            {
+              "text": "Mi hijo tiene una bicicleta azul.",
+              "correct": false
+            },
+            {
+              "text": "Respirar despacio y recordar que puedo aprender de mis errores.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te entristece que alguien haya dejado de hacer por miedo?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "He aprendido a cocinar varias recetas.",
+              "correct": false
+            },
+            {
+              "text": "Ya había llegado a casa cuando llamó mi amigo.",
+              "correct": false
+            },
+            {
+              "text": "Me entristece que haya abandonado sus estudios por temor a fracasar.",
+              "correct": true
+            },
+            {
+              "text": "Mañana llevaré a mi madre al mercado.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo reaccionarás si tu primer intento no tiene éxito?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "He recibido una carta de mi hermana.",
+              "correct": false
+            },
+            {
+              "text": "Cuando era pequeño tenía un perro.",
+              "correct": false
+            },
+            {
+              "text": "Mi vecino se mudó hace varios meses.",
+              "correct": false
+            },
+            {
+              "text": "Revisaré mis errores y volveré a intentarlo.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "Dentro de seis meses, ¿qué progreso habrás hecho en una actividad que te cuesta trabajo?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi profesor nació en México.",
+              "correct": false
+            },
+            {
+              "text": "Habré aprendido a mantener una conversación más larga en español.",
+              "correct": true
+            },
+            {
+              "text": "Los domingos visito a mis abuelos.",
+              "correct": false
+            },
+            {
+              "text": "Acabo de comprar una lámpara.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué le aconsejas a una persona que se siente intimidada por una tarea nueva?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Divide la tarea en pasos pequeños y empieza por el primero.",
+              "correct": true
+            },
+            {
+              "text": "El mercado está lejos de mi oficina.",
+              "correct": false
+            },
+            {
+              "text": "He reservado una habitación para el sábado.",
+              "correct": false
+            },
+            {
+              "text": "Mi amigo tiene tres hermanos.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué logro de otra persona te ha inspirado a seguir esforzándote?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mañana iremos a un museo.",
+              "correct": false
+            },
+            {
+              "text": "Ya había cenado antes de salir.",
+              "correct": false
+            },
+            {
+              "text": "En mi ciudad hace mucho calor en verano.",
+              "correct": false
+            },
+            {
+              "text": "Me ha inspirado ver a mi padre aprender a leer de adulto.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Te satisface haber podido terminar un proyecto a pesar de los obstáculos?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "El año que viene viajaré con mis amigos.",
+              "correct": false
+            },
+            {
+              "text": "Antes conocía muy poco de esta región.",
+              "correct": false
+            },
+            {
+              "text": "Sí, me satisface haberlo terminado sin renunciar a mi objetivo.",
+              "correct": true
+            },
+            {
+              "text": "Mi escritorio está junto a la ventana.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Legends and Supernatural Experiences",
+      "questions": [
+        {
+          "question": "¿Dónde se encontraba la figura del Príncipe de las Tinieblas durante la ceremonia?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se distinguía entre las sombras, detrás del brujo.",
+              "correct": true
+            },
+            {
+              "text": "Se encontraba a la entrada del monasterio.",
+              "correct": false
+            },
+            {
+              "text": "Estaba sentada junto a los niños en el comedor.",
+              "correct": false
+            },
+            {
+              "text": "Estaba en una butaca de la Arena México.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Antes de que Don Pedro saliera de la caverna, ¿qué había ocurrido con las antorchas?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se habían encendido con la luz del amanecer.",
+              "correct": false
+            },
+            {
+              "text": "Se habían convertido en piedras doradas.",
+              "correct": false
+            },
+            {
+              "text": "Se habían multiplicado por toda la montaña.",
+              "correct": false
+            },
+            {
+              "text": "Se habían apagado una tras otra.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué detalle del sobre que recibe Nacho recuerda la época de Don Pedro?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "La carta incluye una fotografía de un partido de fútbol.",
+              "correct": false
+            },
+            {
+              "text": "El sobre negro lleva un sello de cera roja y el nombre Ignacio de la Colina.",
+              "correct": true
+            },
+            {
+              "text": "La carta está escrita en la página vacía del álbum.",
+              "correct": false
+            },
+            {
+              "text": "El sobre tiene una barajita de Blue Demon.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué anuncia Hechicero en la última línea de su desafío escrito?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Anuncia que viajará a Oaxaca para comprar frijoles.",
+              "correct": false
+            },
+            {
+              "text": "Anuncia que donará el premio a los niños del monasterio.",
+              "correct": false
+            },
+            {
+              "text": "Anuncia que la deuda de la sangre de Ignacio será pagada en el cuadrilátero.",
+              "correct": true
+            },
+            {
+              "text": "Anuncia que ha encontrado la barajita de El Santo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué le parece extraño a Nacho que Hechicero mencione tantos siglos durante el combate?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque él también ha vivido más de cuatro siglos.",
+              "correct": false
+            },
+            {
+              "text": "Porque el hermano Anselmo le había explicado todo el pacto.",
+              "correct": false
+            },
+            {
+              "text": "Porque había visto al brujo lanzar la maldición.",
+              "correct": false
+            },
+            {
+              "text": "Porque cree que se conocieron apenas unos días antes.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué sucede con la luz de la capilla cuando Nacho escucha la voz?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Se encienden todas las lámparas eléctricas.",
+              "correct": false
+            },
+            {
+              "text": "Una vela se apaga y después la capilla queda completamente oscura.",
+              "correct": true
+            },
+            {
+              "text": "Las velas iluminan el rostro de Don Pedro.",
+              "correct": false
+            },
+            {
+              "text": "Entra la luz del sol por las ventanas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Durante la desaparición de Hechicero, ¿de dónde habrá salido el olor a tierra antigua?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Habrá salido de los frijoles que se sirven en el monasterio.",
+              "correct": false
+            },
+            {
+              "text": "Habrá salido de una maceta que el árbitro ha traído al combate.",
+              "correct": false
+            },
+            {
+              "text": "Seguramente habrá salido del cuerpo de Hechicero al deshacerse.",
+              "correct": true
+            },
+            {
+              "text": "Habrá salido de un jardín que Nacho acaba de regar.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué detalle de la leyenda explica por qué la tierra del cementerio afecta a Don Pedro?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Isabel había escondido el álbum bajo la tierra.",
+              "correct": false
+            },
+            {
+              "text": "Nacho había enterrado las monedas de Martín.",
+              "correct": false
+            },
+            {
+              "text": "El hermano Anselmo había fabricado una máscara de barro.",
+              "correct": false
+            },
+            {
+              "text": "El brujo ya le había advertido que se alejara de la tierra de los sepulcros.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué ha quedado de Hechicero cuando termina la maldición?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Ha quedado una estatua de piedra con máscara de plata.",
+              "correct": false
+            },
+            {
+              "text": "Ha quedado un saco de arena junto al árbitro.",
+              "correct": false
+            },
+            {
+              "text": "Ha quedado un pequeño montón de tierra oscura.",
+              "correct": true
+            },
+            {
+              "text": "Ha quedado un viejo álbum de luchadores.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué nos impide afirmar con certeza que El Santo haya estado físicamente en la arena?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Nacho nunca ve ninguna figura con máscara plateada.",
+              "correct": false
+            },
+            {
+              "text": "La historia cuenta que El Santo se quitó la máscara después de la lucha.",
+              "correct": false
+            },
+            {
+              "text": "El árbitro confirma que había venido a venderle un álbum.",
+              "correct": false
+            },
+            {
+              "text": "Al final, su butaca está vacía y la historia no explica quién era realmente la figura.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué leyenda has leído recientemente en un libro o en internet?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi computadora necesita una batería nueva.",
+              "correct": false
+            },
+            {
+              "text": "He leído una versión de la leyenda del Callejón del Beso.",
+              "correct": true
+            },
+            {
+              "text": "Cuando era niño viajaba con mis padres.",
+              "correct": false
+            },
+            {
+              "text": "Mañana limpiaré las ventanas de mi casa.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Dónde te reunías con tus amigos para contar historias de miedo?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "El próximo mes compraré unas botas.",
+              "correct": false
+            },
+            {
+              "text": "Nos reuníamos en el patio de la casa de un vecino.",
+              "correct": true
+            },
+            {
+              "text": "Mi hermano ha aprendido a tocar la guitarra.",
+              "correct": false
+            },
+            {
+              "text": "Las historias de aventura me gustan mucho.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Antes de tu primer viaje a México, ¿qué relatos tradicionales habías conocido?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Había conocido varias historias sobre la época colonial.",
+              "correct": true
+            },
+            {
+              "text": "Mi hija nació en una ciudad pequeña.",
+              "correct": false
+            },
+            {
+              "text": "Ayer recibí una invitación para comer.",
+              "correct": false
+            },
+            {
+              "text": "Mi amigo trabaja en un hospital.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué harás si visitas una ciudad famosa por sus leyendas?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi tío ya había vendido su automóvil.",
+              "correct": false
+            },
+            {
+              "text": "He comprado un teléfono de segunda mano.",
+              "correct": false
+            },
+            {
+              "text": "Buscaré un recorrido que explique sus historias tradicionales.",
+              "correct": true
+            },
+            {
+              "text": "Los lunes trabajo por la tarde.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te interesa que un guía haya investigado antes de contarte una leyenda?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Me interesa que haya investigado su origen histórico.",
+              "correct": true
+            },
+            {
+              "text": "El autobús sale a las diez.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermana conoce varios restaurantes.",
+              "correct": false
+            },
+            {
+              "text": "He comprado unos recuerdos para mi familia.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Si oyes pasos en una casa que parece vacía, ¿qué explicación cotidiana puedes imaginar?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Las casas antiguas suelen tener ventanas grandes.",
+              "correct": false
+            },
+            {
+              "text": "He subido las escaleras con mi hermano.",
+              "correct": false
+            },
+            {
+              "text": "Tal vez alguien habrá entrado sin que nadie lo vea.",
+              "correct": true
+            },
+            {
+              "text": "Mañana iré a la tienda a comprar pan.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cómo distinguirás una leyenda de un acontecimiento histórico comprobado?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Consultaré fuentes y buscaré pruebas de los hechos.",
+              "correct": true
+            },
+            {
+              "text": "Mi vecino ha escrito una novela de aventuras.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos han visto una película de misterio.",
+              "correct": false
+            },
+            {
+              "text": "Cuando era pequeño me daban miedo las tormentas.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué detalles te sorprende que se hayan conservado en algunas leyendas antiguas?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Me sorprende que se hayan conservado los nombres de personajes y lugares.",
+              "correct": true
+            },
+            {
+              "text": "Mi abuelo tenía una colección de relojes.",
+              "correct": false
+            },
+            {
+              "text": "He encontrado una llave debajo de la mesa.",
+              "correct": false
+            },
+            {
+              "text": "La semana que viene viajaré a una ciudad cercana.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué crees que las familias siguen contando historias sobrenaturales?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi primo ha construido una casa cerca del río.",
+              "correct": false
+            },
+            {
+              "text": "Ayer recibimos un paquete de libros.",
+              "correct": false
+            },
+            {
+              "text": "Planeo estudiar fotografía este verano.",
+              "correct": false
+            },
+            {
+              "text": "Porque esas historias despiertan la imaginación y transmiten tradiciones.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué habrás descubierto después de recorrer varios lugares asociados con leyendas?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi padre había preparado café.",
+              "correct": false
+            },
+            {
+              "text": "Habré descubierto cómo cada comunidad conserva y transforma sus relatos.",
+              "correct": true
+            },
+            {
+              "text": "El próximo sábado voy a lavar mi automóvil.",
+              "correct": false
+            },
+            {
+              "text": "La estación de autobuses abre temprano.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Values, Decisions and Life Lessons",
+      "questions": [
+        {
+          "question": "¿Cómo protege Nachito los sentimientos del niño que rompe una barajita?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Le prohíbe volver a jugar con sus amigos.",
+              "correct": false
+            },
+            {
+              "text": "Le dice que no importa y le ayuda a juntar los pedazos.",
+              "correct": true
+            },
+            {
+              "text": "Le exige que compre un álbum nuevo inmediatamente.",
+              "correct": false
+            },
+            {
+              "text": "Le pide al tendero que lo castigue.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué lección transmite Nachito cuando dice que los campeones también reciben golpes?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Que las barajitas repetidas carecen de valor.",
+              "correct": false
+            },
+            {
+              "text": "Que se debe abandonar una actividad al primer problema.",
+              "correct": false
+            },
+            {
+              "text": "Que los errores y las dificultades forman parte del aprendizaje.",
+              "correct": true
+            },
+            {
+              "text": "Que hay que ganar siempre para merecer respeto.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué muestra el hecho de que las monedas empiecen a pesarle a Martín al salir de la casa?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Que las monedas son tan grandes que no caben en su bolsillo.",
+              "correct": false
+            },
+            {
+              "text": "Que está satisfecho de haber cumplido su promesa a Isabel.",
+              "correct": false
+            },
+            {
+              "text": "Que piensa devolverlas porque son falsas.",
+              "correct": false
+            },
+            {
+              "text": "Que siente el peso moral de haber traicionado a Isabel.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué las palabras del brujo sobre existir eternamente funcionan como una advertencia?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Porque aseguran que todos admirarán a Don Pedro.",
+              "correct": false
+            },
+            {
+              "text": "Porque conseguir poder no garantiza una vida feliz.",
+              "correct": true
+            },
+            {
+              "text": "Porque prometen que Don Pedro recuperará la confianza de Isabel.",
+              "correct": false
+            },
+            {
+              "text": "Porque anuncian que Ignacio recibirá la máscara negra.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué contraste hay entre las razones que impulsan a Don Pedro y a Nacho?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Los dos buscan abandonar la lucha libre para siempre.",
+              "correct": false
+            },
+            {
+              "text": "Don Pedro quiere ayudar a los niños y Nacho quiere vengarse de Isabel.",
+              "correct": false
+            },
+            {
+              "text": "Don Pedro busca venganza; Nacho persigue una ilusión de su infancia.",
+              "correct": true
+            },
+            {
+              "text": "Los dos desean recuperar las tres monedas de oro.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Por qué resulta comprensible que Nachito haya perdonado al niño que rompió su barajita?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Don Pedro recibió una máscara negra en la caverna.",
+              "correct": false
+            },
+            {
+              "text": "Las barajitas se venden en sobrecitos de tres.",
+              "correct": false
+            },
+            {
+              "text": "El hermano Anselmo es el cocinero del monasterio.",
+              "correct": false
+            },
+            {
+              "text": "Porque el niño intentaba ayudarlo y no la rompió a propósito.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Con qué recuerdo de su vida cotidiana bromea Nacho al celebrar su triunfo?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Recuerda que el tendero le regaló la máscara de El Santo.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda que unos días antes casi lo derrotó una olla de frijoles.",
+              "correct": true
+            },
+            {
+              "text": "Recuerda que el brujo le ofreció tres monedas de oro.",
+              "correct": false
+            },
+            {
+              "text": "Recuerda que ganó el campeonato cuando tenía cinco años.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cuál de estas enseñanzas de El Santo será útil para Nacho más allá del cuadrilátero?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Aprender a controlar el miedo y observar antes de actuar.",
+              "correct": true
+            },
+            {
+              "text": "Guardar una máscara negra durante siglos.",
+              "correct": false
+            },
+            {
+              "text": "Hacer una colección de sobres negros.",
+              "correct": false
+            },
+            {
+              "text": "Comprar todos los álbumes de la tienda.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué ha perdido Don Pedro por haber entregado su alma y elegido la venganza?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Ha perdido una amistad con el hermano Anselmo.",
+              "correct": false
+            },
+            {
+              "text": "Ha perdido únicamente un álbum de luchadores.",
+              "correct": false
+            },
+            {
+              "text": "Ha perdido la posibilidad de llevar una vida normal y libre.",
+              "correct": true
+            },
+            {
+              "text": "Ha perdido el derecho a participar en una fiesta del pueblo.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Al terminar la historia, ¿qué habrá comprendido el público al ver el desenlace?",
+          "kind": "story",
+          "answers": [
+            {
+              "text": "Habrá visto que la fuerza extraordinaria de Hechicero no lo hacía invencible.",
+              "correct": true
+            },
+            {
+              "text": "Habrá visto que Nacho abandonó el combate sin luchar.",
+              "correct": false
+            },
+            {
+              "text": "Habrá visto que el árbitro proclamó campeón a Hechicero.",
+              "correct": false
+            },
+            {
+              "text": "Habrá visto que Don Pedro recuperó la carta de Isabel.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué experiencia reciente te ha recordado la importancia de ser paciente?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Cuando era pequeño vivía cerca del mar.",
+              "correct": false
+            },
+            {
+              "text": "Aprender un idioma me ha recordado que los resultados requieren tiempo.",
+              "correct": true
+            },
+            {
+              "text": "Mañana compraré verduras en el mercado.",
+              "correct": false
+            },
+            {
+              "text": "Mi hermano ha reservado una mesa para cenar.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué principio habías aprendido en casa antes de comenzar a trabajar?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi oficina está en el segundo piso.",
+              "correct": false
+            },
+            {
+              "text": "La próxima semana tendremos una reunión.",
+              "correct": false
+            },
+            {
+              "text": "Había aprendido que es importante cumplir con la palabra dada.",
+              "correct": true
+            },
+            {
+              "text": "He visto una película en español.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿A quién admiras por la generosidad que ha demostrado?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Ayer terminé de leer una novela.",
+              "correct": false
+            },
+            {
+              "text": "Mi padre tiene un automóvil antiguo.",
+              "correct": false
+            },
+            {
+              "text": "Admiro a una vecina que ha dedicado años a ayudar a otros.",
+              "correct": true
+            },
+            {
+              "text": "Mi restaurante favorito está cerca del parque.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué te alegra que tus compañeros hayan aportado a un proyecto común?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi hermana colecciona monedas.",
+              "correct": false
+            },
+            {
+              "text": "Ya había comprado un boleto para el tren.",
+              "correct": false
+            },
+            {
+              "text": "Mañana nos reuniremos en el parque.",
+              "correct": false
+            },
+            {
+              "text": "Me alegra que hayan contribuido con ideas y soluciones prácticas.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué harás para ayudar a alguien que acaba de cometer un error?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Le ofreceré apoyo y le mostraré cómo corregirlo.",
+              "correct": true
+            },
+            {
+              "text": "Antes trabajaba en una oficina grande.",
+              "correct": false
+            },
+            {
+              "text": "La semana pasada viajé con mi familia.",
+              "correct": false
+            },
+            {
+              "text": "He organizado mis fotografías por fecha.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Para cuando tus hijos sean adultos, ¿qué enseñanza esperas que hayan adquirido?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Espero que hayan aprendido a respetar a los demás.",
+              "correct": true
+            },
+            {
+              "text": "Mañana iremos a la biblioteca.",
+              "correct": false
+            },
+            {
+              "text": "El año pasado cambié de empleo.",
+              "correct": false
+            },
+            {
+              "text": "A mis hijos les gusta comer fruta.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "Cuando termine el próximo año, ¿cómo habrás contribuido a mejorar tu comunidad?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Mi casa queda cerca de una escuela.",
+              "correct": false
+            },
+            {
+              "text": "Mi amigo ya había llegado antes de la cena.",
+              "correct": false
+            },
+            {
+              "text": "He comprado un libro de cocina.",
+              "correct": false
+            },
+            {
+              "text": "Habré colaborado con varias actividades de ayuda a los vecinos.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "question": "¿Qué consejo le das a una persona que se preocupa demasiado por ganar?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "En el gimnasio hay varias ventanas.",
+              "correct": false
+            },
+            {
+              "text": "Disfruta el proceso y respeta a quienes te acompañan.",
+              "correct": true
+            },
+            {
+              "text": "Mi hermano ha comprado una raqueta.",
+              "correct": false
+            },
+            {
+              "text": "El campeonato comienza por la mañana.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Cuál es una buena razón para reconocer que nos hemos equivocado?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Reconocerlo nos permite aprender y reparar el daño que hemos causado.",
+              "correct": true
+            },
+            {
+              "text": "Mis primos llegarán en tren.",
+              "correct": false
+            },
+            {
+              "text": "Mi cumpleaños se celebra en noviembre.",
+              "correct": false
+            },
+            {
+              "text": "En la mesa hay cuatro vasos de agua.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "question": "¿Qué recuerdo positivo de ti esperas que tus amigos conserven en el futuro?",
+          "kind": "personal",
+          "answers": [
+            {
+              "text": "Ayer compré una computadora nueva.",
+              "correct": false
+            },
+            {
+              "text": "He visitado varias ciudades en bicicleta.",
+              "correct": false
+            },
+            {
+              "text": "Mis amigos tienen edades muy diferentes.",
+              "correct": false
+            },
+            {
+              "text": "Espero que recuerden que siempre estuve dispuesto a escucharlos.",
+              "correct": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script src="/shared/conversational-listening-collection.js"></script>
+</body>
+</html>
