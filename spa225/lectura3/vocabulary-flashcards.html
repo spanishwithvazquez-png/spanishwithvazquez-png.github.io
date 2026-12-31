@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocabulary Flashcards — La maldición de Don Pedro de Montenegro</title>
+  <link rel="stylesheet" href="/shared/flashcards.css">
+
+  <style>
+    #flashcards-app.has-collection-emblem header {
+      position: relative;
+      padding-right: 140px;
+      min-height: 116px;
+      box-sizing: border-box;
+    }
+
+    .collection-emblem {
+      position: absolute;
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      top: 50%;
+      right: 17px;
+      transform: translateY(-50%);
+    }
+
+    .deck-navigation {
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+    }
+
+    .deck-label {
+      display: block;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    #deckSelect {
+      display: block;
+      min-width: 0;
+      width: 100%;
+      min-height: 42px;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .deck-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .deck-buttons button {
+      font-size: 13px;
+      padding: 7px 10px;
+      min-width: 0;
+    }
+
+    .deck-position {
+      color: var(--muted-gold);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      #flashcards-app.has-collection-emblem header {
+        padding: 14px 107px 14px 14px;
+        min-height: 98px;
+      }
+
+      .collection-emblem {
+        width: 90px;
+        height: 90px;
+        right: 10px;
+      }
+
+      .deck-buttons button {
+        font-size: 12px;
+        padding: 7px 8px;
+      }
+
+      .deck-navigation {
+        padding: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="flashcards-app"></div>
+
+  <noscript>This activity requires JavaScript.</noscript>
+
+  <script>
+    window.flashcardsCollectionConfig = {
+  "title": "Vocabulary Flashcards",
+  "decks": [
+    {
+      "id": "la-maldicion-de-don-pedro-de-montenegro",
+      "title": "La maldición de Don Pedro de Montenegro",
+      "group": "Main Reading",
+      "vocabulary": [
+        {
+          "es": "adversario",
+          "en": "opponent; rival"
+        },
+        {
+          "es": "aficionado/a",
+          "en": "fan; spectator"
+        },
+        {
+          "es": "agacharse",
+          "en": "to duck; to crouch down"
+        },
+        {
+          "es": "antorcha",
+          "en": "torch"
+        },
+        {
+          "es": "apretar los puños",
+          "en": "to clench one's fists"
+        },
+        {
+          "es": "arañar",
+          "en": "to scratch; to claw at"
+        },
+        {
+          "es": "arrojar",
+          "en": "to throw; to hurl"
+        },
+        {
+          "es": "arrugar",
+          "en": "to crumple; to wrinkle"
+        },
+        {
+          "es": "brujo",
+          "en": "sorcerer"
+        },
+        {
+          "es": "butaca",
+          "en": "seat (in a theater or arena)"
+        },
+        {
+          "es": "caverna",
+          "en": "cavern; cave"
+        },
+        {
+          "es": "combate",
+          "en": "match; bout"
+        },
+        {
+          "es": "contrarrestar",
+          "en": "to counter; to neutralize"
+        },
+        {
+          "es": "cuadrilátero",
+          "en": "wrestling ring; boxing ring"
+        },
+        {
+          "es": "debilidad",
+          "en": "weakness"
+        },
+        {
+          "es": "desafiar",
+          "en": "to challenge"
+        },
+        {
+          "es": "descendiente",
+          "en": "descendant"
+        },
+        {
+          "es": "deshacerse",
+          "en": "to disintegrate; to fall apart"
+        },
+        {
+          "es": "desprenderse",
+          "en": "to come off; to become detached"
+        },
+        {
+          "es": "distinguir",
+          "en": "to make out; to distinguish"
+        },
+        {
+          "es": "echar el cuerpo hacia atrás",
+          "en": "to lean one's body backward"
+        },
+        {
+          "es": "enseñar los dientes",
+          "en": "to bare one's teeth"
+        },
+        {
+          "es": "envejecer",
+          "en": "to age; to grow old"
+        },
+        {
+          "es": "espectador/a",
+          "en": "spectator"
+        },
+        {
+          "es": "esquivar",
+          "en": "to dodge; to avoid"
+        },
+        {
+          "es": "furioso/a",
+          "en": "furious"
+        },
+        {
+          "es": "golpear",
+          "en": "to hit; to strike"
+        },
+        {
+          "es": "inmovilizar",
+          "en": "to immobilize; to pin down"
+        },
+        {
+          "es": "inmutarse",
+          "en": "to react; to show a reaction"
+        },
+        {
+          "es": "interceptar",
+          "en": "to intercept"
+        },
+        {
+          "es": "jalar",
+          "en": "to pull; to tug"
+        },
+        {
+          "es": "lamento",
+          "en": "moan; lament"
+        },
+        {
+          "es": "lanzarse contra",
+          "en": "to lunge at"
+        },
+        {
+          "es": "llave",
+          "en": "wrestling hold"
+        },
+        {
+          "es": "lona",
+          "en": "wrestling mat; canvas"
+        },
+        {
+          "es": "maldición",
+          "en": "curse"
+        },
+        {
+          "es": "murmurar",
+          "en": "to murmur; to mutter"
+        },
+        {
+          "es": "palomitas",
+          "en": "popcorn"
+        },
+        {
+          "es": "poderes sobrenaturales",
+          "en": "supernatural powers"
+        },
+        {
+          "es": "pronunciar",
+          "en": "to utter; to pronounce"
+        },
+        {
+          "es": "rendirse",
+          "en": "to surrender; to give up"
+        },
+        {
+          "es": "resecarse",
+          "en": "to dry out"
+        },
+        {
+          "es": "saco de arena",
+          "en": "sandbag"
+        },
+        {
+          "es": "sacudir",
+          "en": "to shake"
+        },
+        {
+          "es": "sepulcro",
+          "en": "grave; tomb"
+        },
+        {
+          "es": "tinieblas",
+          "en": "darkness"
+        },
+        {
+          "es": "trueno",
+          "en": "thunder"
+        },
+        {
+          "es": "vagar",
+          "en": "to wander; to roam"
+        },
+        {
+          "es": "valor",
+          "en": "courage; bravery"
+        },
+        {
+          "es": "vencer",
+          "en": "to defeat; to overcome"
+        }
+      ]
+    },
+    {
+      "id": "la-carta-que-nunca-llego-a-su-destino",
+      "title": "La carta que nunca llegó a su destino",
+      "group": "Complementary Reading",
+      "vocabulary": [
+        {
+          "es": "a cambio de",
+          "en": "in exchange for"
+        },
+        {
+          "es": "acercarse",
+          "en": "to draw near; to approach"
+        },
+        {
+          "es": "alejar de",
+          "en": "to take away from; to distance from"
+        },
+        {
+          "es": "amar en secreto",
+          "en": "to love in secret"
+        },
+        {
+          "es": "boda",
+          "en": "wedding"
+        },
+        {
+          "es": "bolsillo",
+          "en": "pocket"
+        },
+        {
+          "es": "caballero",
+          "en": "gentleman"
+        },
+        {
+          "es": "cerrado/a",
+          "en": "closed; sealed"
+        },
+        {
+          "es": "comprometido/a",
+          "en": "engaged (to be married)"
+        },
+        {
+          "es": "criado/a",
+          "en": "servant"
+        },
+        {
+          "es": "débilmente",
+          "en": "weakly; faintly"
+        },
+        {
+          "es": "desprecio",
+          "en": "contempt; disdain"
+        },
+        {
+          "es": "escondido/a",
+          "en": "hidden"
+        },
+        {
+          "es": "fijamente",
+          "en": "intently; fixedly"
+        },
+        {
+          "es": "humilde",
+          "en": "humble; modest"
+        },
+        {
+          "es": "moneda de oro",
+          "en": "gold coin"
+        },
+        {
+          "es": "obedecer",
+          "en": "to obey"
+        },
+        {
+          "es": "pesar",
+          "en": "to weigh; to weigh on someone"
+        },
+        {
+          "es": "sello de cera",
+          "en": "wax seal"
+        },
+        {
+          "es": "sospecha",
+          "en": "suspicion"
+        }
+      ]
+    },
+    {
+      "id": "el-precio-de-la-venganza",
+      "title": "El precio de la venganza",
+      "group": "Complementary Reading",
+      "vocabulary": [
+        {
+          "es": "arcón",
+          "en": "chest; trunk"
+        },
+        {
+          "es": "arrancar",
+          "en": "to tear off; to pull off"
+        },
+        {
+          "es": "contemplar",
+          "en": "to contemplate; to look at"
+        },
+        {
+          "es": "convencido/a",
+          "en": "convinced"
+        },
+        {
+          "es": "dejar caer",
+          "en": "to let fall; to drop"
+        },
+        {
+          "es": "desaparecer",
+          "en": "to disappear"
+        },
+        {
+          "es": "destruir",
+          "en": "to destroy"
+        },
+        {
+          "es": "el paso del tiempo",
+          "en": "the passage of time"
+        },
+        {
+          "es": "engañar",
+          "en": "to deceive; to trick"
+        },
+        {
+          "es": "escapar",
+          "en": "to escape"
+        },
+        {
+          "es": "eternamente",
+          "en": "eternally; forever"
+        },
+        {
+          "es": "existir",
+          "en": "to exist"
+        },
+        {
+          "es": "guardar silencio",
+          "en": "to remain silent"
+        },
+        {
+          "es": "huella",
+          "en": "trace; mark"
+        },
+        {
+          "es": "inclinarse",
+          "en": "to bend down; to lean over"
+        },
+        {
+          "es": "por poderoso que sea",
+          "en": "no matter how powerful he may be"
+        },
+        {
+          "es": "prisionero/a",
+          "en": "prisoner"
+        },
+        {
+          "es": "puñado",
+          "en": "handful"
+        },
+        {
+          "es": "sellar un pacto",
+          "en": "to seal a pact"
+        },
+        {
+          "es": "sepultura",
+          "en": "burial place; grave"
+        }
+      ]
+    }
+  ],
+  "headerImage": {
+    "src": "data:image/webp;base64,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",
+    "alt": "Nacho’s sky-blue and red wrestling mask with a red star"
+  }
+};
+  </script>
+
+  <script src="/shared/flashcards-collection.js"></script>
+
+</body>
+</html>
