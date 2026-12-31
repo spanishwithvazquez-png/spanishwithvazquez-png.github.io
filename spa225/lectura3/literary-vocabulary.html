@@ -22,8 +22,6 @@
     .practice-nav button:disabled { opacity: .52; cursor: default; }
     .practice-position { color: var(--muted, #705537); font-size: .85rem; text-align: center; white-space: nowrap; }
     .menu-status { margin: 8px 0 0; color: var(--muted, #705537); font-size: .9rem; }
-    .return-control { max-width: 850px; margin: 12px auto 0; }
-    .return-control button { background: #f7f2e9; color: var(--navy, #192d43); border: 1px solid var(--line, #d4c4a6); border-left: 4px solid var(--gold, #b78a43); border-radius: 4px; padding: 10px 14px; cursor: pointer; }
     @media (max-width: 550px) { .practice-menu .menu-title { padding: 12px 77px 12px 14px; } .menu-mask { width: 60px; height: 60px; right: 10px; } .menu-body { padding: 10px 12px; } .practice-nav button { padding: 7px 10px; } }
   </style>
 </head>
@@ -57,7 +55,6 @@
     </div>
   </nav>
   <div id="literary-vocabulary-app" hidden></div>
-  <div class="return-control" id="return-control" hidden><button type="button" id="return-to-list">↑ Choose another practice</button></div>
   <noscript>This activity requires JavaScript.</noscript>
   <script>
     (() => {
@@ -130,7 +127,6 @@
       const position = document.getElementById("practice-position");
       const app = document.getElementById("literary-vocabulary-app");
       const status = document.getElementById("menu-status");
-      const returnControl = document.getElementById("return-control");
       const saved = new Map();
       let current = null;
       let loading = false;
@@ -152,7 +148,6 @@
         current = null;
         app.replaceChildren();
         app.hidden = true;
-        returnControl.hidden = true;
         status.hidden = true;
         function restoreFocus() {
           if (origin) (origin.disabled ? selector : origin).focus({preventScroll:true});
@@ -160,7 +155,6 @@
         function ready() {
           current = id;
           app.hidden = false;
-          returnControl.hidden = false;
           updateNavigation(index);
           restoreFocus();
         }
@@ -203,10 +197,7 @@
         const index = practices.findIndex(item => item.id === current);
         if (index >= 0 && index < practices.length - 1) select(practices[index + 1].id, next);
       });
-      document.getElementById("return-to-list").addEventListener("click", () => {
-        selector.focus({preventScroll:true});
-        selector.scrollIntoView({block:"center",behavior:"instant"});
-      });
+
       // Open the first practice immediately without moving the parent page.
       select(practices[0].id);
     })();
