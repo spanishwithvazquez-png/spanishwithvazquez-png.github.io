@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literary Vocabulary — La casa del conde del Valle de Orizaba</title>
+  <link rel="stylesheet" href="/shared/literary-vocabulary.css">
+
+  <style>
+    [hidden] { display: none !important; }
+    .practice-menu { max-width: 850px; margin: 0 auto 14px; border: 1px solid var(--gold, #b78a43); border-radius: 5px; overflow: hidden; background: var(--paper, #faf5e8); }
+    .practice-menu .menu-title { position: relative; background: var(--navy, #192d43); border-left: 6px solid var(--gold, #b78a43); padding: 15px 22px; color: #fff0bd; }
+    .menu-mask { position: absolute; top: 50%; right: 17px; transform: translateY(-50%); width: 72px; height: 72px; object-fit: contain; display: block; }
+    .menu-title h1 { margin: 0; font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.25 Georgia, serif; }
+    .menu-title p { margin: 5px 0 0; font: italic 1rem/1.4 Georgia, serif; color: #f4d59d; }
+    .menu-body { padding: 12px 18px; }
+    .menu-body label { display: block; margin-bottom: 6px; color: var(--navy, #192d43); font: 600 .9rem/1.4 Arial, sans-serif; }
+    .practice-select { display: block; width: 100%; min-width: 0; min-height: 42px; border: 1px solid #b8a585; border-radius: 4px; background: #fffdf7; color: var(--navy, #192d43); padding: 8px 11px; font: 600 .95rem/1.35 Arial, sans-serif; }
+    .practice-select:focus-visible { outline: 3px solid #87501f; outline-offset: 3px; }
+    .practice-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .practice-nav button { min-height: 38px; border: 1px solid #b8a585; background: #fffdf7; color: var(--navy, #192d43); border-radius: 4px; padding: 7px 14px; font: 600 .9rem/1.35 Arial, sans-serif; cursor: pointer; }
+    .practice-nav button:hover:not(:disabled) { background: #eee4ce; }
+    .practice-nav button:disabled { opacity: .52; cursor: default; }
+    .practice-position { color: var(--muted, #705537); font-size: .85rem; text-align: center; white-space: nowrap; }
+    .menu-status { margin: 8px 0 0; color: var(--muted, #705537); font-size: .9rem; }
+
+    @media (max-width: 550px) {
+      .practice-menu .menu-title { padding: 12px 14px; }
+      .menu-mask { width: 60px; height: 60px; right: 10px; }
+      .menu-body { padding: 10px 12px; }
+      .practice-nav button { padding: 7px 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="practice-menu" aria-label="Literary vocabulary practices" id="practice-list">
+
+    <div class="menu-title">
+      <h1>Literary Vocabulary</h1>
+      <p lang="es">La casa del conde del Valle de Orizaba</p>
+    </div>
+
+    <div class="menu-body">
+
+      <label for="practice-select">Select a practice</label>
+
+      <select class="practice-select" id="practice-select" aria-controls="literary-vocabulary-app">
+
+        <optgroup label="Prologue">
+          <option lang="es" value="chilaquiles">Entre chilaquiles y azulejos</option>
+        </optgroup>
+
+        <optgroup label="Main Reading">
+          <option lang="es" value="barro">El barro y el fuego</option>
+          <option lang="es" value="encargo">Un encargo desastroso</option>
+          <option lang="es" value="padre">Padre e hijo</option>
+          <option lang="es" value="campanas">Entre campanas y promesas</option>
+          <option lang="es" value="conde">Un conde sin azulejos y una joven con carácter</option>
+          <option lang="es" value="carta-rosa">La carta de don Fernando y la rosa que seguía esperando</option>
+        </optgroup>
+
+        <optgroup label="Supplementary Reading">
+          <option lang="es" value="mole">Mole poblano, azulejos y una dama exquisitamente absurda</option>
+        </optgroup>
+
+      </select>
+
+      <div class="practice-nav">
+        <button type="button" id="practice-prev" aria-controls="literary-vocabulary-app" disabled>Previous</button>
+        <span class="practice-position" id="practice-position" role="status">Practice 1 of 8</span>
+        <button type="button" id="practice-next" aria-controls="literary-vocabulary-app" disabled>Next</button>
+      </div>
+
+      <p class="menu-status" id="menu-status" role="status" hidden></p>
+
+    </div>
+
+  </nav>
+
+  <div id="literary-vocabulary-app" hidden></div>
+
+  <noscript>This activity requires JavaScript.</noscript>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const practices = [
+
+        {
+          "id": "chilaquiles",
+          "label": "Entre chilaquiles y azulejos",
+          "title": "Entre chilaquiles y azulejos",
+          "subtitle": "",
+          "paragraphs": [
+            "Octavio y Antonela habían llegado a la Casa de los Azulejos para desayunar. Cuando el *mesero* les explicó que tenían chilaquiles verdes, rojos y *divorciados*, Antonela se sorprendió. Octavio le explicó que estos últimos se servían con dos *salsas* diferentes. Antonela esperaba que las tortillas hubieran llegado a un *acuerdo* amistoso y quería saber quién se quedaría con los *frijoles*.",
+            "El mesero miró a Octavio, *desconcertado*. Antonela, *acariciándole* la mano a su prometido, pidió los chilaquiles verdes. Después, Octavio le habló de una curiosa *leyenda* sobre un padre, un hijo y una joven artesana de Puebla. Octavio *acomodó* sus lentes y comenzó su relato: «Para comprender esta historia tendremos que *remontarnos* a principios del siglo XVIII»."
+          ]
+        },
+
+        {
+          "id": "barro",
+          "label": "El barro y el fuego",
+          "title": "El barro y el fuego",
+          "subtitle": "La casa del conde del Valle de Orizaba",
+          "paragraphs": [
+            "En un *taller* de Puebla, a principios del siglo XVIII, don Mateo extendía *barro* todavía *húmedo* sobre un *molde* de madera. Su hija Leonor decoraba los *azulejos* que ya habían pasado por el *horno*. El lugar olía a tierra mojada, *leña* y café recién preparado.",
+            "Don Mateo comentó que el azul estaba demasiado oscuro, pero Leonor le recordó que todavía faltaba la segunda *cocción*. La joven continuó pintando delicadas flores sobre el *esmalte* blanco. Cuando Leonor aseguró que su trabajo era perfecto, su padre le recordó que el fuego solía tener una *opinión* diferente."
+          ]
+        },
+
+        {
+          "id": "encargo",
+          "label": "Un encargo desastroso",
+          "title": "Un encargo desastroso",
+          "subtitle": "La casa del conde del Valle de Orizaba",
+          "paragraphs": [
+            "Alonso de Villaseñor llegó a Puebla acompañado de dos amigos. Su padre, un rico *comerciante* de la Ciudad de México, le había hecho un *encargo*: comprar unas piezas de cerámica para reparar una *fuente*. Sin embargo, Alonso había perdido las *instrucciones* y gastado casi todo el dinero en *diversiones*.",
+            "Al conocer a Leonor, su sonrisa *encantadora* y sus ojos expresivos lo dejaron fascinado. Cuando ella le preguntó qué tamaño necesitaba, Alonso respondió que quería el tamaño *acostumbrado*. Leonor le explicó que los *clientes* debían traer las respuestas. Cuando don Mateo pidió el *adelanto*, Alonso descubrió que no tenía dinero suficiente y aseguró que su padre pagaría el *resto*."
+          ]
+        },
+
+        {
+          "id": "padre",
+          "label": "Padre e hijo",
+          "title": "Padre e hijo",
+          "subtitle": "La casa del conde del Valle de Orizaba",
+          "paragraphs": [
+            "Don Fernando escuchó las explicaciones de Alonso. Sobre su escritorio descansaban libros de *cuentas* y *contratos* comerciales. Alonso intentó justificar su comportamiento diciendo que había habido algunos *imprevistos*. Al escuchar el reproche de su padre, bajó la mirada. Don Fernando le recordó que había trabajado toda su vida para construir aquella *fortuna*.",
+            "Algún día, Alonso tendría que *heredar* los *negocios* familiares y el título de conde del Valle de Orizaba. Don Fernando explicó que al día siguiente partiría hacia Veracruz y que desde allí sus padres iban a *embarcar* rumbo a España. Tenía algunos *asuntos comerciales* que atender en Cádiz. Cuando regresaran, hablarían de las *responsabilidades* de Alonso. Su madre lo abrazó y le pidió que no le diera tantos *disgustos* a su padre."
+          ]
+        },
+
+        {
+          "id": "campanas",
+          "label": "Entre campanas y promesas",
+          "title": "Entre campanas y promesas",
+          "subtitle": "La casa del conde del Valle de Orizaba",
+          "paragraphs": [
+            "El 27 de abril de 1737, las campanas de la Ciudad de México comenzaron a *repicar*. Una *multitud* celebraba la *proclamación* de la Virgen de Guadalupe como *patrona* de la ciudad. Entre vendedores de flores, familias y *religiosos*, Alonso reconoció a Leonor.",
+            "La joven le preguntó si ya había encontrado las *medidas* que necesitaba. Caminaron juntos hablando de sus familias y de sus vidas. Sin sus amigos, Alonso parecía menos *presumido*, y Leonor descubrió que también sabía *escuchar*. Cuando las campanas volvieron a sonar, Alonso le ofreció el *brazo* y le preguntó si le permitiría *acompañarla*."
+          ]
+        },
+
+        {
+          "id": "conde",
+          "label": "Un conde sin azulejos y una joven con carácter",
+          "title": "Un conde sin azulejos y una joven con carácter",
+          "subtitle": "La casa del conde del Valle de Orizaba",
+          "paragraphs": [
+            "Alonso regresó al taller de don Mateo con un *ramo de flores* y una pequeña caja envuelta en *seda*. Dentro de la caja había un hermoso *collar de perlas* que Leonor no quiso aceptar. Cuando Alonso habló de su futura riqueza, Leonor expresó su deseo de que también recibiera un poco de *modestia*. Algo *avergonzado*, Alonso observó la rosa azul que pintaba la joven.",
+            "Leonor levantó una *ceja* cuando Alonso aseguró que parecía sencillo pintar una rosa. Sin embargo, su dibujo terminó pareciéndose a una *cebolla* con *espinas*. Según Leonor, a aquella extraña rosa le faltaban los *pétalos*. Los tres se *echaron a reír*."
+          ]
+        },
+
+        {
+          "id": "carta-rosa",
+          "label": "La carta de don Fernando y la rosa que seguía esperando",
+          "title": "La carta de don Fernando y la rosa que seguía esperando",
+          "subtitle": "La casa del conde del Valle de Orizaba",
+          "paragraphs": [
+            "El barco en el que viajaban los padres de Alonso había *naufragado* durante una tormenta en el Atlántico. No hubo *sobrevivientes*. En una carta, don Fernando le recordaba a su hijo que había olvidado revisar las cuentas de uno de sus *almacenes* y que tampoco había conseguido *cobrar una deuda*. Alonso comenzó a administrar el patrimonio familiar y trabajaba hasta *bien entrada la noche*.",
+            "Sin embargo, Alonso no había olvidado a Leonor. Cuando regresó a Puebla, comprendió que su viaje no había sido *en vano*. Tiempo después, se casaron y mandaron cubrir la *fachada* de su residencia con piezas de Talavera. Leonor reservó un lugar especial en el *escudo familiar* para aquella rosa azul que don Mateo insistía en llamar una *alcachofa*. Solo Alonso y Leonor comprendían el significado de aquella pequeña *imperfección*."
+          ]
+        },
+
+        {
+          "id": "mole",
+          "label": "Mole poblano, azulejos y una dama exquisitamente absurda",
+          "title": "Mole poblano, azulejos y una dama exquisitamente absurda",
+          "subtitle": "",
+          "paragraphs": [
+            "Durante su visita al taller de Uriarte Talavera, Antonela quedó maravillada por la *exquisitez* y la *delicadeza* de las piezas. Octavio explicó que aquella tradición tenía *raíces* españolas. Antonela comentó que era un *privilegio* compartir su vida con un hombre tan *instruido*, aunque prefería dejar las explicaciones sobre Castilla para después del almuerzo.",
+            "Cuando el guía mencionó que la rosa de Alonso parecía una cebolla con espinas, Antonela imaginó una cebollita enamorada y exclamó: «¡Me *conmueve* profundamente!». Sin embargo, su sonrisa desapareció *de golpe* al descubrir un azulejo *torcido*. Inmediatamente protestó: «¡Exijo que lo *enderecen* inmediatamente! ¡Una señora de mi condición no puede contemplar una cebolla *inclinada* sin sufrir consecuencias emocionales!»."
+          ]
+        }
+
+      ];
+
+      const selector = document.getElementById("practice-select");
+      const previous = document.getElementById("practice-prev");
+      const next = document.getElementById("practice-next");
+      const position = document.getElementById("practice-position");
+      const app = document.getElementById("literary-vocabulary-app");
+      const status = document.getElementById("menu-status");
+      const saved = new Map();
+
+      let current = null;
+      let loading = false;
+
+      function updateNavigation(index, busy = false) {
+        selector.disabled = busy;
+        selector.selectedIndex = index;
+        previous.disabled = busy || index <= 0;
+        next.disabled = busy || index < 0 || index >= practices.length - 1;
+
+        position.textContent = index < 0
+          ? `${practices.length} practices`
+          : `Practice ${index + 1} of ${practices.length}`;
+      }
+
+      function select(id, origin = null) {
+
+        if (loading || current === id) return;
+
+        const index = practices.findIndex(item => item.id === id);
+
+        if (index < 0) return;
+
+        const practice = practices[index];
+
+        if (current !== null) {
+          saved.set(current, Array.from(app.childNodes));
+        }
+
+        current = null;
+        app.replaceChildren();
+        app.hidden = true;
+        status.hidden = true;
+
+        function restoreFocus() {
+          if (origin) {
+            (origin.disabled ? selector : origin).focus({
+              preventScroll: true
+            });
+          }
+        }
+
+        function ready() {
+          current = id;
+          app.hidden = false;
+          updateNavigation(index);
+          restoreFocus();
+        }
+
+        if (saved.has(id)) {
+          app.replaceChildren(...saved.get(id));
+          saved.delete(id);
+          ready();
+          return;
+        }
+
+        loading = true;
+        updateNavigation(index, true);
+
+        status.textContent = "Loading practice…";
+        status.hidden = false;
+
+        window.literaryVocabularyConfig = practice;
+
+        const script = document.createElement("script");
+        script.src = "/shared/literary-vocabulary.js";
+
+        function finish(success) {
+
+          script.remove();
+          loading = false;
+          status.hidden = success;
+
+          if (success) {
+            ready();
+          } else {
+            app.replaceChildren();
+            updateNavigation(-1);
+            status.textContent = "Unable to load this practice. Please select it again.";
+            restoreFocus();
+          }
+        }
+
+        script.onload = () => finish(
+          app.querySelectorAll(".lv-blank").length === 10
+        );
+
+        script.onerror = () => finish(false);
+
+        document.body.append(script);
+      }
+
+      selector.addEventListener("change", () => {
+        select(selector.value, selector);
+      });
+
+      previous.addEventListener("click", () => {
+
+        const index = practices.findIndex(item => item.id === current);
+
+        if (index > 0) {
+          select(practices[index - 1].id, previous);
+        }
+      });
+
+      next.addEventListener("click", () => {
+
+        const index = practices.findIndex(item => item.id === current);
+
+        if (index >= 0 && index < practices.length - 1) {
+          select(practices[index + 1].id, next);
+        }
+      });
+
+      // Open the first practice immediately without moving the parent page.
+      select(practices[0].id);
+
+    })();
+  </script>
+
+</body>
+</html>
