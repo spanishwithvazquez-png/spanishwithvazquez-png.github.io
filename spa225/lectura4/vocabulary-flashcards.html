@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulary Flashcards — La casa del conde del Valle de Orizaba</title>
+<link rel="stylesheet" href="/shared/flashcards.css">
+
+<style>
+#flashcards-app.has-collection-emblem header {
+    position: relative;
+    padding-right: 140px;
+    min-height: 116px;
+    box-sizing: border-box;
+}
+
+.collection-emblem {
+    position: absolute;
+    width: 108px;
+    height: 108px;
+    object-fit: contain;
+    top: 50%;
+    right: 17px;
+    transform: translateY(-50%);
+}
+
+.deck-navigation {
+    background: #fffdf8;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+}
+
+.deck-label {
+    display: block;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+#deckSelect {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    min-height: 42px;
+    background: #fff;
+    font-weight: 600;
+}
+
+.deck-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.deck-buttons button {
+    font-size: 13px;
+    padding: 7px 10px;
+    min-width: 0;
+}
+
+.deck-position {
+    color: var(--muted-gold);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    #flashcards-app.has-collection-emblem header {
+        padding: 14px 107px 14px 14px;
+        min-height: 98px;
+    }
+
+    .collection-emblem {
+        width: 90px;
+        height: 90px;
+        right: 10px;
+    }
+
+    .deck-buttons button {
+        font-size: 12px;
+        padding: 7px 8px;
+    }
+
+    .deck-navigation {
+        padding: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="flashcards-app"></div>
+
+<noscript>This activity requires JavaScript.</noscript>
+
+<script>
+window.flashcardsCollectionConfig = {
+    "title": "Vocabulary Flashcards",
+
+    "decks": [
+
+        {
+            "id": "la-casa-del-conde-del-valle-de-orizaba",
+            "title": "La casa del conde del Valle de Orizaba",
+            "group": "Main Reading",
+
+            "vocabulary": [
+                {
+                    "es": "abrazar",
+                    "en": "to embrace; to hug"
+                },
+                {
+                    "es": "acostumbrado",
+                    "en": "usual; customary"
+                },
+                {
+                    "es": "el adelanto",
+                    "en": "advance payment; deposit"
+                },
+                {
+                    "es": "el afecto",
+                    "en": "affection"
+                },
+                {
+                    "es": "al lado de",
+                    "en": "beside; next to"
+                },
+                {
+                    "es": "algún día",
+                    "en": "someday"
+                },
+                {
+                    "es": "el almacén",
+                    "en": "warehouse"
+                },
+                {
+                    "es": "el amanecer",
+                    "en": "dawn"
+                },
+                {
+                    "es": "el artesano",
+                    "en": "craftsman"
+                },
+                {
+                    "es": "avergonzado",
+                    "en": "embarrassed"
+                },
+                {
+                    "es": "el azulejo",
+                    "en": "ceramic tile"
+                },
+                {
+                    "es": "bajar la mirada",
+                    "en": "to lower one's gaze"
+                },
+                {
+                    "es": "el barro",
+                    "en": "clay"
+                },
+                {
+                    "es": "la carcajada",
+                    "en": "burst of laughter"
+                },
+                {
+                    "es": "el carruaje",
+                    "en": "carriage"
+                },
+                {
+                    "es": "cobrar una deuda",
+                    "en": "to collect a debt"
+                },
+                {
+                    "es": "la cocción",
+                    "en": "firing (of ceramics)"
+                },
+                {
+                    "es": "el collar de perlas",
+                    "en": "pearl necklace"
+                },
+                {
+                    "es": "el comerciante",
+                    "en": "merchant"
+                },
+                {
+                    "es": "la condesa",
+                    "en": "countess"
+                },
+                {
+                    "es": "confiar",
+                    "en": "to entrust"
+                },
+                {
+                    "es": "cumplir con",
+                    "en": "to fulfill; to carry out"
+                },
+                {
+                    "es": "despacho",
+                    "en": "office; study"
+                },
+                {
+                    "es": "desperdiciar",
+                    "en": "to waste; to squander"
+                },
+                {
+                    "es": "el disgusto",
+                    "en": "distress; upset"
+                },
+                {
+                    "es": "disimular",
+                    "en": "to conceal; to hide"
+                },
+                {
+                    "es": "echarse a reír",
+                    "en": "to burst out laughing"
+                },
+                {
+                    "es": "embarcar rumbo a",
+                    "en": "to set sail for"
+                },
+                {
+                    "es": "en vano",
+                    "en": "in vain"
+                },
+                {
+                    "es": "el encargo",
+                    "en": "assignment; order"
+                },
+                {
+                    "es": "encantador",
+                    "en": "charming"
+                },
+                {
+                    "es": "el escudo familiar",
+                    "en": "family crest"
+                },
+                {
+                    "es": "el esmalte",
+                    "en": "glaze"
+                },
+                {
+                    "es": "la espina",
+                    "en": "thorn"
+                },
+                {
+                    "es": "el estante",
+                    "en": "shelf"
+                },
+                {
+                    "es": "la fachada",
+                    "en": "façade"
+                },
+                {
+                    "es": "finalmente",
+                    "en": "finally"
+                },
+                {
+                    "es": "la fortuna",
+                    "en": "fortune; wealth"
+                },
+                {
+                    "es": "la fuente",
+                    "en": "fountain"
+                },
+                {
+                    "es": "heredar",
+                    "en": "to inherit"
+                },
+                {
+                    "es": "el horno",
+                    "en": "kiln; oven"
+                },
+                {
+                    "es": "húmedo",
+                    "en": "damp; moist"
+                },
+                {
+                    "es": "el imprevisto",
+                    "en": "unforeseen event"
+                },
+                {
+                    "es": "la leña",
+                    "en": "firewood"
+                },
+                {
+                    "es": "la modestia",
+                    "en": "modesty"
+                },
+                {
+                    "es": "el molde",
+                    "en": "mold"
+                },
+                {
+                    "es": "la multitud",
+                    "en": "crowd"
+                },
+                {
+                    "es": "naufragar",
+                    "en": "to be shipwrecked"
+                },
+                {
+                    "es": "ojalá",
+                    "en": "hopefully; I wish"
+                },
+                {
+                    "es": "orgulloso de",
+                    "en": "proud of"
+                },
+                {
+                    "es": "el pincel",
+                    "en": "paintbrush"
+                },
+                {
+                    "es": "presumido",
+                    "en": "conceited; vain"
+                },
+                {
+                    "es": "el ramo de flores",
+                    "en": "bouquet of flowers"
+                },
+                {
+                    "es": "repicar",
+                    "en": "to ring; to peal (bells)"
+                },
+                {
+                    "es": "ser capaz de",
+                    "en": "to be capable of; to be able to"
+                },
+                {
+                    "es": "el sobreviviente",
+                    "en": "survivor"
+                },
+                {
+                    "es": "terminado",
+                    "en": "finished; completed"
+                },
+                {
+                    "es": "tomar de la mano",
+                    "en": "to take by the hand"
+                }
+            ]
+        },
+
+        {
+            "id": "entre-chilaquiles-y-azulejos",
+            "title": "Entre chilaquiles y azulejos",
+            "group": "Complementary Reading",
+
+            "vocabulary": [
+                {
+                    "es": "acariciar",
+                    "en": "to caress; to stroke"
+                },
+                {
+                    "es": "acomodar",
+                    "en": "to adjust"
+                },
+                {
+                    "es": "el acuerdo amistoso",
+                    "en": "amicable agreement"
+                },
+                {
+                    "es": "amoroso",
+                    "en": "affectionate; loving"
+                },
+                {
+                    "es": "casarse",
+                    "en": "to get married"
+                },
+                {
+                    "es": "los chilaquiles",
+                    "en": "traditional Mexican tortilla dish"
+                },
+                {
+                    "es": "la complicación sentimental",
+                    "en": "romantic complication"
+                },
+                {
+                    "es": "contemplar",
+                    "en": "to gaze at; to admire"
+                },
+                {
+                    "es": "de buen humor",
+                    "en": "in a good mood"
+                },
+                {
+                    "es": "desconcertado",
+                    "en": "bewildered; puzzled"
+                },
+                {
+                    "es": "divorciarse",
+                    "en": "to get divorced"
+                },
+                {
+                    "es": "el frijol",
+                    "en": "bean"
+                },
+                {
+                    "es": "la leyenda",
+                    "en": "legend"
+                },
+                {
+                    "es": "el mesero",
+                    "en": "waiter"
+                },
+                {
+                    "es": "ocurrírsele a alguien",
+                    "en": "to occur to someone"
+                },
+                {
+                    "es": "por cierto",
+                    "en": "by the way"
+                },
+                {
+                    "es": "quedarse con",
+                    "en": "to keep; to get"
+                },
+                {
+                    "es": "remontarse a",
+                    "en": "to go back to; to date back to"
+                },
+                {
+                    "es": "la salsa",
+                    "en": "sauce"
+                },
+                {
+                    "es": "el taller",
+                    "en": "workshop"
+                }
+            ]
+        },
+
+        {
+            "id": "la-rosa-que-seguia-esperando",
+            "title": "La rosa que seguía esperando",
+            "group": "Complementary Reading",
+
+            "vocabulary": [
+                {
+                    "es": "administrar",
+                    "en": "to manage"
+                },
+                {
+                    "es": "advertir",
+                    "en": "to warn"
+                },
+                {
+                    "es": "alcanzar a ver",
+                    "en": "to manage to see; to catch sight of"
+                },
+                {
+                    "es": "la alcachofa",
+                    "en": "artichoke"
+                },
+                {
+                    "es": "bien entrada la noche",
+                    "en": "well into the night"
+                },
+                {
+                    "es": "la broma",
+                    "en": "joke"
+                },
+                {
+                    "es": "con frecuencia",
+                    "en": "frequently; often"
+                },
+                {
+                    "es": "cubrir",
+                    "en": "to cover"
+                },
+                {
+                    "es": "enfrentar",
+                    "en": "to face"
+                },
+                {
+                    "es": "el escritorio",
+                    "en": "desk"
+                },
+                {
+                    "es": "habitual",
+                    "en": "usual; customary"
+                },
+                {
+                    "es": "la imperfección",
+                    "en": "imperfection"
+                },
+                {
+                    "es": "el incienso",
+                    "en": "incense"
+                },
+                {
+                    "es": "leve",
+                    "en": "slight; faint"
+                },
+                {
+                    "es": "manchado",
+                    "en": "stained"
+                },
+                {
+                    "es": "el pedido",
+                    "en": "order"
+                },
+                {
+                    "es": "el portal",
+                    "en": "covered walkway; arcade"
+                },
+                {
+                    "es": "prestar atención",
+                    "en": "to pay attention"
+                },
+                {
+                    "es": "el retraso",
+                    "en": "delay"
+                },
+                {
+                    "es": "¡Válgame Dios!",
+                    "en": "Good heavens!"
+                }
+            ]
+        },
+
+        {
+            "id": "mole-poblano-azulejos-y-una-dama-exquisitamente-absurda",
+            "title": "Mole poblano, azulejos y una dama exquisitamente absurda",
+            "group": "Complementary Reading",
+
+            "vocabulary": [
+                {
+                    "es": "aclarar",
+                    "en": "to clarify"
+                },
+                {
+                    "es": "el agua natural",
+                    "en": "plain water"
+                },
+                {
+                    "es": "apurarse",
+                    "en": "to hurry up"
+                },
+                {
+                    "es": "arruinar",
+                    "en": "to ruin"
+                },
+                {
+                    "es": "¡Buen provecho!",
+                    "en": "Enjoy your meal!"
+                },
+                {
+                    "es": "burlarse de",
+                    "en": "to make fun of"
+                },
+                {
+                    "es": "conmover",
+                    "en": "to move emotionally"
+                },
+                {
+                    "es": "convocar",
+                    "en": "to convene; to call together"
+                },
+                {
+                    "es": "de golpe",
+                    "en": "suddenly; all at once"
+                },
+                {
+                    "es": "de ninguna manera",
+                    "en": "by no means; absolutely not"
+                },
+                {
+                    "es": "la delicadeza",
+                    "en": "delicacy; refinement"
+                },
+                {
+                    "es": "la discordia",
+                    "en": "discord; disagreement"
+                },
+                {
+                    "es": "la discreción",
+                    "en": "discretion"
+                },
+                {
+                    "es": "enderezar",
+                    "en": "to straighten"
+                },
+                {
+                    "es": "enterarse de",
+                    "en": "to find out about"
+                },
+                {
+                    "es": "equilibrar",
+                    "en": "to balance"
+                },
+                {
+                    "es": "la especia",
+                    "en": "spice"
+                },
+                {
+                    "es": "estar a punto de",
+                    "en": "to be about to"
+                },
+                {
+                    "es": "exquisito",
+                    "en": "exquisite; delicious"
+                },
+                {
+                    "es": "favorecer",
+                    "en": "to enhance; to benefit"
+                },
+                {
+                    "es": "inclinar",
+                    "en": "to tilt"
+                },
+                {
+                    "es": "morirse de hambre",
+                    "en": "to be starving"
+                },
+                {
+                    "es": "negarse a",
+                    "en": "to refuse to"
+                },
+                {
+                    "es": "la ocurrencia",
+                    "en": "witty remark; amusing idea"
+                },
+                {
+                    "es": "oponerse a",
+                    "en": "to oppose"
+                },
+                {
+                    "es": "el platillo",
+                    "en": "dish (prepared food)"
+                },
+                {
+                    "es": "presenciar",
+                    "en": "to witness"
+                },
+                {
+                    "es": "recorrer",
+                    "en": "to travel through; to explore"
+                },
+                {
+                    "es": "el regidor",
+                    "en": "city council member"
+                },
+                {
+                    "es": "torcido",
+                    "en": "crooked; bent"
+                }
+            ]
+        }
+    ]
+};
+</script>
+
+<script src="/shared/flashcards-collection.js"></script>
+
+</body>
+</html>
