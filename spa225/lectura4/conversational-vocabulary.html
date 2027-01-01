@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversational Vocabulary — La casa del conde del Valle de Orizaba</title>
+  <link rel="stylesheet" href="/shared/flashcards.css">
+
+  <style>
+    #flashcards-app.has-collection-emblem header {
+      position: relative;
+      padding-right: 140px;
+      min-height: 116px;
+      box-sizing: border-box;
+    }
+
+    .collection-emblem {
+      position: absolute;
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      top: 50%;
+      right: 17px;
+      transform: translateY(-50%);
+    }
+
+    .deck-navigation {
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+    }
+
+    .deck-label {
+      display: block;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    #deckSelect {
+      display: block;
+      min-width: 0;
+      width: 100%;
+      min-height: 42px;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .deck-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .deck-buttons button {
+      font-size: 13px;
+      padding: 7px 10px;
+      min-width: 0;
+    }
+
+    .deck-position {
+      color: var(--muted-gold);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .flashcard {
+      min-height: 215px;
+    }
+
+    .word {
+      font-size: clamp(20px, 3.6vw, 29px);
+      line-height: 1.35;
+    }
+
+    .language {
+      letter-spacing: 1.4px;
+    }
+
+    @media (max-width: 600px) {
+
+      #flashcards-app.has-collection-emblem header {
+        padding: 14px 107px 14px 14px;
+        min-height: 98px;
+      }
+
+      .collection-emblem {
+        width: 90px;
+        height: 90px;
+        right: 10px;
+      }
+
+      .deck-buttons button {
+        font-size: 12px;
+        padding: 7px 8px;
+      }
+
+      .deck-navigation {
+        padding: 9px;
+      }
+
+      .flashcard {
+        min-height: 190px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="flashcards-app"></div>
+
+  <noscript>This activity requires JavaScript.</noscript>
+
+  <script>
+    window.conversationalCollectionConfig = {
+      "title": "Conversational Vocabulary",
+      "decks": [
+
+        {
+          "id": "wishes-expectations-and-disappointments",
+          "title": "Wishes, Expectations, and Disappointments",
+          "group": "",
+          "vocabulary": [
+
+            {
+              "es": "¿Qué quería don Fernando que hiciera su hijo en Puebla?",
+              "en": "Quería que comprara unos azulejos.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué esperaba don Fernando de Alonso?",
+              "en": "Esperaba que su hijo fuera más responsable.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué necesitaba Leonor que le dijera Alonso?",
+              "en": "Necesitaba que le dijera las medidas de los azulejos.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué deseaba Alonso que aceptara Leonor?",
+              "en": "Deseaba que aceptara el collar de perlas.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué quería la madre de Alonso que hiciera su hijo?",
+              "en": "Quería que no le diera tantos disgustos a su padre.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué querían tus padres que estudiaras?",
+              "en": "Querían que estudiara medicina.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué esperaban tus profesores que hicieras en clase?",
+              "en": "Esperaban que participara en las conversaciones.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué te recomendaban tus padres que hicieras cuando eras joven?",
+              "en": "Me recomendaban que ahorrara dinero.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué querías que tus hijos aprendieran?",
+              "en": "Quería que aprendieran a ser independientes.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué te gustaría que tus amigos comprendieran mejor de ti?",
+              "en": "Me gustaría que comprendieran mis decisiones.",
+              "kind": "personal"
+            }
+
+          ]
+        },
+
+        {
+          "id": "regrets-and-unfulfilled-expectations",
+          "title": "Regrets and Unfulfilled Expectations",
+          "group": "",
+          "vocabulary": [
+
+            {
+              "es": "¿Qué habría preferido don Fernando que hubiera hecho Alonso en Puebla?",
+              "en": "Habría preferido que hubiera cumplido con su encargo.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué lamentaba Alonso haber perdido?",
+              "en": "Lamentaba haber perdido las instrucciones de su padre.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué habría deseado Alonso que hubiera hecho Leonor con el collar?",
+              "en": "Habría deseado que lo hubiera aceptado.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué habría preferido Alonso que no hubiera sucedido durante el viaje de sus padres?",
+              "en": "Habría preferido que el barco no hubiera naufragado.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué lamentaría Alonso después de la muerte de su padre?",
+              "en": "Lamentaría que su padre no hubiera visto su transformación.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué te habría gustado que tus padres te hubieran enseñado?",
+              "en": "Me habría gustado que me hubieran enseñado a administrar el dinero.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué idioma te habría gustado que te hubieran enseñado de niño?",
+              "en": "Me habría gustado que me hubieran enseñado francés.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué te habría gustado que tus profesores hubieran hecho de otra manera?",
+              "en": "Me habría gustado que hubieran organizado más actividades culturales.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué habrías preferido que tus amigos no hubieran hecho?",
+              "en": "Habría preferido que no hubieran cancelado nuestro viaje.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué te habría gustado que hubiera sido diferente durante tu juventud?",
+              "en": "Me habría gustado que hubiera habido más oportunidades para viajar.",
+              "kind": "personal"
+            }
+
+          ]
+        },
+
+        {
+          "id": "advice-and-hypothetical-situations",
+          "title": "Advice and Hypothetical Situations",
+          "group": "",
+          "vocabulary": [
+
+            {
+              "es": "¿Qué consejo le darías a Alonso?",
+              "en": "Le aconsejaría que fuera más responsable.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué le recomendarías a don Fernando?",
+              "en": "Le recomendaría que tuviera más paciencia con su hijo.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Aceptarías un collar de perlas de una persona que apenas conoces?",
+              "en": "No, no aceptaría un regalo tan costoso.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Cómo decorarías la fachada de la casa de Alonso y Leonor?",
+              "en": "La decoraría con azulejos azules y blancos.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué platillo le recomendarías a Antonela durante su visita a Puebla?",
+              "en": "Le recomendaría que probara el mole poblano.",
+              "kind": "story"
+            },
+            {
+              "es": "¿En qué país te gustaría vivir durante un año?",
+              "en": "Me gustaría vivir en España.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué negocio establecerías con un millón de dólares?",
+              "en": "Establecería una pequeña editorial.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué profesión elegirías hoy?",
+              "en": "Elegiría la arquitectura.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Cómo sería la casa de tus sueños?",
+              "en": "Sería una casa colonial con un patio interior.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué consejo les darías a los jóvenes de hoy?",
+              "en": "Les aconsejaría que viajaran y conocieran otras culturas.",
+              "kind": "personal"
+            }
+
+          ]
+        },
+
+        {
+          "id": "imagining-a-different-past",
+          "title": "Imagining a Different Past",
+          "group": "",
+          "vocabulary": [
+
+            {
+              "es": "¿Qué habrías hecho en el lugar de Alonso al perder las instrucciones de su padre?",
+              "en": "Habría regresado a casa para pedirle otras instrucciones.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Cómo habrías reaccionado en el lugar de don Fernando?",
+              "en": "Habría hablado seriamente con mi hijo.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Habrías aceptado el collar de perlas en el lugar de Leonor?",
+              "en": "No, tampoco lo habría aceptado.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué habrías hecho en el lugar de Alonso después de la muerte de sus padres?",
+              "en": "Habría buscado ayuda para administrar los negocios familiares.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué otro platillo habrías pedido en el lugar de Antonela?",
+              "en": "Habría pedido unos chiles en nogada.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué otra carrera universitaria habrías estudiado?",
+              "en": "Habría estudiado historia del arte.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué país te habría gustado visitar durante tu juventud?",
+              "en": "Me habría gustado visitar Argentina.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué instrumento musical habrías aprendido a tocar?",
+              "en": "Habría aprendido a tocar el piano.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué habrías hecho de otra manera durante tus años de estudiante?",
+              "en": "Habría dedicado más tiempo a aprender otros idiomas.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué personaje histórico te habría gustado conocer personalmente?",
+              "en": "Me habría gustado conocer a Sor Juana Inés de la Cruz.",
+              "kind": "personal"
+            }
+
+          ]
+        },
+
+        {
+          "id": "what-if",
+          "title": "What If…?",
+          "group": "",
+          "vocabulary": [
+
+            {
+              "es": "¿Qué harías si fueras dueño de un taller de Talavera?",
+              "en": "Si fuera dueño de un taller de Talavera, diseñaría mis propios azulejos.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué harías si estuvieras en el lugar de Leonor?",
+              "en": "Si estuviera en su lugar, le pediría a Alonso que demostrara su responsabilidad.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué habría sucedido si Alonso hubiera cumplido con su encargo?",
+              "en": "Si hubiera cumplido con su encargo, su padre habría estado orgulloso de él.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué habría sucedido si Alonso no hubiera conocido a Leonor?",
+              "en": "Si no la hubiera conocido, quizás habría continuado llevando una vida irresponsable.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué habría sucedido si los padres de Alonso hubieran regresado de España?",
+              "en": "Si hubieran regresado, habrían podido conocer a Leonor.",
+              "kind": "story"
+            },
+            {
+              "es": "¿Qué harías si pudieras vivir en cualquier parte del mundo?",
+              "en": "Si pudiera elegir, viviría cerca del mar.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué comprarías si te tocara la lotería?",
+              "en": "Si me tocara la lotería, compraría una casa en España.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿A qué época viajarías si pudieras viajar en el tiempo?",
+              "en": "Si pudiera viajar en el tiempo, visitaría el México virreinal.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Qué habrías hecho si hubieras tenido más tiempo libre durante tu juventud?",
+              "en": "Si hubiera tenido más tiempo libre, habría viajado más.",
+              "kind": "personal"
+            },
+            {
+              "es": "¿Cómo habría cambiado tu vida si hubieras elegido otra profesión?",
+              "en": "Si hubiera elegido otra profesión, habría conocido a otras personas.",
+              "kind": "personal"
+            }
+
+          ]
+        }
+
+      ]
+    };
+  </script>
+
+  <script src="/shared/conversational-collection.js"></script>
+
+</body>
+</html>
