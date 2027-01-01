@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literary Listening — Mole poblano, azulejos y una dama exquisitamente absurda</title>
+  <link rel="stylesheet" href="/shared/literary-vocabulary.css">
+  <style>
+    #listening-app { max-width: 850px; margin: 0 auto; border: 1px solid var(--gold); border-radius: 5px; overflow: hidden; background: var(--paper); }
+    .listening-header { background: var(--navy); border-left: 6px solid var(--gold); padding: 15px 22px; min-height: 0; box-sizing: border-box; color: #fff0bd; position: relative; }
+    .listening-header h1 { margin: 0; font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.25 Georgia, serif; }
+    .listening-header p { margin: 5px 0 0; font: italic 1rem/1.4 Georgia, serif; color: #f4d59d; }
+    .menu-mask { position: absolute; top: 50%; right: 17px; transform: translateY(-50%); width: 108px; height: 108px; object-fit: contain; }
+    .scene-nav { padding: 13px 18px; border-bottom: 1px solid var(--line); }
+    .scene-nav label { display: block; margin-bottom: 6px; color: var(--navy); font: 600 .9rem/1.4 Arial, sans-serif; }
+    #scene-select { display: block; width: 100%; min-height: 42px; border: 1px solid #b8a585; border-radius: 4px; background: #fffdf7; color: var(--navy); padding: 8px 11px; font: 600 .95rem/1.35 Arial, sans-serif; }
+    .scene-buttons { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .scene-buttons button { min-height: 38px; border: 1px solid #b8a585; background: #fffdf7; color: var(--navy); border-radius: 4px; padding: 7px 14px; font: 600 .9rem/1.35 Arial, sans-serif; cursor: pointer; }
+    .scene-buttons button:disabled { opacity: .5; cursor: default; }
+    #scene-position { color: var(--muted); font-size: .85rem; text-align: center; }
+    #scene-status { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    .audio-area { padding: 15px 18px 0; }
+    .audio-instructions { font-size: .95rem; text-align: center; line-height: 1.5; margin: 0 0 10px; }
+    .audio-frame { max-width: 600px; margin: 0 auto; border: 3px solid #192d43; border-radius: 6px; overflow: hidden; background: #192d43; }
+    .audio-frame iframe { display: block; width: 100%; max-width: none; height: 318px; border: 0; margin: 0; overflow: hidden; }
+    #literary-vocabulary-app { max-width: none; margin: 0; border: 0; border-radius: 0; overflow: visible; background: var(--paper); }
+    #literary-vocabulary-app .lv-header { display: none; }
+    #literary-vocabulary-app .lv-main { padding: 15px 18px 18px; }
+    #literary-vocabulary-app .lv-passage { font-size: 1rem; line-height: 1.85; }
+    #literary-vocabulary-app .lv-passage p { margin: 0 0 8px; }
+    #literary-vocabulary-app .lv-passage p:last-child { margin-bottom: 0; }
+    #literary-vocabulary-app .lv-bank { margin-bottom: 12px; }
+    #literary-vocabulary-app .lv-blank { min-width: 5.8em; }
+    #literary-vocabulary-app .speaker { color: var(--navy); font-family: Arial, Helvetica, sans-serif; font-size: .9em; }
+    @media (max-width: 550px) {
+      .listening-header { padding: 12px 14px; min-height: 0; }
+      .menu-mask { width: 90px; height: 90px; right: 10px; }
+      .scene-nav, .audio-area { padding-left: 12px; padding-right: 12px; }
+      .scene-buttons button { padding: 7px 10px; }
+      #literary-vocabulary-app .lv-main { padding: 12px; }
+      #literary-vocabulary-app .lv-blank { max-width: 100%; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="listening-app">
+    <header class="listening-header">
+      <h1>Literary Listening</h1>
+      <p lang="es">Mole poblano, azulejos y una dama exquisitamente absurda</p>
+
+    </header>
+    <nav class="scene-nav" aria-label="Listening practices">
+      <label for="scene-select">Select a scene</label>
+      <select id="scene-select"><option value="0">El taller de los azulejos</option><option value="1">La Casa de los Muñecos</option><option value="2">La cocina de los secretos</option><option value="3">Una mesa para dos… y una emperatriz</option><option value="4">El mole de la discordia</option></select>
+      <div class="scene-buttons">
+        <button type="button" id="scene-prev">Previous</button>
+        <span id="scene-position" aria-live="polite"></span>
+        <button type="button" id="scene-next">Next</button>
+      </div>
+      <p id="scene-status" role="status" hidden></p>
+    </nav>
+    <section class="audio-area" aria-label="Listen to the scene">
+      <p class="audio-instructions">Play the scene. Complete the selected excerpts in the order you hear them. […] indicates omitted lines.</p>
+      <div class="audio-frame" id="audio-frame"></div>
+    </section>
+    <div id="literary-vocabulary-app"></div>
+  </div>
+  <noscript>This activity requires JavaScript.</noscript>
+  <script>
+    (() => {
+      "use strict";
+      const scenes = [
+  {
+    "id": "puebla-1",
+    "label": "El taller de los azulejos",
+    "title": "El taller de los azulejos",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293102756192699198/embed",
+    "paragraphs": [
+      "Guía: —¡Bienvenidos a Uriarte Talavera! Aquí nuestros *artesanos* conservan una tradición de siglos. Cada pieza se decora a mano y pasa por diferentes procesos de *cocción*.",
+      "Antonela: —¡Qué exquisitez! ¡Mirá, Octavio, esos azulejos! ¡Qué *delicadeza*! Me los llevaría todos a mi casa de Buenos Aires. ¡Hasta el piso me llevaría!",
+      "Octavio: —Querida, como sabes, esta tradición tiene *raíces españolas*. Durante uno de mis viajes por Castilla…",
+      "Antonela: —¡Ay, mi cielo! ¡Qué privilegio compartir la vida con un hombre tan *instruido*! Aunque, tesoro, ¿no podríamos dejar Castilla para después del almuerzo?",
+      "[…]",
+      "Octavio: —Desde luego. Pintaré una representación abstracta de la *armonía universal*.",
+      "[…]",
+      "Guía: —¡Qué romántico! Aunque aquella rosa parecía una *cebolla con espinas*.",
+      "[…]",
+      "Antonela: —¡ENTONCES INCLINEN EL EDIFICIO! ¡Y HÁGANLO CON *DISCRECIÓN*, POR FAVOR! ¡NO QUISIERA MOLESTAR A LOS VECINOS!",
+      "[…]"
+    ]
+  },
+  {
+    "id": "puebla-2",
+    "label": "La Casa de los Muñecos",
+    "title": "La Casa de los Muñecos",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293102756919713078/embed",
+    "paragraphs": [
+      "Guía: —Esta es la famosa Casa de los Muñecos, construida en el siglo XVIII. Su *fachada* está decorada con azulejos de Talavera y figuras humanas.",
+      "[…]",
+      "Guía: —Según una leyenda, representan a unos *regidores* que se opusieron a la construcción de la casa. El dueño habría colocado las figuras para *burlarse* de ellos.",
+      "Octavio: —Una manifestación fascinante de *crítica política*. En España tenemos ejemplos semejantes de simbolismo arquitectónico.",
+      "Antonela: —¡Qué hombre extraordinario sos, mi cielo! ¡Una *enciclopedia* con pantalones! ¡Qué suerte la mía!",
+      "[…]",
+      "Octavio: —Preferiría situarme un poco más a la izquierda para conservar la *simetría* de la composición.",
+      "[…]",
+      "Antonela: —¡PRECISAMENTE! ¡DESPUÉS DE DOSCIENTOS AÑOS, YA ES HORA DE QUE SE TOMEN UNAS *VACACIONES*! ¡Y NO ME PARECE ELEGANTE QUE ESOS DOCE CABALLEROS APAREZCAN EN TODAS NUESTRAS FOTOGRAFÍAS! ¡QUÉ FALTA DE DISCRECIÓN!",
+      "[…]",
+      "Antonela: —¡ENTONCES PÍDANLES QUE *CIERREN LOS OJOS*! ¡UN POQUITO DE EDUCACIÓN, POR FAVOR!",
+      "[…]"
+    ]
+  },
+  {
+    "id": "puebla-3",
+    "label": "La cocina de los secretos",
+    "title": "La cocina de los secretos",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293102757248602238/embed",
+    "paragraphs": [
+      "Guía: —Bienvenidos a la antigua cocina del Convento de Santa Rosa. Según una famosa *leyenda*, aquí nació el mole poblano, preparado por Sor Andrea de la Asunción.",
+      "[…]",
+      "Octavio: —Conviene aclarar, querida, que se trata de una leyenda. El mole tiene *raíces indígenas* y recibió influencias de la cocina europea durante la época colonial.",
+      "Antonela: —¡Qué hombre tan sabio sos, mi cielo! ¡Me dan ganas de *enmarcarte* y colgarte junto a los azulejos!",
+      "Guía: —La palabra mole viene del náhuatl molli, que significa salsa. Algunas recetas llevan diferentes chiles, *especias*, *semillas* y chocolate.",
+      "[…]",
+      "Antonela: —¡ENTONCES EXIJO QUE TRAIGAN A LA MONJA INMEDIATAMENTE! ¡Y SI ESTÁ OCUPADA, QUE VENGA SU *SUPERIORA*! ¡NO ES ADMISIBLE QUE UNA COCINA SE NIEGUE A COCINAR!",
+      "[…]",
+      "Antonela: —¡PUES QUE SE APURE, OCTAVIO! ¡NO TENEMOS TODA LA *ETERNIDAD*!",
+      "[…]",
+      "Antonela: —¡Ay, Octavio! ¡Qué imaginación tan extraordinaria tenés! ¡Hasta las paredes de este convento deben estar maravilladas con tus *ocurrencias*!"
+    ]
+  },
+  {
+    "id": "puebla-4",
+    "label": "Una mesa para dos… y una emperatriz",
+    "title": "Una mesa para dos… y una emperatriz",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293102757683271228/embed",
+    "paragraphs": [
+      "[…]",
+      "Antonela: —¡Ay, pero qué chico tan encantador! ¡Por supuesto, corazón! Una mesita tranquila, si no es mucha *molestia*.",
+      "Octavio: —Preferiblemente cerca de una ventana. La *iluminación natural* favorece la *experiencia gastronómica*.",
+      "[…]",
+      "Mesero: —Aquí tienen el menú. Nuestra *especialidad* es el mole poblano, acompañado de arroz.",
+      "[…]",
+      "Antonela: —¡No *arruines* mis recuerdos, Octavio! ¡Son muy importantes para mí!",
+      "[…]",
+      "Antonela: —¡UN MOMENTO! ¿POR QUÉ ESTE MENÚ DICE QUE EL MOLE CONTIENE CHOCOLATE? ¡YO NO HE VENIDO A PUEBLA PARA QUE ME SIRVAN UN *POSTRE CON POLLO*!",
+      "Mesero: —Señora, el chocolate se utiliza en algunas recetas para *equilibrar* los sabores. El mole no es un postre.",
+      "[…]",
+      "Antonela: —¡PUES SEPÁRENLOS *AMISTOSAMENTE*! ¡UNA SEÑORA NO DEBE PRESENCIAR DISCUSIONES ENTRE ALIMENTOS!",
+      "[…]"
+    ]
+  },
+  {
+    "id": "puebla-5",
+    "label": "El mole de la discordia",
+    "title": "El mole de la discordia",
+    "subtitle": "",
+    "audio": "https://phoenixcollege.h5p.com/content/1293102758075911758/embed",
+    "paragraphs": [
+      "Mesero: —Aquí tienen, señores. Mole poblano con pollo, arroz y tortillas *recién hechas*. ¡Buen *provecho*!",
+      "[…]",
+      "Octavio: —Desde luego. Existen el mole verde, el amarillo y otras *variedades*. Y, curiosamente, en la Ciudad de México también preparan quesadillas sin queso.",
+      "[…]",
+      "Mesero: —Señora, son *costumbres gastronómicas* de diferentes regiones.",
+      "Antonela: —¡PUES EXIJO QUE *CONVOQUEN* INMEDIATAMENTE A UNA REUNIÓN DE TODOS LOS QUESOS DEL PAÍS! ¡Y QUE ASISTA EL CHOCOLATE *EN CALIDAD DE TESTIGO*!",
+      "[…]",
+      "Antonela: —¡ENTONCES QUE MANDEN A SUS REPRESENTANTES! ¡PARA ESO EXISTE LA *DIPLOMACIA*, OCTAVIO!",
+      "[…]",
+      "Octavio: —No, hombre. Hoy está de un *humor extraordinario*."
+    ]
+  }
+];
+      const selector = document.getElementById("scene-select");
+      const previous = document.getElementById("scene-prev");
+      const next = document.getElementById("scene-next");
+      const position = document.getElementById("scene-position");
+      const status = document.getElementById("scene-status");
+      const audio = document.getElementById("audio-frame");
+      const app = document.getElementById("literary-vocabulary-app");
+      const saved = new Map();
+      let current = -1;
+      let busy = false;
+      function navigation(index) {
+        selector.disabled = busy;
+        selector.selectedIndex = index;
+        previous.disabled = busy || index <= 0;
+        next.disabled = busy || index < 0 || index >= scenes.length - 1;
+        position.textContent = index < 0 ? scenes.length + " scenes" : "Scene " + (index+1) + " of " + scenes.length;
+      }
+      function setAudio(scene) {
+        // Replace the frame to stop playback when leaving a scene. No autoplay.
+        const frame = document.createElement("iframe");
+        frame.src = scene.audio;
+        frame.title = scene.label + " — Listen to the scene";
+        frame.setAttribute("allow", "autoplay");
+        frame.setAttribute("scrolling", "no");
+        frame.setAttribute("width", "600");
+        frame.setAttribute("height", "318");
+        // Use CSS aspect ratio for the same proportions in narrow viewports.
+        frame.style.height = "318px";
+        audio.replaceChildren(frame);
+      }
+      function decorate() {
+        const instructions = app.querySelector(".lv-instructions");
+        if (instructions) instructions.textContent = "Drag each word into the correct blank, or select a word and then a blank. Select a filled blank to return its word to the bank.";
+        const passage = app.querySelector(".lv-passage");
+        if (passage) {
+          passage.setAttribute("aria-label", "Dialogue excerpts and blanks");
+          passage.querySelectorAll("p").forEach(p => {
+            const first = p.firstChild;
+            if (!first || first.nodeType !== 3) return;
+            const match = first.textContent.match(/^([^:]+:)\s*/);
+            if (!match) return;
+            const strong = document.createElement("strong");
+            strong.className = "speaker";
+            strong.textContent = match[1] + " ";
+            first.textContent = first.textContent.slice(match[0].length);
+            p.insertBefore(strong, first);
+          });
+        }
+      }
+      function selectScene(index, origin = null) {
+        if (busy || index < 0 || index >= scenes.length || current === index) return;
+        if (current >= 0) saved.set(current, Array.from(app.childNodes));
+        current = -1;
+        app.replaceChildren();
+        audio.replaceChildren();
+        status.hidden = true;
+        function ready() {
+          current = index;
+          busy = false;
+          status.hidden = true;
+          setAudio(scenes[index]);
+          navigation(index);
+          if (origin) (origin.disabled ? selector : origin).focus({preventScroll: true});
+        }
+        if (saved.has(index)) {
+          app.replaceChildren(...saved.get(index));
+          saved.delete(index);
+          ready();
+          return;
+        }
+        busy = true;
+        navigation(index);
+        status.textContent = "Loading practice…";
+        status.hidden = false;
+        window.literaryVocabularyConfig = scenes[index];
+        const script = document.createElement("script");
+        script.src = "/shared/literary-vocabulary.js";
+        const expected = scenes[index].paragraphs.reduce((sum, row) => sum + (row.match(/\*/g) || []).length / 2, 0);
+        function finish(success) {
+          script.remove();
+          busy = false;
+          if (success) {
+            decorate();
+            ready();
+          } else {
+            app.replaceChildren();
+            navigation(-1);
+            status.textContent = "Unable to load the practice. Select a scene to try again.";
+            status.hidden = false;
+          }
+        }
+        script.onload = () => finish(app.querySelectorAll(".lv-blank").length === expected);
+        script.onerror = () => finish(false);
+        document.body.append(script);
+      }
+      selector.addEventListener("change", () => selectScene(selector.selectedIndex, selector));
+      previous.addEventListener("click", () => selectScene(current-1, previous));
+      next.addEventListener("click", () => selectScene(current+1, next));
+      selectScene(0);
+    })();
+  </script>
+</body>
+</html>
