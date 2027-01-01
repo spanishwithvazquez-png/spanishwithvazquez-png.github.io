@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversational Listening — La casa del conde del Valle de Orizaba</title>
+    <link rel="stylesheet" href="/shared/conversational-listening.css">
+</head>
+
+<body>
+
+<div id="conversational-listening-app"></div>
+
+<noscript>This listening practice requires JavaScript.</noscript>
+
+<script>
+const practices = [
+
+{
+    id: "family-responsibilities-and-expectations",
+    title: "Family, Responsibilities and Expectations",
+    subtitle: "Imperfect Subjunctive",
+    items: [
+
+        [
+            "¿Para qué necesitaba don Fernando que Alonso viajara a Puebla?",
+            "Necesitaba que comprara unos azulejos para reparar la fuente.",
+            "Necesitaba que vendiera su casa en Puebla.",
+            "Necesitaba que organizara una fiesta.",
+            "Necesitaba que comprara un collar de perlas."
+        ],
+        [
+            "¿Qué información necesitaba Leonor que le proporcionara Alonso?",
+            "Necesitaba que le indicara la cantidad y el tamaño de los azulejos.",
+            "Necesitaba que le explicara la historia de su familia.",
+            "Necesitaba que le dijera cuándo viajaría a España.",
+            "Necesitaba que le describiera su carruaje."
+        ],
+        [
+            "¿Qué esperaba don Fernando que aprendiera su hijo?",
+            "Esperaba que aprendiera a cumplir con sus responsabilidades.",
+            "Esperaba que aprendiera a organizar fiestas.",
+            "Esperaba que aprendiera a fabricar collares.",
+            "Esperaba que aprendiera a tocar el violín."
+        ],
+        [
+            "¿Por qué era importante que Alonso conservara las instrucciones de su padre?",
+            "Porque contenían la información necesaria para hacer el pedido.",
+            "Porque eran unas cartas de amor.",
+            "Porque contenían una receta de cocina.",
+            "Porque eran los documentos de su matrimonio."
+        ],
+        [
+            "¿Qué esperaba Alonso que hiciera Leonor al recibir el ramo de flores?",
+            "Esperaba que lo recibiera con alegría.",
+            "Esperaba que comprara unos azulejos.",
+            "Esperaba que viajara a España inmediatamente.",
+            "Esperaba que administrara los negocios de don Fernando."
+        ],
+        [
+            "¿Por qué era necesario que los clientes pagaran un adelanto?",
+            "Para que los artesanos pudieran comenzar a trabajar en el pedido.",
+            "Para que los clientes pudieran viajar gratuitamente.",
+            "Para que los comerciantes cerraran sus negocios.",
+            "Para que los visitantes recibieran un collar de perlas."
+        ],
+        [
+            "¿Qué esperaba don Fernando que hiciera Alonso algún día con los negocios familiares?",
+            "Esperaba que los administrara responsablemente.",
+            "Esperaba que los abandonara por completo.",
+            "Esperaba que los regalara a sus amigos.",
+            "Esperaba que los utilizara exclusivamente para organizar fiestas."
+        ],
+        [
+            "¿Te parecía razonable que Leonor rechazara un regalo tan costoso?",
+            "Sí, me parecía razonable que lo rechazara.",
+            "El taller estaba en Puebla.",
+            "Don Fernando tenía varios negocios.",
+            "Los azulejos eran de diferentes tamaños."
+        ],
+        [
+            "¿Era importante que Alonso aprendiera a administrar su fortuna?",
+            "Sí, era fundamental que aprendiera a administrarla.",
+            "Leonor pintaba flores sobre los azulejos.",
+            "El carruaje llegó por la mañana.",
+            "Los chilaquiles tenían salsa verde."
+        ],
+        [
+            "¿Te parecía sorprendente que Antonela quisiera que enderezaran un azulejo de la fachada?",
+            "Sí, me parecía sorprendente que le diera tanta importancia a aquella imperfección.",
+            "Los padres de Alonso viajaron a España.",
+            "El mesero les ofreció café.",
+            "Don Mateo trabajaba con barro."
+        ],
+        [
+            "¿A qué hora querían tus padres que regresaras a casa cuando eras adolescente?",
+            "Querían que regresara antes de las diez de la noche.",
+            "Querían que estudiara medicina.",
+            "Querían que aprendiera francés.",
+            "Querían que comprara una bicicleta."
+        ],
+        [
+            "¿Qué tareas domésticas esperaban tus padres que hicieras?",
+            "Esperaban que limpiara mi habitación y lavara los platos.",
+            "Esperaban que visitara Europa.",
+            "Esperaban que estudiara arquitectura.",
+            "Esperaban que llegara antes de las nueve."
+        ],
+        [
+            "¿Qué te aconsejaban tus profesores que hicieras para aprender mejor?",
+            "Me aconsejaban que leyera todos los días.",
+            "Me aconsejaban que olvidara todo lo aprendido.",
+            "Me aconsejaban que nunca asistiera a clase.",
+            "Me aconsejaban que dejara de estudiar."
+        ],
+        [
+            "¿Qué costumbres familiares querían tus abuelos que conservaras?",
+            "Querían que celebrara las fiestas con toda la familia.",
+            "Querían que comprara una computadora nueva.",
+            "Querían que llegara a las ocho.",
+            "Querían que reparara el automóvil."
+        ],
+        [
+            "¿Qué te pedían tus padres que no hicieras?",
+            "Me pedían que no desperdiciara el dinero.",
+            "Me pedían que estudiara todos los días.",
+            "Me pedían que ayudara a mis hermanos.",
+            "Me pedían que respetara a los demás."
+        ],
+        [
+            "¿Qué esperaban tus compañeros de trabajo que hicieras cuando había algún problema?",
+            "Esperaban que colaborara para encontrar una solución.",
+            "Esperaban que ignorara todos los problemas.",
+            "Esperaban que provocara más dificultades.",
+            "Esperaban que destruyera los documentos necesarios."
+        ],
+        [
+            "¿Qué era importante que aprendieras antes de vivir por tu cuenta?",
+            "Era importante que aprendiera a cocinar y a administrar mis gastos.",
+            "Mi apartamento tenía dos habitaciones.",
+            "La renta costaba quinientos dólares.",
+            "Mis vecinos vivían en el segundo piso."
+        ],
+        [
+            "¿Qué actividades preferías que organizara tu escuela?",
+            "Prefería que organizara excursiones a lugares históricos.",
+            "La escuela estaba cerca de mi casa.",
+            "Mis profesores eran muy amables.",
+            "Las clases comenzaban a las ocho."
+        ],
+        [
+            "¿Qué cualidades buscabas en una persona que fuera tu amiga?",
+            "Buscaba que fuera sincera, amable y comprensiva.",
+            "Buscaba una casa cerca del centro.",
+            "Buscaba un libro de historia.",
+            "Buscaba un trabajo de tiempo completo."
+        ],
+        [
+            "¿Qué te gustaría que las futuras generaciones conservaran de tu cultura?",
+            "Me gustaría que conservaran nuestras tradiciones y costumbres familiares.",
+            "Me gustaría comprar un automóvil.",
+            "Me gustaría descansar esta tarde.",
+            "Me gustaría pedir una taza de café."
+        ]
+
+    ]
+},
+
+{
+    id: "disappointments-and-lost-opportunities",
+    title: "Disappointments and Lost Opportunities",
+    subtitle: "Past Perfect Subjunctive",
+    items: [
+
+        [
+            "¿Qué lamentaba don Fernando que Alonso hubiera perdido durante su viaje?",
+            "Lamentaba que hubiera perdido las instrucciones para comprar los azulejos.",
+            "Lamentaba que hubiera perdido un collar de Leonor.",
+            "Lamentaba que hubiera perdido su título de conde.",
+            "Lamentaba que hubiera perdido una colección de pinturas."
+        ],
+        [
+            "¿Qué le molestaba a don Fernando que su hijo hubiera hecho con el dinero?",
+            "Le molestaba que hubiera desperdiciado casi todo el dinero.",
+            "Le molestaba que hubiera pagado todos los azulejos.",
+            "Le molestaba que hubiera ahorrado todo el dinero.",
+            "Le molestaba que hubiera depositado el dinero en el almacén."
+        ],
+        [
+            "¿Te sorprendió que Alonso hubiera regresado de Puebla sin los azulejos?",
+            "No, no me sorprendió que hubiera regresado sin ellos.",
+            "Los azulejos tenían un esmalte blanco.",
+            "Puebla es una ciudad histórica.",
+            "El taller tenía varios hornos."
+        ],
+        [
+            "¿Te extrañó que Leonor hubiera rechazado el collar de perlas?",
+            "No, porque era una joven de carácter firme.",
+            "El collar estaba dentro de una caja.",
+            "Don Fernando tenía un almacén.",
+            "El barco partió de Veracruz."
+        ],
+        [
+            "¿Qué habría preferido Leonor que Alonso hubiera llevado al taller en su primera visita?",
+            "Habría preferido que hubiera llevado las instrucciones de su padre.",
+            "Habría preferido que hubiera llevado un vestido de seda.",
+            "Habría preferido que hubiera llevado una invitación al teatro.",
+            "Habría preferido que hubiera llevado un retrato de su madre."
+        ],
+        [
+            "¿Te pareció admirable que Alonso hubiera asumido sus responsabilidades después de la tragedia?",
+            "Sí, me pareció admirable que hubiera cambiado tanto.",
+            "Los artesanos utilizaban pinceles.",
+            "La fuente necesitaba azulejos.",
+            "El mesero ofreció tres tipos de chilaquiles."
+        ],
+        [
+            "¿Qué le habría gustado a Alonso que sus padres hubieran conocido?",
+            "Le habría gustado que hubieran conocido a Leonor.",
+            "Le habría gustado que hubieran conocido a Antonela.",
+            "Le habría gustado que hubieran conocido a Octavio.",
+            "Le habría gustado que hubieran conocido al mesero."
+        ],
+        [
+            "¿Qué habría deseado Alonso que su padre hubiera visto antes de morir?",
+            "Habría deseado que hubiera visto en él a un hombre responsable.",
+            "Habría deseado que hubiera visto una película moderna.",
+            "Habría deseado que hubiera visto a Antonela en Puebla.",
+            "Habría deseado que hubiera visto un automóvil nuevo."
+        ],
+        [
+            "¿Te sorprendió que don Mateo hubiera comparado la rosa azul con una alcachofa?",
+            "Sí, me sorprendió que hubiera hecho una comparación tan divertida.",
+            "La alcachofa es una planta comestible.",
+            "Don Fernando viajó a España.",
+            "La casa tenía una fachada de azulejos."
+        ],
+        [
+            "¿Qué habría preferido Antonela que los artesanos hubieran hecho con el azulejo torcido?",
+            "Habría preferido que lo hubieran colocado correctamente.",
+            "Habría preferido que lo hubieran convertido en un collar.",
+            "Habría preferido que lo hubieran utilizado para preparar el mole.",
+            "Habría preferido que lo hubieran guardado dentro de un libro."
+        ],
+        [
+            "¿Qué te habría gustado que tus abuelos te hubieran contado?",
+            "Me habría gustado que me hubieran contado más historias de nuestra familia.",
+            "Me habría gustado que me hubieran comprado una bicicleta.",
+            "Me habría gustado que me hubieran preparado la cena.",
+            "Me habría gustado que me hubieran regalado un reloj."
+        ],
+        [
+            "¿Qué actividad te habría gustado que tu escuela hubiera ofrecido?",
+            "Me habría gustado que hubiera ofrecido clases de pintura.",
+            "La escuela tenía ventanas grandes.",
+            "Mis compañeros eran muy simpáticos.",
+            "Las vacaciones comenzaban en junio."
+        ],
+        [
+            "¿Qué habrías preferido que tus padres te hubieran permitido hacer durante tu adolescencia?",
+            "Habría preferido que me hubieran permitido viajar con mis amigos.",
+            "Mis padres habían nacido en México.",
+            "Mi habitación estaba en el segundo piso.",
+            "Mis amigos tenían bicicletas."
+        ],
+        [
+            "¿Alguna vez te molestó que alguien hubiera tomado una decisión sin consultarte?",
+            "Sí, me molestó que hubieran cambiado nuestros planes sin avisarme.",
+            "El restaurante estaba cerca del museo.",
+            "Compramos los boletos por Internet.",
+            "El viaje duró tres horas."
+        ],
+        [
+            "¿Alguna vez te sorprendió que alguien hubiera recordado tu cumpleaños?",
+            "Sí, me sorprendió que un antiguo compañero de escuela lo hubiera recordado.",
+            "Mi cumpleaños es en septiembre.",
+            "El calendario estaba sobre la mesa.",
+            "Compré un reloj la semana pasada."
+        ],
+        [
+            "¿Qué te habría gustado que tu comunidad hubiera conservado?",
+            "Me habría gustado que hubiera conservado más edificios históricos.",
+            "La comunidad organizó una reunión ayer.",
+            "El alcalde llegó a las nueve.",
+            "El parque está cerca de la escuela."
+        ],
+        [
+            "¿Qué invento te habría gustado que hubiera existido durante tu infancia?",
+            "Me habría gustado que hubiera existido Internet.",
+            "Me habría gustado que hubiera existido más paciencia.",
+            "Me habría gustado que hubiera existido menos tráfico.",
+            "Me habría gustado que hubiera existido más tiempo libre."
+        ],
+        [
+            "¿Qué te habría gustado que tus profesores hubieran explicado con más detalle?",
+            "Me habría gustado que hubieran explicado mejor la historia de América Latina.",
+            "Me habría gustado que hubieran comprado más escritorios.",
+            "Me habría gustado que hubieran pintado las paredes.",
+            "Me habría gustado que hubieran abierto las ventanas."
+        ],
+        [
+            "¿Alguna vez te alegró que alguien hubiera seguido tus consejos?",
+            "Sí, me alegró que un amigo hubiera seguido mis recomendaciones.",
+            "Mi amigo tenía una casa grande.",
+            "El teléfono estaba sobre la mesa.",
+            "La conversación duró una hora."
+        ],
+        [
+            "¿Qué problema mundial te habría gustado que las generaciones anteriores hubieran resuelto?",
+            "Me habría gustado que hubieran encontrado una solución al problema de la pobreza.",
+            "Me habría gustado que hubieran pintado mi habitación.",
+            "Me habría gustado que hubieran comprado mi desayuno.",
+            "Me habría gustado que hubieran organizado mi cumpleaños."
+        ]
+
+    ]
+},
+
+{
+    id: "advice-preferences-and-possibilities",
+    title: "Advice, Preferences and Possibilities",
+    subtitle: "Conditional",
+    items: [
+
+        [
+            "¿Cómo describirías la personalidad de Alonso al principio de la historia?",
+            "Diría que era encantador, pero presumido e irresponsable.",
+            "Diría que era un comerciante prudente y experimentado.",
+            "Diría que era un artesano dedicado a fabricar azulejos.",
+            "Diría que era un hombre tímido que nunca salía de casa."
+        ],
+        [
+            "¿Qué harías para ganarte la confianza de Leonor?",
+            "Le demostraría que soy una persona honesta y responsable.",
+            "Le ocultaría deliberadamente la verdad.",
+            "Le haría promesas que nunca cumpliría.",
+            "Me burlaría de su trabajo."
+        ],
+        [
+            "¿Qué regalo sería más apropiado para Leonor que un collar de perlas?",
+            "Un ramo de flores sería más apropiado.",
+            "Una deuda sin pagar sería más apropiada.",
+            "Una caja vacía sería más apropiada.",
+            "Una factura pendiente sería más apropiada."
+        ],
+        [
+            "¿Cómo administrarías los negocios de don Fernando?",
+            "Revisaría las cuentas y prestaría atención a los gastos.",
+            "Destruiría todos los libros de cuentas.",
+            "Olvidaría cobrar todas las deudas.",
+            "Gastaría todo el dinero sin revisar las cuentas."
+        ],
+        [
+            "¿Qué cualidades destacarías de la personalidad de Leonor?",
+            "Destacaría su sinceridad, su independencia y su modestia.",
+            "Destacaría el tamaño de su taller.",
+            "Destacaría el color de los azulejos.",
+            "Destacaría la temperatura del horno."
+        ],
+        [
+            "¿Qué título le pondrías a la historia de Alonso y Leonor?",
+            "Le pondría Una rosa entre azulejos.",
+            "La historia transcurre en México.",
+            "Alonso conoció a Leonor en Puebla.",
+            "La casa tiene una fachada de azulejos."
+        ],
+        [
+            "¿Qué pedirías para desayunar en la Casa de los Azulejos?",
+            "Pediría unos chilaquiles divorciados y una taza de café.",
+            "Pediría un contrato comercial.",
+            "Pediría un molde para fabricar azulejos.",
+            "Pediría un boleto para viajar a España."
+        ],
+        [
+            "¿Qué lugares visitarías durante un viaje a Puebla?",
+            "Visitaría la catedral, el centro histórico y los talleres de Talavera.",
+            "Visitaría la Torre Eiffel y el Louvre.",
+            "Visitaría el Coliseo romano.",
+            "Visitaría las pirámides de Egipto."
+        ],
+        [
+            "¿Cómo reaccionarías ante las exigencias de Antonela?",
+            "Trataría de mantener la paciencia y el buen humor.",
+            "El azulejo era azul y blanco.",
+            "El restaurante servía mole poblano.",
+            "La visita comenzó por la mañana."
+        ],
+        [
+            "¿Qué explicación le darías a Antonela sobre el azulejo torcido?",
+            "Le diría que las pequeñas imperfecciones forman parte del encanto del trabajo artesanal.",
+            "Le diría que los chilaquiles se preparan con tortillas.",
+            "Le diría que don Fernando viajó a España.",
+            "Le diría que el restaurante abre por la mañana."
+        ],
+        [
+            "¿Con qué personaje histórico compartirías una cena?",
+            "Compartiría una cena con Miguel de Cervantes.",
+            "Compartiría una cena en un restaurante italiano.",
+            "Compartiría una cena a las ocho.",
+            "Compartiría una cena durante las vacaciones."
+        ],
+        [
+            "¿Qué habilidad artística te gustaría desarrollar?",
+            "Me gustaría aprender a pintar con acuarelas.",
+            "Me gustaría comprar un automóvil.",
+            "Me gustaría reservar un hotel.",
+            "Me gustaría pagar una factura."
+        ],
+        [
+            "¿Qué cambios harías en tu comunidad?",
+            "Crearía más parques y espacios culturales.",
+            "Mi comunidad está cerca del centro.",
+            "La comunidad tiene muchos habitantes.",
+            "Ayer visité a mis vecinos."
+        ],
+        [
+            "¿Cómo celebrarías un aniversario especial?",
+            "Organizaría una cena con mis familiares y amigos.",
+            "El aniversario es en noviembre.",
+            "Mi hermano tiene cuarenta años.",
+            "El calendario está en la cocina."
+        ],
+        [
+            "¿Qué recomendarías a un turista que visita tu ciudad por primera vez?",
+            "Le recomendaría visitar los museos y probar la comida local.",
+            "La ciudad tiene muchos habitantes.",
+            "El turista llegó ayer.",
+            "Mi casa está cerca de un parque."
+        ],
+        [
+            "¿Qué harías con un mes entero de vacaciones?",
+            "Recorrería varios países de América Latina.",
+            "El mes tiene treinta días.",
+            "Las vacaciones comienzan en julio.",
+            "Mi oficina está en el centro."
+        ],
+        [
+            "¿Qué objeto de valor sentimental nunca venderías?",
+            "Nunca vendería las joyas que heredé de mi abuela.",
+            "Nunca viajaría sin mis documentos.",
+            "Nunca llegaría tarde a una reunión.",
+            "Nunca comería antes de las seis."
+        ],
+        [
+            "¿Qué invento considerarías indispensable en la vida moderna?",
+            "Consideraría indispensable la computadora.",
+            "Consideraría indispensable la sinceridad.",
+            "Consideraría indispensable la paciencia.",
+            "Consideraría indispensable la amistad."
+        ],
+        [
+            "¿Cómo contribuirías a la conservación del patrimonio cultural?",
+            "Apoyaría a los artesanos locales y a los museos de mi comunidad.",
+            "Destruiría los edificios históricos.",
+            "Tiraría los documentos antiguos.",
+            "Dañaría las obras de arte."
+        ],
+        [
+            "¿Qué actividades incluirías en un curso ideal de español?",
+            "Incluiría conversaciones, lecturas, películas y actividades culturales.",
+            "El curso comenzaría en enero.",
+            "El salón tendría veinte ventanas.",
+            "La escuela estaría cerca de mi casa."
+        ]
+
+    ]
+},
+
+{
+    id: "looking-back-at-our-decisions",
+    title: "Looking Back at Our Decisions",
+    subtitle: "Conditional Perfect",
+    items: [
+
+        [
+            "¿Cómo habrías organizado el viaje a Puebla en el lugar de Alonso?",
+            "Habría preparado una lista de los materiales necesarios y habría calculado los gastos.",
+            "Habría destruido las instrucciones antes de salir.",
+            "Habría gastado todo el dinero antes del viaje.",
+            "Habría olvidado deliberadamente el propósito del viaje."
+        ],
+        [
+            "¿Qué habrías hecho con el dinero que don Fernando le entregó a su hijo?",
+            "Habría reservado el dinero para comprar los azulejos.",
+            "El dinero estaba dentro de una bolsa.",
+            "Don Fernando era comerciante.",
+            "Alonso tenía dos amigos."
+        ],
+        [
+            "¿Cómo habrías reaccionado ante las carcajadas de los amigos de Alonso?",
+            "Les habría pedido que se comportaran con más respeto.",
+            "El taller tenía varios estantes.",
+            "Los amigos llegaron en un carruaje.",
+            "Los azulejos estaban terminados."
+        ],
+        [
+            "¿Qué le habrías dicho a Alonso después de su desastroso viaje?",
+            "Le habría dicho que necesitaba aprender a cumplir con sus obligaciones.",
+            "Le habría preguntado qué hora era.",
+            "Le habría descrito el menú del restaurante.",
+            "Le habría explicado cómo preparar café."
+        ],
+        [
+            "¿Qué le habrías regalado a Leonor para demostrarle tu afecto?",
+            "Le habría regalado un libro de poesía.",
+            "Habría viajado a Puebla.",
+            "Habría hablado con don Fernando.",
+            "Habría visitado el taller por la mañana."
+        ],
+        [
+            "¿Cómo habrías ayudado a Alonso después del naufragio?",
+            "Lo habría acompañado durante aquellos momentos difíciles.",
+            "Habría celebrado la tragedia.",
+            "Habría destruido sus documentos comerciales.",
+            "Habría aumentado deliberadamente sus dificultades."
+        ],
+        [
+            "¿Qué otro símbolo habrías elegido para el escudo familiar?",
+            "Habría elegido una paloma como símbolo de paz.",
+            "Habría elegido viajar en carruaje.",
+            "Habría elegido desayunar temprano.",
+            "Habría elegido aprender francés."
+        ],
+        [
+            "¿Qué salsa habrías elegido para tus chilaquiles en la Casa de los Azulejos?",
+            "Habría elegido la salsa roja.",
+            "Habría elegido una taza de café.",
+            "Habría elegido una mesa junto a la ventana.",
+            "Habría elegido un plato de cerámica."
+        ],
+        [
+            "¿Qué le habrías preguntado al guía del taller de Talavera?",
+            "Le habría preguntado cuánto tiempo se necesitaba para elaborar un azulejo.",
+            "Habría comprado un plato de cerámica.",
+            "Habría fotografiado los hornos.",
+            "Habría recorrido el taller."
+        ],
+        [
+            "¿Cómo habrías respondido a la petición de Antonela de enderezar el azulejo?",
+            "Le habría explicado que aquella imperfección también formaba parte de la historia del edificio.",
+            "Le habría preguntado si quería más café.",
+            "Le habría explicado cómo preparar chilaquiles.",
+            "Le habría contado la historia del teléfono."
+        ],
+        [
+            "¿Qué afición te habría gustado desarrollar durante tu infancia?",
+            "Me habría gustado aprender fotografía.",
+            "Me habría gustado tener una habitación más grande.",
+            "Me habría gustado vivir cerca de la escuela.",
+            "Me habría gustado recibir una bicicleta."
+        ],
+        [
+            "¿Qué consejo te habrías dado a ti mismo a los veinte años?",
+            "Me habría aconsejado que tuviera más paciencia.",
+            "A los veinte años vivía en otra ciudad.",
+            "Mi cumpleaños era en primavera.",
+            "Mi primer automóvil era pequeño."
+        ],
+        [
+            "¿Qué libro te habría gustado leer durante tu adolescencia?",
+            "Me habría gustado leer Don Quijote de la Mancha.",
+            "Me habría gustado visitar Madrid.",
+            "Me habría gustado aprender a nadar.",
+            "Me habría gustado tocar la guitarra."
+        ],
+        [
+            "¿En qué acontecimiento histórico te habría gustado estar presente?",
+            "Me habría gustado presenciar la caída del Muro de Berlín.",
+            "Me habría gustado comprar una cámara.",
+            "Me habría gustado aprender a cocinar.",
+            "Me habría gustado tener más vacaciones."
+        ],
+        [
+            "¿Qué tradición familiar te habría gustado conservar?",
+            "Me habría gustado conservar la costumbre de escribir cartas a mis familiares.",
+            "Me habría gustado comprar una computadora.",
+            "Me habría gustado reparar mi automóvil.",
+            "Me habría gustado cambiar de teléfono."
+        ],
+        [
+            "¿Qué habrías hecho para prepararte mejor para tu primer empleo?",
+            "Habría tomado algunos cursos adicionales.",
+            "Habría olvidado todos mis conocimientos.",
+            "Habría perdido deliberadamente mis documentos.",
+            "Habría ignorado todas las instrucciones."
+        ],
+        [
+            "¿Qué habrías cambiado de tu primer viaje al extranjero?",
+            "Habría pasado más tiempo conversando con la gente del lugar.",
+            "Mi primer viaje fue en avión.",
+            "El aeropuerto estaba lejos.",
+            "El hotel tenía un restaurante."
+        ],
+        [
+            "¿Qué lugar de tu infancia te habría gustado fotografiar?",
+            "Me habría gustado fotografiar la casa de mis abuelos.",
+            "Me habría gustado aprender matemáticas.",
+            "Me habría gustado comprar una bicicleta.",
+            "Me habría gustado tocar el piano."
+        ],
+        [
+            "¿Qué descubrimiento científico te habría gustado presenciar?",
+            "Me habría gustado presenciar el descubrimiento de la penicilina.",
+            "Me habría gustado presenciar una boda familiar.",
+            "Me habría gustado presenciar un partido de fútbol.",
+            "Me habría gustado presenciar un desfile de moda."
+        ],
+        [
+            "¿A qué actividad habrías dedicado más tiempo durante tu juventud?",
+            "Habría dedicado más tiempo a la música y a la pintura.",
+            "Mi juventud transcurrió en una ciudad pequeña.",
+            "Mi escuela tenía una biblioteca.",
+            "Mis amigos vivían cerca de mi casa."
+        ]
+
+    ]
+},
+
+{
+    id: "imagining-other-possibilities",
+    title: "Imagining Other Possibilities",
+    subtitle: "Si Clauses",
+    items: [
+
+        [
+            "¿Qué harías si fueras el padre de Alonso?",
+            "Si fuera su padre, le confiaría pequeñas responsabilidades antes de entregarle los negocios familiares.",
+            "Si fuera artesano, fabricaría azulejos.",
+            "Si fuera mesero, serviría café.",
+            "Si fuera marinero, viajaría por el océano."
+        ],
+        [
+            "¿Cómo decorarías un azulejo si trabajaras en el taller de don Mateo?",
+            "Si trabajara en su taller, pintaría flores y pájaros.",
+            "Si trabajara en un restaurante, prepararía chilaquiles.",
+            "Si trabajara en un banco, revisaría las cuentas.",
+            "Si trabajara en un teatro, vendería boletos."
+        ],
+        [
+            "¿Qué le dirías a Alonso si fueras uno de sus amigos?",
+            "Si fuera uno de sus amigos, le aconsejaría que tomara en serio sus responsabilidades.",
+            "Si fuera su madre, prepararía la cena.",
+            "Si fuera comerciante, compraría mercancías.",
+            "Si fuera pintor, decoraría una fachada."
+        ],
+        [
+            "¿Qué pedirías si desayunaras con Octavio y Antonela?",
+            "Si desayunara con ellos, pediría unos chilaquiles verdes.",
+            "Si visitara un museo, compraría un boleto.",
+            "Si trabajara en un taller, pediría un pincel.",
+            "Si viajara a España, reservaría un hotel."
+        ],
+        [
+            "¿Cómo reaccionarías si Antonela criticara tu trabajo artesanal?",
+            "Si criticara mi trabajo, le explicaría el valor de las pequeñas imperfecciones.",
+            "Si tuviera hambre, pediría unos chilaquiles.",
+            "Si viajara a Puebla, visitaría la catedral.",
+            "Si comprara una casa, decoraría la fachada."
+        ],
+        [
+            "¿Qué habría sucedido si Alonso hubiera conservado las instrucciones de su padre?",
+            "Si las hubiera conservado, habría podido hacer el pedido correctamente.",
+            "Si hubiera comprado un collar, habría tenido menos dinero.",
+            "Si hubiera viajado a España, habría cruzado el océano.",
+            "Si hubiera visitado un restaurante, habría pedido comida."
+        ],
+        [
+            "¿Qué habría sucedido si Alonso no hubiera desperdiciado el dinero?",
+            "Si no lo hubiera desperdiciado, habría podido pagar el adelanto.",
+            "Si hubiera aprendido a pintar, habría decorado un azulejo.",
+            "Si hubiera viajado en barco, habría visto el mar.",
+            "Si hubiera comprado flores, habría tenido un ramo."
+        ],
+        [
+            "¿Cómo habría reaccionado don Fernando si su hijo hubiera regresado con los azulejos?",
+            "Si hubiera regresado con ellos, don Fernando se habría alegrado mucho.",
+            "Si hubiera viajado a España, habría visitado Cádiz.",
+            "Si hubiera tenido hambre, habría pedido la cena.",
+            "Si hubiera comprado un caballo, habría tenido otro animal."
+        ],
+        [
+            "¿Qué habría sucedido si Leonor hubiera aceptado el collar de perlas?",
+            "Si lo hubiera aceptado, Alonso quizás habría pensado que podía conquistarla con regalos costosos.",
+            "Si hubiera pintado un azulejo, habría utilizado un pincel.",
+            "Si hubiera visitado la catedral, habría escuchado las campanas.",
+            "Si hubiera preparado mole, habría utilizado varias especias."
+        ],
+        [
+            "¿Cómo habría sido la fachada de la casa si Alonso no se hubiera enamorado de Leonor?",
+            "Si no se hubiera enamorado de ella, quizás la fachada habría tenido una decoración diferente.",
+            "Si hubiera viajado a España, habría cruzado el océano.",
+            "Si hubiera comprado flores, habría tenido un ramo.",
+            "Si hubiera aprendido francés, habría hablado otro idioma."
+        ],
+        [
+            "¿Qué aprenderías si tuvieras un año completamente libre?",
+            "Si tuviera un año libre, aprendería a tocar la guitarra.",
+            "Si tuviera hambre, prepararía la cena.",
+            "Si tuviera frío, cerraría la ventana.",
+            "Si tuviera sueño, me acostaría temprano."
+        ],
+        [
+            "¿Qué época histórica estudiarías si fueras historiador?",
+            "Si fuera historiador, estudiaría el Renacimiento.",
+            "Si fuera médico, estudiaría anatomía.",
+            "Si fuera arquitecto, diseñaría edificios.",
+            "Si fuera músico, compondría canciones."
+        ],
+        [
+            "¿Qué harías si encontraras una carta escrita por uno de tus antepasados?",
+            "Si encontrara una carta así, investigaría la historia de mi familia.",
+            "Si encontrara un restaurante, pediría comida.",
+            "Si encontrara un hotel, reservaría una habitación.",
+            "Si encontrara una bicicleta, revisaría las ruedas."
+        ],
+        [
+            "¿Qué cambiarías de tu ciudad si fueras alcalde?",
+            "Si fuera alcalde, mejoraría el transporte público.",
+            "Si fuera cocinero, prepararía una sopa.",
+            "Si fuera pintor, pintaría un retrato.",
+            "Si fuera jardinero, cultivaría flores."
+        ],
+        [
+            "¿Qué tradiciones compartirías si recibieras a un visitante extranjero en tu casa?",
+            "Si recibiera a un visitante extranjero, compartiría nuestras tradiciones culinarias.",
+            "Si comprara una casa, pintaría las paredes.",
+            "Si perdiera mis llaves, llamaría a un cerrajero.",
+            "Si tuviera sueño, descansaría."
+        ],
+        [
+            "¿Qué habrías aprendido si hubieras tenido acceso a Internet durante tu infancia?",
+            "Si hubiera tenido acceso a Internet, habría aprendido más sobre otras culturas.",
+            "Si hubiera comprado una bicicleta, habría recorrido el parque.",
+            "Si hubiera tenido un perro, habría salido a pasear.",
+            "Si hubiera visitado un restaurante, habría pedido la cena."
+        ],
+        [
+            "¿Cómo habría sido tu juventud si hubieras crecido en otro país?",
+            "Si hubiera crecido en otro país, habría tenido experiencias culturales diferentes.",
+            "Si hubiera comprado un libro, habría tenido algo que leer.",
+            "Si hubiera preparado café, habría tomado una taza.",
+            "Si hubiera perdido mis llaves, habría buscado otras."
+        ],
+        [
+            "¿Qué lugares habrías visitado si hubieras podido viajar más durante tus vacaciones?",
+            "Si hubiera podido viajar más, habría visitado varios países de América del Sur.",
+            "Si hubiera tenido hambre, habría preparado una ensalada.",
+            "Si hubiera tenido frío, habría comprado un abrigo.",
+            "Si hubiera tenido sueño, habría dormido más."
+        ],
+        [
+            "¿Qué habrías hecho si hubieras recibido una beca para estudiar en el extranjero?",
+            "Si hubiera recibido una beca, habría estudiado en una universidad europea.",
+            "Si hubiera comprado un automóvil, habría aprendido a conducir.",
+            "Si hubiera tenido un jardín, habría cultivado rosas.",
+            "Si hubiera encontrado un restaurante, habría pedido comida."
+        ],
+        [
+            "¿Cómo sería tu vida actualmente si hubieras elegido una profesión diferente?",
+            "Si hubiera elegido otra profesión, probablemente viviría en otra ciudad.",
+            "Si hubiera comprado flores ayer, tendría un ramo sobre la mesa.",
+            "Si hubiera preparado café esta mañana, tendría una taza de café.",
+            "Si hubiera perdido mis llaves, estaría buscándolas."
+        ]
+
+    ]
+}
+
+];
+
+window.conversationalListeningCollectionConfig = {
+    title: "Conversational Listening",
+
+    sets: practices.map(function(practice, setIndex) {
+
+        return {
+            id: practice.id,
+            title: practice.title,
+            subtitle: practice.subtitle,
+
+            questions: practice.items.map(function(item, questionIndex) {
+
+                const answers = item.slice(1).map(function(text, index) {
+                    return {
+                        text: text,
+                        correct: index === 0
+                    };
+                });
+
+                const position = (questionIndex * 3 + setIndex) % 4;
+                const correctAnswer = answers.shift();
+
+                answers.splice(position, 0, correctAnswer);
+
+                return {
+                    question: item[0],
+                    answers: answers
+                };
+
+            })
+        };
+
+    })
+};
+</script>
+
+<script src="/shared/conversational-listening-collection.js"></script>
+
+</body>
+</html>
