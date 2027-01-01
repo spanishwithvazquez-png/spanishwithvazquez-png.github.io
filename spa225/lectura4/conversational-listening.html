@@ -1,10 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conversational Listening — La casa del conde del Valle de Orizaba</title>
-    <link rel="stylesheet" href="/shared/conversational-listening.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversational Listening — La casa del conde del Valle de Orizaba</title>
+<style>
+:root {color-scheme:light;--navy:#192b39;--gold:#b18b48;--ivory:#f5f0e4;--paper:#fff;--ink:#49382d;--border:#d4c6a8;}
+* {box-sizing:border-box;}
+html,body {margin:0;padding:0;background:transparent;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+#conversational-listening-app {max-width:850px;margin:0 auto;}
+.cl-shell {border:1px solid var(--gold);border-radius:7px;overflow:hidden;background:var(--ivory);width:100%;}
+.cl-header {display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:17px 22px 16px;}
+.cl-brand {font-size:12px;color:#f3d599;letter-spacing:1px;margin-bottom:7px;}
+.cl-header h1 {font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.18;margin:0 0 7px;font-weight:normal;color:#fff;}
+.cl-subtitle {font-family:Georgia,'Times New Roman',serif;color:#f4d59d;font-size:17px;font-style:italic;line-height:1.3;}
+.cl-emblem {display:block;width:58px;height:74px;object-fit:contain;flex:none;}
+.cl-emblem[hidden] {display:none;}
+.cl-body {padding:19px 20px;}
+.cl-set-picker {background:#fffdf8;border:1px solid var(--border);border-radius:5px;padding:10px 12px;margin:0 0 16px;}
+.cl-set-picker label {display:block;font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px;}
+.cl-set-picker select {display:block;width:100%;font:700 14px Arial,Helvetica,sans-serif;border:1px solid var(--border);border-radius:5px;min-height:40px;background:#fff;color:var(--navy);padding:8px 12px;}
+.cl-set-nav,.cl-card-nav {display:flex;justify-content:space-between;align-items:center;gap:9px;}
+.cl-set-nav {margin-top:7px;}
+.cl-set-nav span {color:#785d29;font-size:12px;text-align:center;}
+button {font-family:inherit;cursor:pointer;border:1px solid var(--border);border-radius:4px;background:#fffdf8;color:var(--navy);padding:10px 13px;font-size:13px;line-height:1.25;transition:background-color .12s;}
+button:hover:not(:disabled) {background:#eee3cd;}
+button:disabled {cursor:default;opacity:.44;}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #947335;outline-offset:2px;}
+.cl-progress-row {display:flex;align-items:center;justify-content:space-between;color:#735824;font-size:12px;gap:8px;}
+.cl-progress {display:block;width:100%;height:6px;appearance:none;border:none;overflow:hidden;border-radius:6px;background:#e8dcc2;margin-top:5px;}
+.cl-progress::-webkit-progress-bar {background:#e8dcc2;}
+.cl-progress::-webkit-progress-value {background:var(--gold);}
+.cl-progress::-moz-progress-bar {background:var(--gold);}
+.cl-instructions {margin:15px 0 17px;line-height:1.55;font-size:14px;}
+.cl-question-box {text-align:center;padding:18px 10px 10px;border:1px solid var(--border);border-radius:5px;background:#fff;margin:0 0 14px;}
+.cl-primary {background:var(--navy);color:white;border-color:var(--navy);}
+.cl-primary:hover:not(:disabled) {background:#29465c;}
+.cl-question {min-height:47px;padding:11px 20px;font-size:15px;font-weight:600;}
+.cl-speed-label {margin:12px 0 6px;font-size:12px;color:#725721;}
+.cl-speeds {display:flex;justify-content:center;gap:5px;}
+.cl-speeds button {padding:7px 12px;font-size:12px;}
+.cl-speeds button[aria-pressed="true"] {background:#e9dcc2;border-color:#b19763;font-weight:700;color:#42351d;}
+.cl-audio-status {line-height:1.35;min-height:18px;margin-top:8px;font-size:12px;color:#67532c;}
+.cl-answers {border:0;margin:0;padding:0;min-inline-size:0;display:grid;gap:7px;}
+.cl-option {display:flex;align-items:center;border:1px solid var(--border);border-radius:5px;min-height:56px;background:#fff;gap:8px;padding:0 10px 0 0;}
+.cl-choice {flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;padding:16px 10px;min-width:0;color:var(--navy);}
+.cl-choice input {width:16px;height:16px;accent-color:var(--navy);margin:0;flex:none;}
+.cl-listen {min-width:93px;background:var(--ivory);min-height:38px;}
+.cl-mark {font-weight:700;font-size:16px;}
+.cl-option.cl-selected {background:#faf4e5;border-color:#ad8a47;}
+.cl-option.cl-correct {background:#eaf4ea;border-color:#589263;color:#276238;}
+.cl-option.cl-incorrect {background:#f9e9e4;border-color:#b76a5d;color:#99352b;}
+.cl-playing {outline:2px solid var(--gold);outline-offset:2px;}
+.cl-actions {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:15px;}
+.cl-feedback {flex:1;min-width:170px;margin:0 0 0 5px;font-size:13px;line-height:1.35;}
+.cl-feedback:empty {min-width:0;}
+.cl-feedback-success {color:#276238;font-weight:600;}
+.cl-feedback-error {color:#99352b;font-weight:600;}
+.cl-card-nav {margin-top:17px;padding-top:13px;border-top:1px solid var(--border);}
+.cl-footer {background:var(--navy);text-align:center;color:#f8e3af;padding:11px 14px;font-size:12px;line-height:1.4;border-top:2px solid var(--gold);}
+.cl-footer span {font-family:Georgia,'Times New Roman',serif;font-style:italic;display:inline-block;margin-left:8px;}
+
+@media(max-width:480px) {
+.cl-header {padding:15px 13px;gap:9px;}
+.cl-header h1 {font-size:23px;}
+.cl-subtitle {font-size:15px;}
+.cl-emblem {width:44px;height:58px;}
+.cl-body {padding:13px 11px;}
+.cl-set-picker {padding:9px;}
+.cl-set-picker select {font-size:12px;}
+.cl-set-nav button {padding:9px 7px;font-size:11px;}
+.cl-set-nav span {font-size:11px;}
+.cl-instructions {font-size:13px;}
+.cl-question-box {padding-top:13px;}
+.cl-feedback {flex-basis:100%;margin:2px 0 0;}
+.cl-footer span {display:block;margin-left:0;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+button {transition:none;}
+}
+</style>
 </head>
 
 <body>
